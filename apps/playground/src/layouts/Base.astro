@@ -11,6 +11,10 @@ const {
   title = "Oseras — Tactile CSS design system & historical UI playground",
   description = "Inspect the Oseras component library across Modern Tactile, Windows 95, Mac OS 9 Platinum and Mac OS X Aqua themes, with independently configurable modern enhancements.",
 } = Astro.props;
+
+// import.meta.env.BASE_URL always ends with "/" and respects the deployment
+// subpath (e.g. "/oseras/" on GitHub project Pages).
+const faviconHref = `${import.meta.env.BASE_URL}favicon.svg`;
 ---
 
 <!doctype html>
@@ -20,7 +24,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <title>{title}</title>
   </head>
   <body class="os-scope pg-body">

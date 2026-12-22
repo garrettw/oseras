@@ -26,12 +26,14 @@ packages/oseras/                 @oseras/css — the only publishable package
   scripts/build.mjs              fragment concatenation -> dist/ + lightningcss validation
   dist/                          generated; never edit by hand
 apps/playground/                 @oseras/playground — Astro static documentation/preview site
+  astro.config.mjs               static output; honours BASE_PATH for subpath hosting (GH Pages)
   src/
     layouts/Base.astro           imports "@oseras/css" (full bundle) + playground.css
     pages/index.astro            the playground UI and all component examples
     pages/fixture.astro          stable visual-regression fixture (theme via query string)
     scripts/playground.ts        vanilla TS controller: config, tokens, URL, copy helpers
     styles/playground.css        chrome styles using pg-* classes and --pg-* variables
+.github/workflows/deploy-pages.yml  builds + deploys apps/playground/dist to GitHub Pages
 tests/
   playwright.config.ts           projects: visual, accessibility
   integration/*.test.mjs         Node test runner; package/CSS architecture invariants

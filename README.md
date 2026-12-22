@@ -318,6 +318,33 @@ The playground lets you:
 
 The site builds to ordinary static files and needs no server, API or runtime service.
 
+### Deploying the playground to GitHub Pages
+
+A workflow is included at `.github/workflows/deploy-pages.yml`. It runs on pushes to `main`
+that touch the playground, the CSS library or the workspace/build files, and on manual
+dispatch. It uses `withastro/action` to install dependencies, run the root `pnpm build` (CSS
+library first, then the Astro playground) and upload `apps/playground/dist`, then deploys with
+`actions/deploy-pages`.
+
+One-time setup: in the repository on GitHub, open **Settings → Pages** and set **Source** to
+**GitHub Actions** (if Pages is not already configured). Pushing to `main` or running the
+workflow manually then publishes the site at the Pages URL
+(`https://<user>.github.io/<repo>/` for a project site).
+
+`astro.config.mjs` derives the base path itself, so the workflow needs no extra environment
+variables:
+
+- In GitHub Actions, a project site (`GITHUB_REPOSITORY` not ending in `.github.io`) builds
+  with `/<repo>/` as its base, so assets and the favicon resolve under the project subpath.
+- User/organization sites (`<owner>.github.io`) and local builds use `/`.
+- `BASE_PATH` explicitly overrides this, e.g. `BASE_PATH=/` for a custom domain at the root or
+  for a local root build; `BASE_PATH=/oseras` previews a project-site subpath locally.
+
+```bash
+BASE_PATH=/oseras pnpm build
+pnpm preview
+```
+
 ---
 
 ## Repository layout
@@ -351,7 +378,7 @@ The site builds to ordinary static files and needs no server, API or runtime ser
 
 ## Development
 
-Requirements: Node 20+ and pnpm 10 (the repo pins `pnpm@10.34.10` via `packageManager`).
+Requirements: Node 24+ and pnpm 10 (the repo pins `pnpm@10.34.10` via `packageManager`).
 
 ```bash
 pnpm install
