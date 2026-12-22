@@ -1,0 +1,669 @@
+---
+import Base from "../layouts/Base.astro";
+import Example from "../components/Example.astro";
+
+const themes = [
+  {
+    id: "modern-tactile",
+    label: "Modern Tactile",
+    short: "Original · restrained depth",
+    desc: "Oseras' own design language: fine edges, shallow inset shadows, and clear raised/recessed hierarchy without gloss.",
+    ref: "Original contemporary system. No historical OS is being reproduced.",
+  },
+  {
+    id: "windows-95",
+    label: "Windows 95",
+    short: "3D gray · beveled",
+    desc: "Classic raised and sunken bevels, gray faces, navy selection, dotted keyboard focus, and period control geometry.",
+    ref: "Reference: Microsoft Windows 95 RTM (1995), 3D gray scheme at 96 DPI.",
+  },
+  {
+    id: "macos-platinum",
+    label: "Mac OS 9 Platinum",
+    short: "Pinstripes · rounded",
+    desc: "Rounded push buttons with double-outlined default buttons, ring-radio controls, blue highlight halo, and pinstripe-friendly surfaces.",
+    ref: "Reference: Apple Mac OS 8.5–9.2.2 Platinum appearance with blue highlight.",
+  },
+  {
+    id: "macos-aqua",
+    label: "Mac OS X Aqua",
+    short: "Glossy capsules · early Aqua",
+    desc: "Pill-shaped push buttons, glossy blue default capsules, inset white fields, blue check/radio fills and pinstripe surfaces.",
+    ref: "Reference: Apple Mac OS X 10.1–10.4 Aqua, before the 10.5 Leopard flattening.",
+  },
+];
+
+const presets = [
+  { id: "faithful", label: "Faithful", desc: "Historical appearance, no optional enhancements." },
+  { id: "modernized", label: "Modernized", desc: "Hover, amplified focus and transitions added." },
+  { id: "contemporary", label: "Contemporary", desc: "All enhancements: interaction, spacing, colors, geometry." },
+];
+
+const enhancements = [
+  { id: "hover", label: "Hover feedback", desc: "Pointer hover cues on controls." },
+  { id: "focus", label: "Amplified focus", desc: "Wider focus ring on top of the always-on baseline." },
+  { id: "transitions", label: "Transitions", desc: "Animated state changes (reduced-motion aware)." },
+  { id: "modern-spacing", label: "Modern spacing", desc: "Larger targets and more generous rhythm." },
+  { id: "modern-colors", label: "Modern colors", desc: "Higher-contrast accent and status palette." },
+  { id: "modern-geometry", label: "Modern geometry", desc: "Softer corners where period geometry was square." },
+];
+
+const buttonCode = `
+<button class="os-button os-button--primary" type="button">Save changes</button>
+<button class="os-button os-button--secondary" type="button">Preview</button>
+<button class="os-button" type="button">Default</button>
+<button class="os-button os-button--danger" type="button">Delete</button>
+<button class="os-button" type="button" disabled>Disabled</button>
+<button class="os-button os-button--primary" type="button" aria-pressed="true">
+  Pressed (toggle)
+</button>
+`;
+
+const fieldCode = `
+<div class="os-field">
+  <label class="os-label" for="email">Email address <span class="os-required" aria-hidden="true">*</span></label>
+  <input class="os-input" id="email" name="email" type="email" autocomplete="email"
+         placeholder="you@example.com" required aria-describedby="email-help">
+  <small class="os-help" id="email-help">Used only for account notices.</small>
+</div>
+
+<div class="os-field">
+  <label class="os-label" for="email-error">Email address</label>
+  <input class="os-input" id="email-error" type="email" value="not-an-email"
+         aria-invalid="true" aria-describedby="email-error-msg">
+  <small class="os-error" id="email-error-msg">Enter a complete email address.</small>
+</div>
+`;
+
+const selectCode = `
+<div class="os-field">
+  <label class="os-label" for="plan">Plan</label>
+  <select class="os-select" id="plan" name="plan">
+    <optgroup label="Personal">
+      <option>Hobby</option>
+      <option selected>Independent</option>
+    </optgroup>
+    <optgroup label="Team">
+      <option>Studio</option>
+      <option>Organization</option>
+    </optgroup>
+  </select>
+</div>
+`;
+
+const choiceCode = `
+<label class="os-choice" for="terms">
+  <input class="os-checkbox" id="terms" type="checkbox" checked>
+  <span class="os-choice__text">Send me release notes</span>
+</label>
+
+<fieldset class="os-choice-group">
+  <legend>Window density</legend>
+  <label class="os-choice" for="density-comfortable">
+    <input class="os-radio" id="density-comfortable" type="radio" name="density" checked>
+    <span class="os-choice__text">Comfortable</span>
+  </label>
+  <label class="os-choice" for="density-compact">
+    <input class="os-radio" id="density-compact" type="radio" name="density">
+    <span class="os-choice__text">Compact</span>
+  </label>
+</fieldset>
+
+<label class="os-choice" for="sync">
+  <input class="os-switch" id="sync" type="checkbox" role="switch" checked>
+  <span class="os-choice__text">Sync across devices</span>
+</label>
+`;
+
+const rangeFileCode = `
+<div class="os-field">
+  <label class="os-label" for="volume">Output volume</label>
+  <input class="os-range" id="volume" type="range" min="0" max="100" value="60">
+</div>
+
+<div class="os-field">
+  <label class="os-label" for="asset">Project archive</label>
+  <input class="os-file" id="asset" type="file" accept=".zip,.tar.gz">
+  <small class="os-help">ZIP or tar.gz, up to 50 MB.</small>
+</div>
+`;
+
+const primitiveCode = `
+<div class="os-raised">Raised surface</div>
+<div class="os-recessed">Recessed surface</div>
+<div class="os-well">Well</div>
+<div class="os-elevated">Elevated / overlay</div>
+<hr class="os-divider">
+<div class="os-raised os-pinstripe">Pinstripe utility</div>
+`;
+---
+
+<Base>
+  <header class="pg-header">
+    <a class="pg-brand" href="#top">
+      <span class="pg-brand__mark" aria-hidden="true"><span></span></span>
+      <span class="pg-brand__text">
+        <strong>Oseras</strong>
+        <span>Tactile design system playground</span>
+      </span>
+    </a>
+
+    <nav class="pg-nav" aria-label="Component sections">
+      <a href="#buttons">Buttons</a>
+      <a href="#fields">Fields</a>
+      <a href="#selection">Selection</a>
+      <a href="#toggles">Toggles</a>
+      <a href="#states">States</a>
+      <a href="#surfaces">Surfaces</a>
+    </nav>
+
+    <div class="pg-header__actions">
+      <button type="button" class="pg-btn" id="pg-share">Copy config link</button>
+    </div>
+  </header>
+
+  <div class="pg-shell" id="top">
+    <aside class="pg-sidebar" aria-label="Playground configuration">
+      <section class="pg-panel">
+        <h2 class="pg-panel__title">Visual identity</h2>
+        <p class="pg-panel__hint">Which design language is being reproduced?</p>
+        <div class="pg-theme-list" role="group" aria-label="Theme">
+          {
+            themes.map((theme, index) => (
+              <button
+                type="button"
+                class="pg-theme"
+                data-theme-id={theme.id}
+                data-theme-label={theme.label}
+                data-theme-desc={theme.desc}
+                data-theme-ref={theme.ref}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                <span class={`pg-theme__swatch pg-theme__swatch--${theme.id}`} aria-hidden="true" />
+                <span class="pg-theme__text">
+                  <span class="pg-theme__label">{theme.label}</span>
+                  <span class="pg-theme__short">{theme.short}</span>
+                </span>
+              </button>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="pg-panel">
+        <h2 class="pg-panel__title">Fidelity preset</h2>
+        <p class="pg-panel__hint">Convenience bundles of optional enhancements.</p>
+        <div class="pg-segmented" role="group" aria-label="Fidelity preset">
+          {
+            presets.map((preset, index) => (
+              <button
+                type="button"
+                class="pg-segment"
+                data-fidelity={preset.id}
+                aria-pressed={index === 0 ? "true" : "false"}
+                title={preset.desc}
+              >
+                {preset.label}
+              </button>
+            ))
+          }
+        </div>
+        <p class="pg-panel__note" id="pg-fidelity-note">
+          Faithful: historical appearance and interaction conventions. Accessibility focus remains.
+        </p>
+      </section>
+
+      <section class="pg-panel">
+        <h2 class="pg-panel__title">Enhancements</h2>
+        <p class="pg-panel__hint">Independent of identity and fidelity. Toggle any combination.</p>
+        <div class="pg-checks">
+          {
+            enhancements.map((item) => (
+              <label class="pg-check">
+                <input type="checkbox" name="pg-enh" value={item.id} data-enhancement={item.id} />
+                <span class="pg-check__text">
+                  <span class="pg-check__label">{item.label}</span>
+                  <span class="pg-check__desc">{item.desc}</span>
+                </span>
+              </label>
+            ))
+          }
+        </div>
+        <button type="button" class="pg-btn pg-btn--subtle" id="pg-reset-config">
+          Reset configuration
+        </button>
+      </section>
+
+      <section class="pg-panel" data-pg-only="modern-tactile">
+        <h2 class="pg-panel__title">Modern Tactile tuning</h2>
+        <p class="pg-panel__hint">
+          Token overrides apply live to the preview and to the generated CSS snippet.
+        </p>
+
+        <div class="pg-field">
+          <span class="pg-field__label" id="pg-depth-label">Dimensionality</span>
+          <div class="pg-segmented" role="group" aria-labelledby="pg-depth-label">
+            <button type="button" class="pg-segment" data-depth="subtle" aria-pressed="false">Subtle</button>
+            <button type="button" class="pg-segment" data-depth="balanced" aria-pressed="true">Balanced</button>
+            <button type="button" class="pg-segment" data-depth="pronounced" aria-pressed="false">Pronounced</button>
+          </div>
+        </div>
+
+        <div class="pg-field pg-field--split">
+          <label class="pg-field__label" for="pg-surface">Surface</label>
+          <input type="color" id="pg-surface" value="#eef0f2" data-token="surface" />
+        </div>
+        <div class="pg-field pg-field--split">
+          <label class="pg-field__label" for="pg-accent">Accent</label>
+          <input type="color" id="pg-accent" value="#2c67ad" data-token="accent" />
+        </div>
+
+        <div class="pg-field">
+          <label class="pg-field__label" for="pg-edge">
+            Edge contrast <output id="pg-edge-out" for="pg-edge">50</output>
+          </label>
+          <input type="range" id="pg-edge" min="0" max="100" value="50" data-token="edge" />
+        </div>
+        <div class="pg-field">
+          <label class="pg-field__label" for="pg-shadow">
+            Shadow intensity <output id="pg-shadow-out" for="pg-shadow">35</output>
+          </label>
+          <input type="range" id="pg-shadow" min="0" max="100" value="35" data-token="shadow" />
+        </div>
+        <div class="pg-field">
+          <label class="pg-field__label" for="pg-radius">
+            Corner radius <output id="pg-radius-out" for="pg-radius">5px</output>
+          </label>
+          <input type="range" id="pg-radius" min="0" max="12" value="5" data-token="radius" />
+        </div>
+
+        <div class="pg-token-output">
+          <div class="pg-token-output__head">
+            <span>Generated CSS</span>
+            <button type="button" class="pg-copy pg-copy--inline" id="pg-copy-css">Copy</button>
+          </div>
+          <pre tabindex="0"><code id="pg-token-css"></code></pre>
+        </div>
+        <button type="button" class="pg-btn pg-btn--subtle" id="pg-reset-tokens">Reset token overrides</button>
+      </section>
+    </aside>
+
+    <main class="pg-main">
+      <div
+        class="pg-stage os-scope"
+        id="pg-stage"
+        data-os-theme="modern-tactile"
+        data-os-fidelity="faithful"
+        data-os-depth="balanced"
+      >
+        <div class="pg-stage__bar">
+          <div>
+            <p class="pg-stage__eyebrow">Previewing</p>
+            <h1 class="pg-stage__title" id="pg-theme-title">Modern Tactile</h1>
+            <p class="pg-stage__desc" id="pg-theme-desc"></p>
+            <p class="pg-stage__ref" id="pg-theme-ref"></p>
+          </div>
+          <div class="pg-stage__badges" aria-live="polite">
+            <span class="pg-badge" id="pg-badge-theme">modern-tactile</span>
+            <span class="pg-badge" id="pg-badge-fidelity">faithful</span>
+            <span class="pg-badge" id="pg-badge-depth" data-pg-only="modern-tactile">depth: balanced</span>
+          </div>
+        </div>
+
+        <p class="pg-stage__note">
+          Controls below are real HTML controls styled by <code>@oseras/css</code> — not images.
+          The baseline keyboard focus ring is always present; the optional <em>focus</em> enhancement
+          only amplifies it. Hover and active previews use the opt-in <code>.os-is-hover</code>,
+          <code>.os-is-focus</code> and <code>.os-is-active</code> preview hooks.
+        </p>
+
+        <div class="pg-grid">
+          <Example id="buttons" title="Buttons" description="Action vocabulary: primary, secondary, default, danger, ghost, icon, sizes, disabled and pressed." code={buttonCode}>
+            <div class="pg-row">
+              <button class="os-button os-button--primary" type="button">Save changes</button>
+              <button class="os-button os-button--secondary" type="button">Preview</button>
+              <button class="os-button" type="button">Default</button>
+              <button class="os-button os-button--danger" type="button">Delete</button>
+              <button class="os-button os-button--ghost" type="button">Cancel</button>
+            </div>
+            <div class="pg-row">
+              <button class="os-button os-button--small" type="button">Small</button>
+              <button class="os-button" type="button">Regular</button>
+              <button class="os-button os-button--large" type="button">Large</button>
+              <button class="os-button os-button--icon" type="button" aria-label="Add item">
+                <span class="os-button__icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><path d="M7 2h2v5h5v2H9v5H7V9H2V7h5z"></path></svg>
+                </span>
+              </button>
+            </div>
+            <div class="pg-row">
+              <button class="os-button" type="button" disabled>Disabled</button>
+              <button class="os-button os-button--primary" type="button" disabled>Disabled primary</button>
+              <button class="os-button os-button--primary" type="button" aria-pressed="true">Pressed</button>
+              <button class="os-button os-is-active" type="button">Active preview</button>
+            </div>
+            <div class="pg-row">
+              <div class="os-button-group" role="group" aria-label="Text alignment">
+                <button class="os-button" type="button" aria-pressed="true">Left</button>
+                <button class="os-button" type="button" aria-pressed="false">Center</button>
+                <button class="os-button" type="button" aria-pressed="false">Right</button>
+              </div>
+            </div>
+            <p class="pg-note">
+              Button hierarchy is theme-governed: in Windows 95 “primary” is the double-ring default
+              button; in Aqua it is the glossy blue capsule; in Platinum the default button carries
+              the double outline.
+            </p>
+          </Example>
+
+          <Example id="fields" title="Text fields" description="Text, email, search, password, number and date inputs with labels, help, error, read-only and disabled states." code={fieldCode}>
+            <div class="pg-cols">
+              <div class="os-field">
+                <label class="os-label" for="demo-email">Email address <span class="os-required" aria-hidden="true">*</span></label>
+                <input class="os-input" id="demo-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="demo-email-help">
+                <small class="os-help" id="demo-email-help">Used only for account notices.</small>
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-search">Search</label>
+                <input class="os-input os-input--search" id="demo-search" type="search" placeholder="Search components…">
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-password">Password</label>
+                <input class="os-input" id="demo-password" type="password" value="correct-horse-battery" autocomplete="new-password" aria-describedby="demo-password-help">
+                <small class="os-help" id="demo-password-help">At least 12 characters.</small>
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-number">Seats</label>
+                <input class="os-input os-input--number" id="demo-number" type="number" min="1" max="20" value="4">
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-date">Start date</label>
+                <input class="os-input os-input--date" id="demo-date" type="date" value="2026-12-22">
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-email-error">Email address</label>
+                <input class="os-input" id="demo-email-error" type="email" value="not-an-email" aria-invalid="true" aria-describedby="demo-email-error-msg">
+                <small class="os-error" id="demo-email-error-msg">Enter a complete email address.</small>
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-readonly">Workspace ID</label>
+                <input class="os-input" id="demo-readonly" type="text" value="ws_8f3a-platinum" readonly>
+                <small class="os-help">Read-only: the value can be selected and copied.</small>
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-disabled">Legacy workspace</label>
+                <input class="os-input" id="demo-disabled" type="text" value="Unavailable" disabled>
+                <small class="os-help">Disabled: removed from the tab order.</small>
+              </div>
+            </div>
+            <p class="pg-note">
+              Date and select pickers open browser- and OS-controlled panels. The closed control is
+              themed; the calendar/list popup is not fully controllable with CSS.
+            </p>
+          </Example>
+
+          <Example id="textareas" title="Textareas &amp; select" description="Multi-line text and dropdown controls, including help, error, read-only and disabled states." code={selectCode}>
+            <div class="pg-cols">
+              <div class="os-field">
+                <label class="os-label" for="demo-notes">Release notes</label>
+                <textarea class="os-textarea" id="demo-notes" rows="3" aria-describedby="demo-notes-help" placeholder="What changed in this release?">Replaced saturated hover states with layered focus rings.</textarea>
+                <small class="os-help" id="demo-notes-help">Markdown is supported.</small>
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-notes-readonly">Generated changelog</label>
+                <textarea class="os-textarea" id="demo-notes-readonly" rows="2" readonly>v0.1.0 — initial form-control family.</textarea>
+                <small class="os-help">Read-only textarea.</small>
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-plan">Plan</label>
+                <select class="os-select" id="demo-plan" name="plan">
+                  <optgroup label="Personal">
+                    <option>Hobby</option>
+                    <option selected>Independent</option>
+                  </optgroup>
+                  <optgroup label="Team">
+                    <option>Studio</option>
+                    <option>Organization</option>
+                  </optgroup>
+                </select>
+                <small class="os-help">Styling the closed select; the popup list follows the OS.</small>
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-plan-disabled">Legacy plan</label>
+                <select class="os-select" id="demo-plan-disabled" disabled>
+                  <option>Archived plan</option>
+                </select>
+                <small class="os-help">Disabled select.</small>
+              </div>
+
+              <div class="os-field">
+                <label class="os-label" for="demo-plan-error">Region</label>
+                <select class="os-select os-select--invalid" id="demo-plan-error" aria-invalid="true" aria-describedby="demo-plan-error-msg">
+                  <option value="">Choose a region…</option>
+                  <option>Europe</option>
+                  <option>North America</option>
+                </select>
+                <small class="os-error" id="demo-plan-error-msg">Select a region to calculate tax.</small>
+              </div>
+            </div>
+          </Example>
+
+          <Example id="selection" title="Checkboxes, radio buttons &amp; switches" description="Native inputs with themed surfaces. Checked, indeterminate, disabled and mixed states remain fully keyboard-operable." code={choiceCode}>
+            <div class="pg-cols">
+              <div class="os-choice-group">
+                <span class="os-legend">Notifications</span>
+                <label class="os-choice" for="demo-terms">
+                  <input class="os-checkbox" id="demo-terms" type="checkbox" checked>
+                  <span class="os-choice__text">Send me release notes</span>
+                </label>
+                <label class="os-choice" for="demo-beta">
+                  <input class="os-checkbox" id="demo-beta" type="checkbox">
+                  <span class="os-choice__text">Join the beta channel</span>
+                </label>
+                <label class="os-choice" for="demo-partial">
+                  <input class="os-checkbox" id="demo-partial" type="checkbox" data-indeterminate>
+                  <span class="os-choice__text">Some team members notified</span>
+                </label>
+                <label class="os-choice" for="demo-check-disabled">
+                  <input class="os-checkbox" id="demo-check-disabled" type="checkbox" disabled>
+                  <span class="os-choice__text">Audit log (managed by admin)</span>
+                </label>
+                <label class="os-choice" for="demo-check-disabled-checked">
+                  <input class="os-checkbox" id="demo-check-disabled-checked" type="checkbox" checked disabled>
+                  <span class="os-choice__text">Security alerts (always on)</span>
+                </label>
+              </div>
+
+              <fieldset class="os-choice-group">
+                <legend>Window density</legend>
+                <label class="os-choice" for="demo-density-comfortable">
+                  <input class="os-radio" id="demo-density-comfortable" type="radio" name="demo-density" checked>
+                  <span class="os-choice__text">Comfortable</span>
+                </label>
+                <label class="os-choice" for="demo-density-compact">
+                  <input class="os-radio" id="demo-density-compact" type="radio" name="demo-density">
+                  <span class="os-choice__text">Compact</span>
+                </label>
+                <label class="os-choice" for="demo-density-dense">
+                  <input class="os-radio" id="demo-density-dense" type="radio" name="demo-density">
+                  <span class="os-choice__text">Dense</span>
+                </label>
+                <label class="os-choice" for="demo-density-disabled">
+                  <input class="os-radio" id="demo-density-disabled" type="radio" name="demo-density-disabled" disabled>
+                  <span class="os-choice__text">Custom (unavailable)</span>
+                </label>
+              </fieldset>
+
+              <div class="os-choice-group">
+                <span class="os-legend">Switches <span class="pg-muted">(library extension)</span></span>
+                <label class="os-choice" for="demo-sync">
+                  <input class="os-switch" id="demo-sync" type="checkbox" role="switch" checked>
+                  <span class="os-choice__text">Sync across devices</span>
+                </label>
+                <label class="os-choice" for="demo-telemetry">
+                  <input class="os-switch" id="demo-telemetry" type="checkbox" role="switch">
+                  <span class="os-choice__text">Share anonymous diagnostics</span>
+                </label>
+                <label class="os-choice" for="demo-switch-disabled">
+                  <input class="os-switch" id="demo-switch-disabled" type="checkbox" role="switch" disabled>
+                  <span class="os-choice__text">Developer mode (locked)</span>
+                </label>
+              </div>
+            </div>
+            <p class="pg-note">
+              Toggle switches are a modern control without a direct Windows 95, Platinum or Aqua
+              counterpart; each theme interprets the switch using its own visual vocabulary.
+            </p>
+          </Example>
+
+          <Example id="toggles" title="Range &amp; file inputs" description="Slider tracks and thumbs, plus native file inputs with themed picker buttons." code={rangeFileCode}>
+            <div class="pg-cols">
+              <div class="os-field">
+                <label class="os-label" for="demo-volume">Output volume</label>
+                <input class="os-range" id="demo-volume" type="range" min="0" max="100" value="60">
+                <small class="os-help">Value: 60</small>
+              </div>
+              <div class="os-field">
+                <label class="os-label" for="demo-volume-disabled">Balance</label>
+                <input class="os-range" id="demo-volume-disabled" type="range" min="0" max="100" value="35" disabled>
+                <small class="os-help">Disabled.</small>
+              </div>
+              <div class="os-field">
+                <label class="os-label" for="demo-asset">Project archive</label>
+                <input class="os-file" id="demo-asset" type="file" accept=".zip,.tar.gz">
+                <small class="os-help">ZIP or tar.gz, up to 50 MB.</small>
+              </div>
+              <div class="os-field">
+                <label class="os-label" for="demo-asset-disabled">Legacy archive</label>
+                <input class="os-file" id="demo-asset-disabled" type="file" disabled>
+                <small class="os-help">Disabled file input.</small>
+              </div>
+            </div>
+          </Example>
+
+          <Example
+            id="states"
+            title="State matrix"
+            description="Controlled state examples. Hover and focus previews use the opt-in .os-is-hover and .os-is-focus hooks; hover requires the hover enhancement to be enabled."
+          >
+            <div class="pg-table-wrap">
+              <table class="pg-state-table">
+                <caption class="pg-sr-only">Component states across button, text input and checkbox</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Control</th>
+                    <th scope="col">Default</th>
+                    <th scope="col">Hover</th>
+                    <th scope="col">Focus</th>
+                    <th scope="col">Active</th>
+                    <th scope="col">Disabled</th>
+                    <th scope="col">Read-only</th>
+                    <th scope="col">Checked</th>
+                    <th scope="col">Invalid</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Button</th>
+                    <td><button class="os-button" type="button">Go</button></td>
+                    <td><button class="os-button os-is-hover" type="button">Go</button></td>
+                    <td><button class="os-button os-is-focus" type="button">Go</button></td>
+                    <td><button class="os-button os-is-active" type="button">Go</button></td>
+                    <td><button class="os-button" type="button" disabled>Go</button></td>
+                    <td><span class="pg-muted">n/a</span></td>
+                    <td><button class="os-button os-button--primary" type="button" aria-pressed="true">On</button></td>
+                    <td><button class="os-button os-button--danger" type="button">Delete</button></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Input</th>
+                    <td><input class="os-input pg-state-input" type="text" value="Text" aria-label="Default input"></td>
+                    <td><input class="os-input os-is-hover pg-state-input" type="text" value="Text" aria-label="Hover input"></td>
+                    <td><input class="os-input os-is-focus pg-state-input" type="text" value="Text" aria-label="Focused input"></td>
+                    <td><input class="os-input pg-state-input" type="text" value="Text" aria-label="Active input"></td>
+                    <td><input class="os-input pg-state-input" type="text" value="Text" aria-label="Disabled input" disabled></td>
+                    <td><input class="os-input pg-state-input" type="text" value="Text" aria-label="Read-only input" readonly></td>
+                    <td><span class="pg-muted">n/a</span></td>
+                    <td><input class="os-input pg-state-input" type="email" value="bad@" aria-invalid="true" aria-label="Invalid input"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Checkbox</th>
+                    <td><label class="os-choice"><input class="os-checkbox" type="checkbox" aria-label="Default checkbox"></label></td>
+                    <td><label class="os-choice os-is-hover"><input class="os-checkbox" type="checkbox" aria-label="Hover checkbox"></label></td>
+                    <td><label class="os-choice"><input class="os-checkbox os-is-focus" type="checkbox" aria-label="Focused checkbox"></label></td>
+                    <td><label class="os-choice os-is-active"><input class="os-checkbox" type="checkbox" aria-label="Active checkbox"></label></td>
+                    <td><label class="os-choice"><input class="os-checkbox" type="checkbox" disabled aria-label="Disabled checkbox"></label></td>
+                    <td><span class="pg-muted">n/a</span></td>
+                    <td><label class="os-choice"><input class="os-checkbox" type="checkbox" checked aria-label="Checked checkbox"></label></td>
+                    <td><label class="os-choice"><input class="os-checkbox" type="checkbox" aria-invalid="true" aria-label="Invalid checkbox"></label></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="pg-note">
+              Disabled buttons keep their shape but lose the raised affordance where the theme
+              historically did so. Windows 95 disables with etched text; Aqua fades the surface;
+              Modern Tactile removes the shadow.
+            </p>
+          </Example>
+
+          <Example id="surfaces" title="Surfaces &amp; primitives" description="The same raised/recessed vocabulary used by the controls, plus dividers and the pinstripe utility." code={primitiveCode}>
+            <div class="pg-primitives">
+              <div class="os-raised pg-primitive">Raised surface</div>
+              <div class="os-recessed pg-primitive">Recessed surface</div>
+              <div class="os-well pg-primitive">Well (field surface)</div>
+              <div class="os-elevated pg-primitive">Elevated / overlay</div>
+            </div>
+            <hr class="os-divider">
+            <div class="os-raised os-pinstripe pg-primitive">Pinstripe utility (repeating-linear-gradient)</div>
+            <p class="pg-note">
+              All surfaces are drawn with borders, box-shadows and CSS gradients. No raster images
+              or background artwork are used to simulate bevels. The only embedded graphics are
+              small SVG icons (check marks, arrows, search glyph) drawn in code.
+            </p>
+          </Example>
+
+          <section class="pg-card" id="tokens-live" aria-labelledby="pg-tokens-title">
+            <header class="pg-card__head">
+              <h2 class="pg-card__title" id="pg-tokens-title">Active tokens</h2>
+              <p class="pg-card__desc">
+                Computed values read from the preview scope. Every visual property is driven by
+                documented <code>--os-*</code> custom properties.
+              </p>
+            </header>
+            <div class="pg-demo">
+              <dl class="pg-token-list" id="pg-computed-tokens"></dl>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="pg-footer">
+        <p>
+          Oseras is an independent open-source project. Windows, Mac OS and other product names are
+          used only to identify historical design references; there is no affiliation or endorsement.
+          No proprietary OS assets, fonts or icons are bundled.
+        </p>
+        <p>
+          <a href="https://github.com/oseras/oseras">Repository docs</a> cover architecture, token
+          contracts and theme references. <span class="pg-muted">Package name <code>@oseras/css</code> is provisional.</span>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="pg-toast" id="pg-toast" role="status" aria-live="polite"></div>
+</Base>
+
+<script>
+  import "../scripts/playground";
+</script>

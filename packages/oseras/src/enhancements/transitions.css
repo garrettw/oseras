@@ -1,0 +1,40 @@
+/*
+ * Enhancement: transitions (layer: os.enhancements).
+ *
+ * Smooths state changes on interactive controls. The baseline
+ * prefers-reduced-motion rule in os.base collapses these durations.
+ */
+
+:is(
+    [data-os-enhancements~="transitions"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  :is(
+    .os-button,
+    .os-input,
+    .os-textarea,
+    .os-select,
+    .os-checkbox,
+    .os-radio,
+    .os-switch,
+    .os-range,
+    .os-file,
+    .os-choice
+  ) {
+  transition-duration: var(--os-transition-duration, 120ms);
+  transition-timing-function: ease-out;
+  transition-property:
+    color, background-color, border-color, box-shadow, outline-color, filter, text-decoration-color;
+}
+
+:is(
+    [data-os-enhancements~="transitions"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  :is(.os-switch, .os-range)::before {
+  transition:
+    inset-inline-start var(--os-transition-duration, 120ms) ease-out,
+    background-color var(--os-transition-duration, 120ms) ease-out;
+}

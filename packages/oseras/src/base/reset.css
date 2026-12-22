@@ -1,0 +1,22 @@
+/*
+ * Oseras opt-in reset (layer: os.reset).
+ *
+ * Nothing here touches bare HTML elements. Apply .os-scope to a container
+ * (often <body>) to opt into box-sizing and base typography for descendants.
+ */
+
+.os-scope,
+.os-scope *,
+.os-scope *::before,
+.os-scope *::after {
+  box-sizing: border-box;
+}
+
+.os-scope {
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  line-height: var(--os-line-height);
+  color: var(--os-color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

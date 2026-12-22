@@ -1,0 +1,271 @@
+# AGENTS.md — Oseras operational guide
+
+This file is for AI coding agents and contributors who need to change the repository safely.
+Read it before editing. It does not repeat the user-facing introduction in `README.md`.
+
+## 1. Repository map
+
+```text
+packages/oseras/                 @oseras/css — the only publishable package
+  src/
+    base/
+      reset.css                  opt-in (.os-scope) box-sizing + base typography
+      base.css                   shared low-level conventions (selection, boxing)
+      components.css             structural/accessibility scaffolding for all components
+    primitives/
+      surfaces.css               .os-raised/.os-recessed/.os-well/.os-elevated/.os-divider
+    themes/
+      modern-tactile/{tokens,components}.css   default visual identity
+      windows-95/{tokens,components}.css
+      macos-platinum/{tokens,components}.css
+      macos-aqua/{tokens,components}.css
+    enhancements/
+      hover.css focus.css transitions.css modern-spacing.css modern-colors.css modern-geometry.css
+    utilities/
+      pinstripe.css preview-states.css
+  scripts/build.mjs              fragment concatenation -> dist/ + lightningcss validation
+  dist/                          generated; never edit by hand
+apps/playground/                 @oseras/playground — Astro static documentation/preview site
+  src/
+    layouts/Base.astro           imports "@oseras/css" (full bundle) + playground.css
+    pages/index.astro            the playground UI and all component examples
+    pages/fixture.astro          stable visual-regression fixture (theme via query string)
+    scripts/playground.ts        vanilla TS controller: config, tokens, URL, copy helpers
+    styles/playground.css        chrome styles using pg-* classes and --pg-* variables
+tests/
+  playwright.config.ts           projects: visual, accessibility
+  integration/*.test.mjs         Node test runner; package/CSS architecture invariants
+  accessibility/*.spec.ts        axe-core + keyboard/a11y behavior
+  visual/*.spec.ts               per-theme screenshots of /fixture/
+docs/
+  architecture/                  css-architecture.md, enhancements.md, browser-support.md
+  design-references/             modern-tactile.md, windows-95.md, macos-platinum.md, macos-aqua.md
+  contributing/extending.md      procedures for components/themes/enhancements
+```
+
+## 2. Commands
+
+Run from the repository root. pnpm is required (pinned to `pnpm@10.34.10` via `packageManager`).
+
+```bash
+pnpm install
+pnpm build            # builds @oseras/css then the static playground
+pnpm build:css        # library only
+pnpm dev              # builds CSS, runs Astro dev server (apps/playground)
+pnpm preview          # serves apps/playground/dist
+pnpm lint:css         # stylelint on library src + playground styles
+pnpm format           # prettier --write .
+pnpm format:check
+pnpm test:unit        # node --test tests/integration/*.test.mjs  (no build; run pnpm build:css first if dist is stale)
+pnpm test:a11y        # builds, runs Playwright project "accessibility" (starts preview server)
+pnpm test:visual      # builds, runs Playwright project "visual"
+pnpm test:e2e         # builds, runs both Playwright projects
+pnpm test             # unit + e2e
+```
+
+Playwright config: `tests/playwright.config.ts`. It starts `pnpm --filter @oseras/playground
+preview --port 4321` automatically and reuses an existing server locally. If no browser is
+installed: `pnpm exec playwright install chromium`.
+
+Updating visual snapshots intentionally:
+
+```bash
+pnpm build
+pnpm exec playwright test -c tests/playwright.config.ts --project=visual --update-snapshots
+```
+
+Snapshots live in `tests/visual/__screenshots__/`. Review changed PNGs before committing.
+First visual run creates baselines (tests fail until baselines exist or `--update-snapshots` is
+used).
+
+## 3. Hard architectural constraints
+
+1. **CSS-first.** `@oseras/css` has no `dependencies`, no `peerDependencies`, no `main`/`module`
+   JS entry, and no runtime JavaScript. Do not add JS to the package without a compelling
+   documented reason; components must work as native HTML + CSS.
+2. **No build pipeline complexity.** The build is deterministic concatenation + validation in
+   `packages/oseras/scripts/build.mjs`. Do not add PostCSS/Sass/LightningCSS transforms to the
+   output; lightningcss is used only to parse/validate.
+3. **Source files are unwrapped; dist files are wrapped per layer.** Never write `@layer { }`
+   blocks inside `packages/oseras/src/**`. The build script wraps each fragment in its declared
+   layer. If you add a source fragment, register it in the manifest in `scripts/build.mjs`
+   (`CORE_FRAGMENTS`, `THEMES`, `ENHANCEMENTS`, `UTILITIES`, `ALL_FRAGMENTS`).
+4. **Cascade layer order is fixed:**
+   `os.reset, os.tokens, os.base, os.theme, os.enhancements, os.utilities, os.overrides`.
+   Every dist file begins with that `@layer` statement.
+5. **Modern Tactile is the default skin.** Core contains Modern Tactile token + component rules
+   on bare `.os-*` classes. Historical themes scope every rule under
+   `[data-os-theme="<id>"]` (tokens may use `:root[data-os-theme=...], [data-os-theme=...]`).
+   Because theme rules have higher specificity and come later in `os.theme`, they override
+   Modern Tactile without `!important`.
+6. **Themes are independent implementations, not token recolors.** Do not force a historical
+   theme to use Modern Tactile's visual logic. A theme may set `--os-border-width: 0` and draw
+   bevels with `box-shadow`, use fixed pixel heights, override fonts, use component-specific
+   gradients, etc. Only names/token interfaces need to stay consistent.
+7. **Enhancements only live in `os.enhancements`.** Each enhancement module is opt-in through
+   selectors combining `[data-os-enhancements~="<name>"]` and the preset attributes
+   (`[data-os-fidelity="modernized"]` / `[data-os-fidelity="contemporary"]`). Enhancements
+   must not restyle resting appearance, must not require each other, and must not change
+   markup. Presets are defined by selectors, not by JavaScript.
+8. **Accessibility baseline is not an enhancement.** Keyboard operation, semantic native
+   controls, visible focus in every theme, `prefers-reduced-motion: reduce` collapse and
+   `forced-colors: active` handling belong in `os.base` and/or themes. Never move them into an
+   optional module, never add `outline: none` without an equivalent replacement, never make
+   the baseline focus style depend on a preset.
+9. **No rasterized/exported UI assets.** Never reference png/jpg/gif/webp/ico or remote URLs in
+   CSS. `url()` is only allowed for inline `data:image/svg+xml` icons (check marks, arrows,
+   search glyph) or local `#` refs. Structural depth must be CSS (borders, box-shadow,
+   gradients, pseudo-elements). No generated images, no background art simulating bevels.
+   This is enforced by `tests/integration/package.test.mjs`.
+10. **Global leakage is forbidden.** Never style bare HTML elements globally. The reset is
+    opt-in via `.os-scope`. Only `.os-*` classes (and `.os-scope` descendants) may be styled.
+    The playground chrome uses `.pg-*` classes / `--pg-*` tokens and must not depend on the
+    previewed theme.
+11. **Do not conflate fidelity and modernization.** Historical themes default to faithful
+    (no hover, transitions, modern spacing/colors/geometry). Any optional enhancement must be
+    gated by the enhancement selectors. When historical appearance conflicts with minimum
+    accessibility (e.g. invisible focus on Windows 95 inputs), keep accessibility and document
+    the visual compromise in the theme's design reference.
+
+## 4. Naming and token conventions
+
+- Component classes: `os-` prefix, BEM-like with single-dash elements and `--` modifiers:
+  `.os-button`, `.os-button--primary`, `.os-button__icon`, `.os-choice__text`.
+- State/utility hooks: `.os-is-active`, `.os-is-hover`, `.os-is-focus`. Use `:is()`/`:where()`
+  rather than adding new state class names.
+- Private/theme-local variables: `--win-*`, `--mac-*`, `--aqua-*`. Shared design tokens:
+  `--os-*`, defined in a theme's `tokens.css` (never in `components.css`).
+- Token groups in every theme: typography (`--os-font-*`), surfaces (`--os-color-canvas`,
+  `-surface`, `-raised`, `-raised-hover`, `-recessed`, `-field`, `-field-hover`,
+  `-field-readonly`, `-field-disabled`), text (`--os-color-text*`, `-placeholder`), accent and
+  status (`-accent*`, `-danger*`, `-selection-bg/-text`), edges (`--os-edge-*`,
+  `--os-border-width`), dimensionality (`--os-shadow-*`, `--os-highlight`), radii
+  (`--os-radius*`), control metrics (`--os-control-*`), focus (`--os-focus-ring-*`),
+  enhancement hooks (`--os-hover-filter`, `--os-transition-duration`).
+- Any `var(--os-*)` reference without a fallback must be declared in `index.css`; a test
+  enforces this. Prefer fallbacks for hook tokens that only enhancements use.
+- Stylelint enforces class pattern `^(os|pg|is)-...` and custom property pattern
+  `^(os|win|mac|macos|aqua|pg)-...` (note: theme-local vars like `--win-face`, `--mac-*`,
+  `--aqua-*`, `--pg-*` are in CSS but stylelint's `custom-property-pattern` checks declarations;
+  if stylelint flags a new variable prefix, adjust the config deliberately rather than
+  disabling the rule silently). Run `pnpm lint:css` after CSS edits.
+
+## 5. Procedures
+
+### Add a component
+
+1. Add structural/accessibility scaffolding (layout, disabled/readonly/invalid hooks, native
+   control normalization) to `src/base/components.css` if it is theme-independent.
+2. Add Modern Tactile visuals to `src/themes/modern-tactile/components.css` (use tokens; add new
+   tokens to its `tokens.css` and to every other theme's `tokens.css` with appropriate values).
+3. Add independent rules to each historical theme's `components.css`, scoped with that theme's
+   attribute. Do not assume Modern Tactile's rules should merely be recolored.
+4. Add enhancement behavior only to the relevant file(s) in `src/enhancements/`, gated by the
+   enhancement selectors and `:focus-visible`/hover etc. Add `.os-is-hover`/`.os-is-focus`/active
+   preview support where the state cannot be triggered statically.
+5. Add `forced-colors` handling in base or the theme if custom-painted controls lose meaning.
+6. Add an example + markup snippet to `apps/playground/src/pages/index.astro` (use unique `id`s
+   for every demo control, labels, help/error text) and to the fixture
+   `apps/playground/src/pages/fixture.astro` if it belongs in visual regression coverage.
+7. Run `pnpm build`, update visual snapshots after review, and run `pnpm lint:css`,
+   `pnpm format`, `pnpm test`.
+
+### Add a theme
+
+1. Create `src/themes/<id>/tokens.css` and `components.css`. Header comment must state the exact
+   historical version/era reference and the `docs/design-references/<id>.md` path.
+2. Define the full token contract in `tokens.css`, scoped to
+   `:root[data-os-theme="<id>"], [data-os-theme="<id>"]`.
+3. Implement every existing component in `components.css`, scoped under `[data-os-theme="<id>"]`.
+   Preserve historical quirks that matter; explicitly document deliberate deviations for
+   accessibility or native-control limitations.
+4. Register the theme in the build manifest (`packages/oseras/scripts/build.mjs`, `THEMES`), add
+   its `docs/design-references/<id>.md`, add it to `tests/integration/package.test.mjs`
+   (`THEMES`, reference checks), add it to Playwright test lists and to the playground theme
+   list in `apps/playground/src/pages/index.astro`.
+5. Check that `tests/integration/package.test.mjs` confirms isolation from other themes.
+6. Do not feel obligated to implement a theme until the existing three are right. Document new
+   themes as future work instead of shipping half-accurate skins.
+
+### Add an enhancement module
+
+1. Create `src/enhancements/<name>.css`. Root selectors must match:
+   `:is([data-os-enhancements~="<name>"], [data-os-fidelity="modernized"], [data-os-fidelity="contemporary"])`
+   as appropriate for its preset membership.
+2. Register the file in `build.mjs` `ENHANCEMENTS`; add the token to the playground checkbox
+   list (`enhancements` array), preset arrays in `apps/playground/src/scripts/playground.ts`
+   (`PRESETS`, `PRESET_NOTES` if preset membership changes), README table and AGENTS.
+3. Keep it compatible with all themes; if a theme needs adjustment, add a scoped rule inside
+   the enhancement file (still in `os.enhancements`) rather than editing the theme's resting
+   rules. Never move essential accessibility into it.
+4. Add/extend tests if the enhancement affects state previews, motion, or contrast.
+
+## 6. Playground conventions
+
+- The preview stage is `#pg-stage` inside `index.astro`; it carries `data-os-theme`,
+  `data-os-fidelity`/`data-os-enhancements` and `data-os-depth`. Do not put theme attributes
+  on the playground chrome; chrome stays Modern Tactile.
+- State lives in vanilla TypeScript (`src/scripts/playground.ts`). URL parameters:
+  `theme`, `fidelity` (`faithful|modernized|contemporary|custom`), `enh` (comma list, only with
+  custom), `depth`, `surface`, `accent`, `edge`, `shadow`, `radius` (tokens only when Modern
+  Tactile is active; hex colors without `#` or encoded `#` both parse because URLSearchParams
+  decodes).
+- Token sliders create CSS variable overrides using `color-mix`-like hex mixing helpers in TS
+  (pure JS) and apply inline custom properties on `#pg-stage` only for Modern Tactile. Clear
+  inline token props for other themes so historical tokens are not overridden.
+- Copy buttons: use the existing `copyText` helper and toast. Generated CSS comes from
+  `buildTokenCss()`; keep it in sync with any new token controls.
+- Demo markup in `index.astro` must use real library classes only (no fake/screenshot-only
+  controls). The visual fixture page is `/fixture/` and reads its theme/preset/enhancement from
+  the query string in an inline script.
+- Playground CSS uses `.pg-*` classes and `--pg-*` variables. Never put playground-only styles
+  in the library, and never style `.os-*` from playground.css except through documented
+  tokens/states.
+
+## 7. Testing expectations
+
+- Any CSS architecture change: run `pnpm lint:css`, `pnpm build`, `pnpm test:unit`.
+- Any component/theme/enhancement/playground change: run `pnpm test:e2e` (or at least
+  `test:a11y` plus `test:visual`). Refresh snapshots only after inspecting the diff.
+- New themes/enhancements must be added to the Playwright test matrices (theme lists in
+  `tests/visual/states.spec.ts`, `tests/accessibility/a11y.spec.ts`, `keyboard.spec.ts`) and
+  snapshots generated.
+- Never weaken accessibility assertions or `axe` rules to make a change pass. Fix contrast,
+  labeling or semantics instead. If a rule must be excluded, document why next to the scan.
+- Integration tests assert: layer statements, theme isolation, dependency-free package, no
+  raster/external assets, token reference resolution, opt-in reset, and presence of docs.
+  Keep these invariants in mind when adding files.
+
+## 8. Known limitations & decisions to preserve
+
+- Native `<select>` and date pickers have browser/OS-drawn popups; only the closed control is
+  themed. This is documented rather than replacing native controls.
+- Switch controls have no direct historical counterpart in Windows 95/Platinum/Aqua; they are
+  library extensions styled in each theme's vocabulary. Do not claim historical accuracy for
+  them.
+- Windows 95 focus indicators: the historical UI used a dotted inner rectangle on buttons and
+  no visible focus ring on text fields. Oseras keeps the dotted button treatment and adds a
+  minimal 1px visible outline on fields/selects to satisfy accessibility; this is a documented
+  intentional deviation.
+- Mac OS 9 Platinum reference details (e.g., default-button ring geometry and highlight blue)
+  are approximations where trusted offline references were limited; the design reference lists
+  what was verified and what is an assumption. Refine only with trustworthy references.
+- Aqua is referenced to the early 10.1–10.4 era before the 10.5 Leopard flattening. Do not mix
+  in later macOS styling. The glossy blue is CSS gradients, not images.
+- Fonts are never bundled. Theme font stacks fall back gracefully; original system fonts
+  (MS Sans Serif, Charcoal, Geneva, Lucida Grande) are not distributed.
+- Package name `@oseras/css` is provisional; nothing is published to npm. Do not assume
+  ownership or publish without verifying.
+- When changing token values, remember `apps/playground/src/scripts/playground.ts` has default
+  token control values (surface `#eef0f2`, accent `#2c67ad`, radius 5, edge 50, shadow 35) that
+  intentionally approximate the Modern Tactile defaults; update them together if defaults
+  move.
+
+## 9. Style of work
+
+- Prefer small, buildable increments; run the build after each structural change.
+- Match surrounding code style: double quotes in JS/TS/Astro, 2-space indentation in Astro/TS,
+  Prettier handles formatting.
+- Do not reintroduce frameworks into the playground; Astro + vanilla TypeScript is deliberate.
+- When making a decision that affects future work, update this file and the relevant doc in
+  `docs/architecture/` or `docs/contributing/`.

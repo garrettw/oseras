@@ -1,0 +1,98 @@
+/*
+ * Mac OS X Aqua theme — tokens (layer: os.tokens).
+ *
+ * Reference: Apple Mac OS X 10.1 through 10.4 "Aqua" appearance (the
+ * pinstriped, pill-button, glossy-blue era before Mac OS X 10.5 Leopard).
+ * See docs/design-references/macos-aqua.md.
+ */
+
+:root[data-os-theme="macos-aqua"],
+[data-os-theme="macos-aqua"] {
+  color-scheme: light;
+
+  --os-font-family:
+    "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --os-font-mono: Monaco, "Courier New", monospace;
+  --os-font-size: 13px;
+  --os-font-size-small: 11px;
+  --os-line-height: 1.4;
+  --os-font-weight-label: 400;
+
+  --os-color-canvas: #8fa8c8;
+  --os-color-surface: #ececec;
+  --os-color-raised: #f6f6f6;
+  --os-color-raised-hover: #fff;
+  --os-color-recessed: #dcdcdc;
+  --os-color-field: #fff;
+  --os-color-field-hover: #f9fcff;
+  --os-color-field-readonly: #f0f0f0;
+  --os-color-field-disabled: #e4e4e4;
+
+  --os-color-text: #1a1a1a;
+  --os-color-text-muted: #4b4b4b;
+  --os-color-text-disabled: #8a8a8a;
+  --os-color-text-placeholder: #69707a;
+
+  --os-color-accent: #1b6ad0;
+  --os-color-accent-strong: #134f9e;
+  --os-color-accent-text: #fff;
+  --os-color-accent-soft: #d7e8fb;
+  --os-color-danger: #c02a20;
+  --os-color-danger-soft: #fbe7e5;
+  --os-color-selection-bg: #4b9cf5;
+  --os-color-selection-text: #fff;
+
+  --os-hover-filter: brightness(1.04);
+
+  --aqua-ink: #4a4a4a;
+  --aqua-pinstripe: repeating-linear-gradient(180deg, #f5f5f5 0 1px, #e9e9e9 1px 2px);
+  --os-color-pinstripe: var(--aqua-pinstripe);
+  --aqua-white-face: linear-gradient(180deg, #fff 0%, #f8f8f8 48%, #dcdcdc 50%, #f2f2f2 100%);
+  --aqua-white-face-active: linear-gradient(180deg, #c9c9c9 0%, #dedede 60%, #e8e8e8 100%);
+  --aqua-blue-face:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 72%) 0%,
+      rgb(255 255 255 / 30%) 43%,
+      rgb(255 255 255 / 0%) 44%
+    ),
+    linear-gradient(180deg, #74c2fa 0%, #4299ed 48%, #1c72d8 50%, #2a8cec 100%);
+  --aqua-blue-face-active: linear-gradient(180deg, #1a67c4 0%, #2a82dd 50%, #1c70d0 100%);
+
+  --os-border-width: 1px;
+  --os-edge-light: #fff;
+  --os-edge-mid: #9b9b9b;
+  --os-edge-dark: #5e5e5e;
+  --os-edge-strong: #2f2f2f;
+
+  --os-shadow-raised:
+    inset 0 1px 0 rgb(255 255 255 / 95%), inset 0 -1px 1px rgb(0 0 0 / 8%),
+    0 1px 2px rgb(0 0 0 / 22%);
+  --os-shadow-raised-pressed:
+    inset 0 1px 4px rgb(0 0 0 / 28%), inset 0 -1px 0 rgb(255 255 255 / 35%);
+  --os-shadow-sunken: inset 0 1px 2px rgb(0 0 0 / 22%);
+  --os-shadow-field: inset 0 1px 2px rgb(0 0 0 / 24%);
+  --os-shadow-control: var(--os-shadow-raised);
+  --os-shadow-control-active: var(--os-shadow-raised-pressed);
+  --os-shadow-recessed: var(--os-shadow-sunken);
+  --os-shadow-overlay: 0 6px 18px rgb(0 0 0 / 28%), 0 1px 2px rgb(0 0 0 / 30%);
+
+  --os-radius: 7px;
+  --os-radius-small: 4px;
+  --os-radius-field: 5px;
+  --os-radius-control: 999px;
+  --os-radius-pill: 999px;
+
+  --os-control-height: 22px;
+  --os-control-padding-x: 14px;
+  --os-control-padding-y: 2px;
+  --os-control-font-size: 13px;
+  --os-control-gap: 6px;
+
+  /* Aqua focus: soft blue halo */
+  --os-focus-ring-width: 3px;
+  --os-focus-ring-color: rgb(64 156 255 / 75%);
+  --os-focus-ring-offset: 1px;
+
+  --os-transition-duration: 120ms;
+}

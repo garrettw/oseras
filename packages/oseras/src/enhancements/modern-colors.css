@@ -1,0 +1,19 @@
+/*
+ * Enhancement: modern-colors (layer: os.enhancements).
+ *
+ * Replaces low-contrast historical accents and status colors with a
+ * contemporary, higher-contrast palette. Applied to the enhancement scope
+ * itself and to any descendant theme scope.
+ */
+
+:is([data-os-enhancements~="modern-colors"], [data-os-fidelity="contemporary"]),
+:is([data-os-enhancements~="modern-colors"], [data-os-fidelity="contemporary"]) [data-os-theme] {
+  --os-color-accent: #2c67ad;
+  --os-color-accent-strong: #23538d;
+  --os-color-accent-soft: #dfe9f6;
+  --os-color-danger: #a92a22;
+  --os-color-danger-soft: #f6e3e1;
+  --os-color-selection-bg: #2c67ad;
+  --os-color-selection-text: #fff;
+  --os-focus-ring-color: #2c67ad;
+}

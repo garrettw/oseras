@@ -1,0 +1,32 @@
+{
+  "name": "@oseras/css",
+  "version": "0.1.0",
+  "description": "Oseras CSS: meaningful dimensionality for modern interfaces, plus historically faithful desktop UI theme packs.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./dist/index.css",
+    "./core": "./dist/core.css",
+    "./themes/*": "./dist/themes/*.css",
+    "./enhancements/*": "./dist/enhancements/*.css",
+    "./utilities/*": "./dist/utilities/*.css",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.30.0"
+  }
+}

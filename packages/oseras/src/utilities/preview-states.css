@@ -1,0 +1,25 @@
+/*
+ * State preview hooks (layer: os.overrides).
+ *
+ * Opt-in utilities for documentation, screenshots and visual tests.
+ * Not required by the library at runtime.
+ *
+ *   .os-is-hover   handled by the hover enhancement (enhancements/hover.css)
+ *   .os-is-active  pressed state for buttons (themes)
+ *   .os-is-focus   visible focus indicator preview (this file)
+ */
+
+:where(
+  .os-button,
+  .os-input,
+  .os-textarea,
+  .os-select,
+  .os-checkbox,
+  .os-radio,
+  .os-switch,
+  .os-range,
+  .os-file
+).os-is-focus {
+  outline: var(--os-focus-ring-width) solid var(--os-focus-ring-color);
+  outline-offset: var(--os-focus-ring-offset);
+}

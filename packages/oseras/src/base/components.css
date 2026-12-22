@@ -1,0 +1,242 @@
+/*
+ * Shared component scaffolding (layer: os.base).
+ *
+ * Layout and accessibility-relevant structure that every theme relies on.
+ * Visual skinning lives in themes/*\/components.css.
+ */
+
+/* Field wrapper ----------------------------------------------------------- */
+
+.os-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  font-family: var(--os-font-family);
+}
+
+.os-label {
+  font-size: var(--os-font-size);
+  font-weight: var(--os-font-weight-label);
+  line-height: 1.3;
+  color: var(--os-color-text);
+}
+
+.os-label__optional {
+  margin-inline-start: 0.25em;
+  font-weight: 400;
+  color: var(--os-color-text-muted);
+}
+
+.os-required {
+  color: var(--os-color-danger);
+  margin-inline-start: 0.15em;
+}
+
+.os-help {
+  display: block;
+  font-size: var(--os-font-size-small);
+  line-height: 1.35;
+  color: var(--os-color-text-muted);
+}
+
+.os-error {
+  display: block;
+  font-size: var(--os-font-size-small);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--os-color-danger);
+}
+
+.os-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.os-field-row > .os-field {
+  flex: 1 1 10rem;
+}
+
+/* Shared control behavior ------------------------------------------------- */
+
+:where(.os-input, .os-textarea, .os-select) {
+  font-family: var(--os-font-family);
+  font-size: var(--os-control-font-size);
+  color: var(--os-color-text);
+  line-height: 1.35;
+}
+
+:where(.os-input, .os-textarea, .os-select)::placeholder {
+  color: var(--os-color-text-placeholder);
+  opacity: 1;
+}
+
+:where(.os-input, .os-textarea, .os-select):disabled {
+  color: var(--os-color-text-disabled);
+  cursor: not-allowed;
+}
+
+:where(.os-input, .os-textarea, .os-select)[readonly]:not(:disabled) {
+  cursor: default;
+}
+
+:where(.os-input, .os-textarea, .os-select):is(
+  [aria-invalid="true"],
+  .os-input--invalid,
+  .os-textarea--invalid,
+  .os-select--invalid
+) {
+  border-color: var(--os-color-danger);
+}
+
+/* Native control normalization hooks -------------------------------------- */
+
+:where(.os-checkbox, .os-radio, .os-switch, .os-range, .os-file, .os-button) {
+  font-family: var(--os-font-family);
+  margin: 0;
+}
+
+:where(.os-checkbox, .os-radio, .os-switch, .os-range, .os-file) {
+  accent-color: var(--os-color-accent);
+}
+
+/* Check / radio / switch rows --------------------------------------------- */
+
+.os-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 1.75rem;
+  font-family: var(--os-font-family);
+  font-size: var(--os-control-font-size);
+  color: var(--os-color-text);
+  cursor: pointer;
+}
+
+.os-choice:has(:disabled) {
+  color: var(--os-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.os-choice__text {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.os-choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--os-font-family);
+}
+
+.os-choice-group > legend,
+.os-legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: var(--os-font-size);
+  font-weight: var(--os-font-weight-label);
+  color: var(--os-color-text);
+}
+
+/* Button group ------------------------------------------------------------ */
+
+.os-button-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+/* Focus ------------------------------------------------------------------- */
+
+/*
+ * Focus visibility is a baseline accessibility requirement and is never
+ * part of the optional `focus` enhancement module. That module only
+ * *amplifies* focus. This block guarantees a visible ring in every theme
+ * unless a theme provides a stronger themed rule.
+ */
+
+:where(
+  .os-button,
+  .os-input,
+  .os-textarea,
+  .os-select,
+  .os-checkbox,
+  .os-radio,
+  .os-switch,
+  .os-range,
+  .os-file
+):focus-visible {
+  outline: var(--os-focus-ring-width) solid var(--os-focus-ring-color);
+  outline-offset: var(--os-focus-ring-offset);
+}
+
+/* Reduced motion baseline ------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .os-scope *,
+  .os-scope *::before,
+  .os-scope *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forced colors baseline -------------------------------------------------- */
+
+@media (forced-colors: active) {
+  :where(
+    .os-button,
+    .os-input,
+    .os-textarea,
+    .os-select,
+    .os-file,
+    .os-raised,
+    .os-recessed,
+    .os-well,
+    .os-elevated
+  ) {
+    border: 1px solid CanvasText;
+    forced-color-adjust: auto;
+  }
+
+  :where(.os-button, .os-select) {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  :where(.os-input, .os-textarea, .os-field) {
+    background: Field;
+    color: FieldText;
+  }
+
+  :where(.os-button):focus-visible,
+  :where(.os-input, .os-textarea, .os-select):focus-visible {
+    outline: 2px solid Highlight;
+  }
+
+  /*
+   * Custom-painted marks disappear when backgrounds and shadows are removed,
+   * so hand these controls back to native system rendering in forced-colors.
+   * State (checked, indeterminate) stays perceivable via the native widget.
+   */
+  :where(.os-checkbox, .os-radio, .os-switch) {
+    appearance: auto;
+    background: none;
+    box-shadow: none;
+  }
+
+  :where(.os-range) {
+    accent-color: Highlight;
+  }
+}

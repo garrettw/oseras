@@ -1,0 +1,26 @@
+/*
+ * Oseras base layer (layer: os.base).
+ *
+ * Shared, low-specificity foundations that are not theme-specific.
+ * Only namespaced classes are touched.
+ */
+
+:where([class^="os-"], [class*=" os-"]),
+:where([class^="os-"], [class*=" os-"])::before,
+:where([class^="os-"], [class*=" os-"])::after {
+  box-sizing: border-box;
+}
+
+.os-scope {
+  accent-color: var(--os-color-accent);
+}
+
+.os-scope ::selection {
+  background: var(--os-color-selection-bg);
+  color: var(--os-color-selection-text);
+}
+
+.os-scope :where(.os-input, .os-textarea, .os-select)::selection {
+  background: var(--os-color-selection-bg);
+  color: var(--os-color-selection-text);
+}

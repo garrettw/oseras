@@ -1,0 +1,29 @@
+/*
+ * Enhancement: focus (layer: os.enhancements).
+ *
+ * Baseline focus visibility is always present and is not part of this
+ * module. This module *amplifies* the indicator (wider, offset ring) for
+ * themes whose native focus treatment is subtle.
+ *
+ * `.os-is-focus` previews the state without keyboard focus.
+ */
+
+:is(
+    [data-os-enhancements~="focus"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  :is(
+    .os-button,
+    .os-input,
+    .os-textarea,
+    .os-select,
+    .os-checkbox,
+    .os-radio,
+    .os-switch,
+    .os-range,
+    .os-file
+  ):is(:focus-visible, .os-is-focus) {
+  outline: 3px solid var(--os-focus-ring-color);
+  outline-offset: 2px;
+}

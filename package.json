@@ -1,0 +1,31 @@
+{
+  "name": "oseras",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Oseras — a CSS-first design system exploring meaningful dimensionality in classic and contemporary interfaces.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "dev": "pnpm --filter @oseras/css build && pnpm --filter @oseras/playground dev",
+    "build": "pnpm --filter @oseras/css build && pnpm --filter @oseras/playground build",
+    "build:css": "pnpm --filter @oseras/css build",
+    "preview": "pnpm --filter @oseras/playground preview",
+    "lint:css": "stylelint \"packages/oseras/src/**/*.css\" \"apps/playground/src/styles/**/*.css\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm test:unit && pnpm test:e2e",
+    "test:unit": "node --test tests/integration/*.test.mjs",
+    "test:e2e": "pnpm build && playwright test -c tests/playwright.config.ts",
+    "test:visual": "pnpm build && playwright test -c tests/playwright.config.ts --project=visual",
+    "test:a11y": "pnpm build && playwright test -c tests/playwright.config.ts --project=accessibility",
+    "test:integration": "node --test tests/integration/*.test.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.56.0",
+    "prettier": "^3.4.0",
+    "stylelint": "^16.10.0",
+    "stylelint-config-standard": "^38.0.0",
+    "typescript": "^5.6.0"
+  }
+}

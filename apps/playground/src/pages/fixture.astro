@@ -1,0 +1,216 @@
+---
+import "@oseras/css";
+---
+
+<!doctype html>
+<html lang="en" data-os-theme="modern-tactile" data-os-fidelity="faithful">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oseras visual fixture</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #c9ced6;
+      }
+
+      #fixture {
+        box-sizing: border-box;
+        width: 760px;
+        padding: 22px 24px 26px;
+        background: var(--os-color-surface);
+        color: var(--os-color-text);
+      }
+
+      #fixture .fx-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      #fixture .fx-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px 18px;
+        align-items: start;
+      }
+
+      #fixture .fx-group + .fx-group {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--os-edge-mid);
+      }
+
+      #fixture .fx-surface {
+        padding: 8px 11px;
+        font-family: var(--os-font-family);
+        font-size: var(--os-font-size);
+      }
+
+      #fixture .fx-caption {
+        margin: 0 0 8px;
+        font-family: var(--pg-mono, ui-monospace, monospace);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--os-color-text-muted);
+      }
+    </style>
+    <script is:inline>
+      // Theme is chosen by query string so one static fixture can be captured
+      // identically in every theme.
+      (function () {
+        const params = new URLSearchParams(location.search);
+        const html = document.documentElement;
+        const theme = params.get("theme");
+        if (theme) html.dataset.osTheme = theme;
+        const fidelity = params.get("fidelity");
+        if (fidelity) html.dataset.osFidelity = fidelity;
+        const enh = params.get("enh");
+        if (enh) {
+          delete html.dataset.osFidelity;
+          html.dataset.osEnhancements = enh;
+        }
+        const depth = params.get("depth");
+        if (depth) html.dataset.osDepth = depth;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="fixture" class="os-scope">
+      <div class="fx-group">
+        <p class="fx-caption">Buttons</p>
+        <div class="fx-row">
+          <button class="os-button os-button--primary" type="button">Save changes</button>
+          <button class="os-button os-button--secondary" type="button">Preview</button>
+          <button class="os-button" type="button">Default</button>
+          <button class="os-button os-button--danger" type="button">Delete</button>
+          <button class="os-button os-is-active" type="button">Pressed</button>
+          <button class="os-button" type="button" disabled>Disabled</button>
+          <button class="os-button os-is-hover" type="button">Hover preview</button>
+          <button class="os-button os-is-focus" type="button">Focus preview</button>
+        </div>
+      </div>
+
+      <div class="fx-group">
+        <p class="fx-caption">Fields</p>
+        <div class="fx-grid">
+          <div class="os-field">
+            <label class="os-label" for="fx-email">Email address</label>
+            <input class="os-input" id="fx-email" type="email" placeholder="you@example.com" value="ada@example.com" />
+            <small class="os-help">We never share your email.</small>
+          </div>
+          <div class="os-field">
+            <label class="os-label" for="fx-invalid">Email (invalid)</label>
+            <input class="os-input" id="fx-invalid" type="email" value="not-an-email" aria-invalid="true" />
+            <small class="os-error">Enter a complete email address.</small>
+          </div>
+          <div class="os-field">
+            <label class="os-label" for="fx-disabled">Disabled</label>
+            <input class="os-input" id="fx-disabled" type="text" value="Unavailable" disabled />
+            <small class="os-help">Not editable.</small>
+          </div>
+          <div class="os-field">
+            <label class="os-label" for="fx-readonly">Read-only</label>
+            <input class="os-input" id="fx-readonly" type="text" value="ws_8f3a-platinum" readonly />
+            <small class="os-help">Selectable, not editable.</small>
+          </div>
+          <div class="os-field">
+            <label class="os-label" for="fx-search">Search</label>
+            <input class="os-input os-input--search" id="fx-search" type="search" placeholder="Search components…" />
+          </div>
+          <div class="os-field">
+            <label class="os-label" for="fx-select">Plan</label>
+            <select class="os-select" id="fx-select">
+              <option>Hobby</option>
+              <option selected>Independent</option>
+              <option>Studio</option>
+            </select>
+          </div>
+          <div class="os-field">
+            <label class="os-label" for="fx-number">Seats</label>
+            <input class="os-input os-input--number" id="fx-number" type="number" value="4" min="1" max="20" />
+          </div>
+          <div class="os-field">
+            <label class="os-label" for="fx-date">Start date</label>
+            <input class="os-input os-input--date" id="fx-date" type="date" value="2026-12-22" />
+          </div>
+          <div class="os-field">
+            <label class="os-label" for="fx-textarea">Notes</label>
+            <textarea class="os-textarea" id="fx-textarea" rows="2">Release notes</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="fx-group">
+        <p class="fx-caption">Selection &amp; toggles</p>
+        <div class="fx-grid">
+          <div class="os-choice-group">
+            <span class="os-legend">Checkboxes</span>
+            <label class="os-choice" for="fx-check-on">
+              <input class="os-checkbox" id="fx-check-on" type="checkbox" checked />
+              <span class="os-choice__text">Checked</span>
+            </label>
+            <label class="os-choice" for="fx-check-off">
+              <input class="os-checkbox" id="fx-check-off" type="checkbox" />
+              <span class="os-choice__text">Unchecked</span>
+            </label>
+            <label class="os-choice" for="fx-check-disabled">
+              <input class="os-checkbox" id="fx-check-disabled" type="checkbox" disabled checked />
+              <span class="os-choice__text">Disabled checked</span>
+            </label>
+          </div>
+
+          <fieldset class="os-choice-group">
+            <legend>Radios</legend>
+            <label class="os-choice" for="fx-radio-on">
+              <input class="os-radio" id="fx-radio-on" type="radio" name="fx-radio" checked />
+              <span class="os-choice__text">Comfortable</span>
+            </label>
+            <label class="os-choice" for="fx-radio-off">
+              <input class="os-radio" id="fx-radio-off" type="radio" name="fx-radio" />
+              <span class="os-choice__text">Compact</span>
+            </label>
+            <label class="os-choice" for="fx-radio-disabled">
+              <input class="os-radio" id="fx-radio-disabled" type="radio" name="fx-radio" disabled />
+              <span class="os-choice__text">Dense (unavailable)</span>
+            </label>
+          </fieldset>
+
+          <div class="os-choice-group">
+            <span class="os-legend">Switches &amp; range</span>
+            <label class="os-choice" for="fx-switch-on">
+              <input class="os-switch" id="fx-switch-on" type="checkbox" role="switch" checked />
+              <span class="os-choice__text">Sync enabled</span>
+            </label>
+            <label class="os-choice" for="fx-switch-off">
+              <input class="os-switch" id="fx-switch-off" type="checkbox" role="switch" />
+              <span class="os-choice__text">Diagnostics off</span>
+            </label>
+            <input class="os-range" type="range" min="0" max="100" value="60" aria-label="Output volume" />
+          </div>
+        </div>
+      </div>
+
+      <div class="fx-group">
+        <p class="fx-caption">File &amp; surfaces</p>
+        <div class="fx-grid">
+          <div class="os-field">
+            <label class="os-label" for="fx-file">Project archive</label>
+            <input class="os-file" id="fx-file" type="file" />
+            <small class="os-help">ZIP or tar.gz.</small>
+          </div>
+          <div class="fx-row">
+            <span class="os-raised fx-surface">Raised</span>
+            <span class="os-recessed fx-surface">Recessed</span>
+            <span class="os-well fx-surface">Well</span>
+            <span class="os-elevated fx-surface">Elevated</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

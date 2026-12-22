@@ -1,0 +1,59 @@
+/*
+ * Surface & dimensionality primitives (layer: os.base).
+ *
+ * These classes express the design philosophy in isolation:
+ *   .os-raised     interactive, pressable surface
+ *   .os-recessed   well / container surface
+ *   .os-well       deep recessed region (fields, panes)
+ *   .os-elevated   overlay surface (popovers, dialogs)
+ *
+ * Theme packs must re-implement the visual result of these primitives
+ * with their own historical rules (see themes/*\/).
+ */
+
+.os-raised {
+  background: var(--os-color-raised);
+  border: var(--os-border-width) solid var(--os-edge-mid);
+  border-radius: var(--os-radius-control);
+  box-shadow: var(--os-shadow-raised);
+}
+
+.os-recessed {
+  background: var(--os-color-recessed);
+  border: var(--os-border-width) solid var(--os-edge-mid);
+  border-radius: var(--os-radius-control);
+  box-shadow: var(--os-shadow-recessed);
+}
+
+.os-well {
+  background: var(--os-color-field);
+  border: var(--os-border-width) solid var(--os-edge-dark);
+  border-radius: var(--os-radius-field);
+  box-shadow: var(--os-shadow-field);
+}
+
+.os-elevated {
+  background: var(--os-color-raised);
+  border: var(--os-border-width) solid var(--os-edge-dark);
+  border-radius: var(--os-radius);
+  box-shadow: var(--os-shadow-overlay);
+}
+
+.os-divider {
+  height: 0;
+  margin-block: 0.75rem;
+  border: 0;
+  border-top: var(--os-border-width) solid var(--os-edge-mid);
+  box-shadow: 0 1px 0 var(--os-edge-light);
+}
+
+.os-divider--vertical {
+  width: 0;
+  height: auto;
+  align-self: stretch;
+  margin-block: 0;
+  margin-inline: 0.75rem;
+  border-top: 0;
+  border-left: var(--os-border-width) solid var(--os-edge-mid);
+  box-shadow: 1px 0 0 var(--os-edge-light);
+}

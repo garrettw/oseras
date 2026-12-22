@@ -1,0 +1,37 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  description?: string;
+  code?: string;
+  lang?: string;
+}
+
+const { id, title, description, code, lang = "html" } = Astro.props;
+---
+
+<section class="pg-card" id={id}>
+  <header class="pg-card__head">
+    <h2 class="pg-card__title">{title}</h2>
+    {description && <p class="pg-card__desc">{description}</p>}
+  </header>
+  <div class="pg-demo">
+    <slot />
+  </div>
+  {
+    code && (
+      <details class="pg-code">
+        <summary class="pg-code__summary">
+          <span>Implementation{lang !== "html" ? ` (${lang})` : ""}</span>
+          <span class="pg-code__hint">show markup</span>
+        </summary>
+        <div class="pg-code__body">
+          <button type="button" class="pg-copy" data-copy-code>
+            Copy
+          </button>
+          <pre tabindex="0"><code>{code.trim()}</code></pre>
+        </div>
+      </details>
+    )
+  }
+</section>

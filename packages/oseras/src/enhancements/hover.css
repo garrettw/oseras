@@ -1,0 +1,58 @@
+/*
+ * Enhancement: hover (layer: os.enhancements).
+ *
+ * Adds pointer hover feedback to interactive controls without altering a
+ * theme's resting appearance. Opt in with data-os-enhancements="hover" or
+ * a preset (modernized / contemporary).
+ *
+ * `.os-is-hover` is a documented preview hook that renders the same state
+ * without a pointer (used by the playground and visual tests).
+ */
+
+:is(
+    [data-os-enhancements~="hover"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  .os-button:not(:disabled, [aria-disabled="true"]):is(:hover, .os-is-hover) {
+  filter: var(--os-hover-filter, brightness(1.04));
+}
+
+:is(
+    [data-os-enhancements~="hover"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  .os-file:not(:disabled):is(:hover, .os-is-hover)::file-selector-button {
+  filter: var(--os-hover-filter, brightness(1.04));
+}
+
+:is(
+    [data-os-enhancements~="hover"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  :is(.os-input, .os-textarea, .os-select):not(:disabled, [readonly]):is(:hover, .os-is-hover) {
+  background-color: var(--os-color-field-hover, var(--os-color-field));
+}
+
+:is(
+    [data-os-enhancements~="hover"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  .os-choice:not(:has(:disabled)):is(:hover, .os-is-hover) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+:is(
+    [data-os-enhancements~="hover"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  .os-choice:not(:has(:disabled)):is(:hover, .os-is-hover)
+  :is(.os-checkbox, .os-radio, .os-switch) {
+  border-color: var(--os-edge-strong, var(--os-edge-dark));
+}
