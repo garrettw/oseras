@@ -1,0 +1,86 @@
+/*
+ * Mac OS 9 theme — tokens (layer: os.tokens).
+ *
+ * Reference: Apple Mac OS 9.0-9.2.2 (1999-2001), the final Appearance
+ * Manager Platinum look with Charcoal 12px text and blue highlight. See
+ * docs/design-references/macos-9.md.
+ */
+
+:root[data-os-theme="macos-9"],
+[data-os-theme="macos-9"] {
+  color-scheme: light;
+
+  --os-font-family: Charcoal, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --os-font-mono: Monaco, "Courier New", monospace;
+  --os-font-size: 12px;
+  --os-font-size-small: 11px;
+  --os-line-height: 1.35;
+  --os-font-weight-label: 400;
+
+  --os-color-canvas: #777;
+  --os-color-surface: #ddd;
+  --os-color-raised: #ddd;
+  --os-color-raised-hover: #e4e4e4;
+  --os-color-recessed: #cfcfcf;
+  --os-color-field: #fff;
+  --os-color-field-hover: #f7f9fd;
+  --os-color-field-readonly: #e9e9e9;
+  --os-color-field-disabled: #ddd;
+
+  --os-color-text: #000;
+  --os-color-text-muted: #3c3c3c;
+  --os-color-text-disabled: #6f6f6f;
+  --os-color-text-placeholder: #737373;
+
+  --os-color-accent: #2f62b8;
+  --os-color-accent-strong: #1f4a94;
+  --os-color-accent-text: #fff;
+  --os-color-accent-soft: #d7e2f5;
+  --os-color-danger: #9e2a20;
+  --os-color-danger-soft: #f8e6e3;
+  --os-color-selection-bg: #2f62b8;
+  --os-color-selection-text: #fff;
+
+  --os-hover-filter: brightness(1.03);
+
+  --mac-surface: #ddd;
+  --mac-ink: #1c1c1c;
+  --mac-button-face: linear-gradient(180deg, #f6f6f6 0%, #e4e4e4 48%, #d0d0d0 100%);
+  --mac-button-face-active: linear-gradient(180deg, #bcbcbc 0%, #c9c9c9 55%, #d6d6d6 100%);
+  --mac-pinstripe: repeating-linear-gradient(180deg, #f4f4f4 0 2px, #d8d8d8 2px 4px);
+  --os-color-pinstripe: var(--mac-pinstripe);
+
+  --os-border-width: 1px;
+  --os-edge-light: #fff;
+  --os-edge-mid: #8f8f8f;
+  --os-edge-dark: #1c1c1c;
+  --os-edge-strong: #000;
+
+  --os-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 90%), 0 1px 1px rgb(0 0 0 / 22%);
+  --os-shadow-raised-pressed:
+    inset 0 1px 3px rgb(0 0 0 / 32%), inset 0 -1px 0 rgb(255 255 255 / 45%);
+  --os-shadow-sunken: inset 0 1px 2px rgb(0 0 0 / 24%);
+  --os-shadow-field: inset 0 1px 2px rgb(0 0 0 / 22%);
+  --os-shadow-control: var(--os-shadow-raised);
+  --os-shadow-control-active: var(--os-shadow-raised-pressed);
+  --os-shadow-recessed: var(--os-shadow-sunken);
+  --os-shadow-overlay: 3px 3px 0 rgb(0 0 0 / 30%), 0 0 0 1px var(--mac-ink);
+
+  --os-radius: 4px;
+  --os-radius-small: 3px;
+  --os-radius-field: 3px;
+  --os-radius-control: 7px;
+  --os-radius-pill: 999px;
+
+  --os-control-height: 22px;
+  --os-control-padding-x: 12px;
+  --os-control-padding-y: 3px;
+  --os-control-font-size: 12px;
+  --os-control-gap: 6px;
+
+  --os-focus-ring-width: 3px;
+  --os-focus-ring-color: #2f62b8;
+  --os-focus-ring-offset: 1px;
+
+  --os-transition-duration: 90ms;
+}

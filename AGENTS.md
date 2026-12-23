@@ -21,6 +21,10 @@ packages/oseras/                 @oseras/css — the only publishable package
       windows-98/{tokens,components}.css
       windows-2000/{tokens,components}.css      Windows 2000 / Me shared late-classic theme
       windows-xp/{tokens,components}.css
+      macos-system-6/{tokens,components}.css
+      macos-system-7/{tokens,components}.css
+      macos-8/{tokens,components}.css
+      macos-9/{tokens,components}.css
       macos-platinum/{tokens,components}.css
       macos-aqua/{tokens,components}.css
       macos-snow-leopard/{tokens,components}.css
@@ -49,8 +53,9 @@ tests/
 docs/
   architecture/                  css-architecture.md, enhancements.md, browser-support.md
   design-references/             modern-tactile.md, windows-3.1.md, windows-95.md, windows-98.md,
-                                 windows-2000.md, windows-xp.md, macos-platinum.md, macos-aqua.md,
-                                 macos-snow-leopard.md, macos-lion.md
+                                 windows-2000.md, windows-xp.md, macos-system-6.md,
+                                 macos-system-7.md, macos-8.md, macos-9.md, macos-platinum.md,
+                                 macos-aqua.md, macos-snow-leopard.md, macos-lion.md
   contributing/extending.md      procedures for components/themes/enhancements
 ```
 
@@ -317,6 +322,17 @@ used).
   no visible focus ring on text fields. Oseras keeps the dotted button treatment and adds a
   minimal 1px visible outline on fields/selects to satisfy accessibility; this is a documented
   intentional deviation.
+- Mac System 6 is strictly monochrome: danger/invalid states map to black, grey and extra
+  outlines rather than colour. System 7 keeps 1-bit chrome but uses a blue highlight for
+  selection/focus and a muted red for modern danger/invalid states. Both use inline CSS/SVG
+  marks and never bundle Chicago/Geneva or OS icons.
+- Mac OS 8 (`macos-8`) approximates the earlier 8.0–8.1 darker gray Platinum (black-center
+  radios, 4px controls, square-ish fields); Mac OS 9 (`macos-9`) implements the final
+  9.0–9.2.2 Platinum refinement (blue ring radios, 7px gradient buttons, pinstripe chrome).
+  The existing `macos-platinum` theme remains the legacy 8.5–9.2.2 umbrella implementation.
+- Mac OS 8/9 selects use a gray gradient pop-up face with dual black chevrons; disabled and
+  invalid selects must keep their chevrons and pop-up form rather than collapsing into plain
+  text fields.
 - Mac OS 9 Platinum reference details (e.g., default-button ring geometry and highlight blue)
   are approximations where trusted offline references were limited; the design reference lists
   what was verified and what is an assumption. Refine only with trustworthy references.

@@ -78,6 +78,34 @@ const THEMES = [
     ],
   },
   {
+    name: "macos-system-6",
+    fragments: [
+      src("themes/macos-system-6/tokens.css", "os.tokens"),
+      src("themes/macos-system-6/components.css", "os.theme"),
+    ],
+  },
+  {
+    name: "macos-system-7",
+    fragments: [
+      src("themes/macos-system-7/tokens.css", "os.tokens"),
+      src("themes/macos-system-7/components.css", "os.theme"),
+    ],
+  },
+  {
+    name: "macos-8",
+    fragments: [
+      src("themes/macos-8/tokens.css", "os.tokens"),
+      src("themes/macos-8/components.css", "os.theme"),
+    ],
+  },
+  {
+    name: "macos-9",
+    fragments: [
+      src("themes/macos-9/tokens.css", "os.tokens"),
+      src("themes/macos-9/components.css", "os.theme"),
+    ],
+  },
+  {
     name: "macos-platinum",
     fragments: [
       src("themes/macos-platinum/tokens.css", "os.tokens"),

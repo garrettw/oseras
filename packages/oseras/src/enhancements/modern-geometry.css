@@ -86,6 +86,46 @@
   border-radius: 4px;
 }
 
+/* Mac System 6 / 7: squared fields and outlined buttons gain gentle corners */
+
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="macos-system-6"]
+  :is(.os-input, .os-textarea, .os-select, .os-raised, .os-recessed, .os-well, .os-elevated),
+:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+  [data-os-theme="macos-system-6"]
+  :is(.os-input, .os-textarea, .os-select, .os-raised, .os-recessed, .os-well, .os-elevated),
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="macos-system-7"]
+  :is(.os-input, .os-textarea, .os-select, .os-raised, .os-recessed, .os-well, .os-elevated),
+:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+  [data-os-theme="macos-system-7"]
+  :is(.os-input, .os-textarea, .os-select, .os-raised, .os-recessed, .os-well, .os-elevated) {
+  border-radius: 4px;
+}
+
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="macos-system-6"]
+  :is(.os-switch, .os-switch::before),
+:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+  [data-os-theme="macos-system-6"]
+  :is(.os-switch, .os-switch::before),
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="macos-system-7"]
+  :is(.os-switch, .os-switch::before),
+:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+  [data-os-theme="macos-system-7"]
+  :is(.os-switch, .os-switch::before) {
+  border-radius: 999px;
+}
+
 /* Mac OS 9 Platinum: slightly softer control corners */
 
 :is(

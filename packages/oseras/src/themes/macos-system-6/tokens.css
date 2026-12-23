@@ -1,0 +1,87 @@
+/*
+ * Mac System 6 theme — tokens (layer: os.tokens).
+ *
+ * Reference: Apple System Software 6 (1988), the final monochrome Macintosh
+ * interface, 1-bit black/white with Chicago system text. See
+ * docs/design-references/macos-system-6.md.
+ */
+
+:root[data-os-theme="macos-system-6"],
+[data-os-theme="macos-system-6"] {
+  color-scheme: light;
+
+  --os-font-family: Chicago, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --os-font-mono: Monaco, "Courier New", monospace;
+  --os-font-size: 12px;
+  --os-font-size-small: 11px;
+  --os-line-height: 1.3;
+  --os-font-weight-label: 400;
+
+  /* Flat mid gray is a compact approximation of a 50% black/white desktop. */
+  --os-color-canvas: #808080;
+  --os-color-surface: #fff;
+  --os-color-raised: #fff;
+  --os-color-raised-hover: #fff;
+  --os-color-recessed: #e9e9e9;
+  --os-color-field: #fff;
+  --os-color-field-hover: #fff;
+  --os-color-field-readonly: #efefef;
+  --os-color-field-disabled: #dcdcdc;
+
+  --os-color-text: #000;
+  --os-color-text-muted: #303030;
+  --os-color-text-disabled: #666;
+  --os-color-text-placeholder: #666;
+
+  --os-color-accent: #000;
+  --os-color-accent-strong: #000;
+  --os-color-accent-text: #fff;
+  --os-color-accent-soft: #d9d9d9;
+  --os-color-danger: #000;
+  --os-color-danger-soft: #ececec;
+  --os-color-selection-bg: #000;
+  --os-color-selection-text: #fff;
+
+  --os-hover-filter: brightness(0.97);
+
+  --mac-surface: #fff;
+  --mac-ink: #000;
+  --mac-muted: #666;
+  --mac-button-face: #fff;
+  --mac-button-face-active: #000;
+  --mac-pinstripe: repeating-linear-gradient(180deg, #fff 0 2px, #000 2px 3px);
+  --os-color-pinstripe: var(--mac-pinstripe);
+
+  --os-border-width: 1px;
+  --os-edge-light: #fff;
+  --os-edge-mid: #808080;
+  --os-edge-dark: #000;
+  --os-edge-strong: #000;
+
+  --os-shadow-raised: none;
+  --os-shadow-raised-pressed: none;
+  --os-shadow-sunken: inset 0 0 0 1px var(--mac-ink);
+  --os-shadow-field: none;
+  --os-shadow-control: var(--os-shadow-raised);
+  --os-shadow-control-active: var(--os-shadow-raised-pressed);
+  --os-shadow-recessed: none;
+  --os-shadow-overlay: 2px 2px 0 var(--mac-ink);
+
+  --os-radius: 0;
+  --os-radius-small: 0;
+  --os-radius-field: 0;
+  --os-radius-control: 6px;
+  --os-radius-pill: 999px;
+
+  --os-control-height: 20px;
+  --os-control-padding-x: 12px;
+  --os-control-padding-y: 2px;
+  --os-control-font-size: 12px;
+  --os-control-gap: 6px;
+
+  --os-focus-ring-width: 2px;
+  --os-focus-ring-color: #000;
+  --os-focus-ring-offset: 2px;
+
+  --os-transition-duration: 0ms;
+}
