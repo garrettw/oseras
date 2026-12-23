@@ -28,6 +28,7 @@ const ENHANCEMENTS = [
   "modern-spacing",
   "modern-colors",
   "modern-geometry",
+  "modern-controls",
 ];
 const UTILITIES = ["pinstripe", "preview-states"];
 

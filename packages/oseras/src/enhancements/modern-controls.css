@@ -1,0 +1,53 @@
+/*
+ * Enhancement: modern-controls (layer: os.enhancements).
+ *
+ * Exchanges period-specific control conventions for familiar modern
+ * equivalents where the historical control would otherwise be surprising.
+ *
+ * Windows 3.1 faithful dialogs use the period system-menu box at the left of
+ * the title bar (single click opens the window menu, double click closes).
+ * With modern-controls, that control becomes a familiar top-right close (X)
+ * button instead. The visual swap is CSS-only; the dialog demo in the
+ * playground mirrors the same switch for its click/double-click behavior.
+ */
+
+:is(
+    [data-os-enhancements~="modern-controls"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="windows-3.1"]
+  .os-dialog__close,
+:is([data-os-enhancements~="modern-controls"], [data-os-fidelity="contemporary"])
+  [data-os-theme="windows-3.1"]
+  .os-dialog__close {
+  right: 2px;
+  left: auto;
+  font-size: 16px;
+  color: #fff;
+  text-shadow:
+    -1px 0 #000,
+    0 1px #000,
+    1px 0 #000,
+    0 -1px #000;
+}
+
+:is(
+    [data-os-enhancements~="modern-controls"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="windows-3.1"]
+  .os-dialog__close::before,
+:is([data-os-enhancements~="modern-controls"], [data-os-fidelity="contemporary"])
+  [data-os-theme="windows-3.1"]
+  .os-dialog__close::before {
+  display: none;
+}
+
+:is(
+    [data-os-enhancements~="modern-controls"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="windows-3.1"]
+  .os-dialog__menu,
+:is([data-os-enhancements~="modern-controls"], [data-os-fidelity="contemporary"])
+  [data-os-theme="windows-3.1"]
+  .os-dialog__menu {
+  display: none;
+}

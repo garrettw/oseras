@@ -13,14 +13,14 @@ force modules.
 
 ## Activation matrix
 
-| Mechanism  | Attribute                                            | Module(s) activated                                                       |
-| ---------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
-| Preset     | `data-os-fidelity="faithful"`                        | none (default when attribute absent)                                      |
-| Preset     | `data-os-fidelity="modernized"`                      | hover, focus, transitions                                                 |
-| Preset     | `data-os-fidelity="contemporary"`                    | hover, focus, transitions, modern-spacing, modern-colors, modern-geometry |
-| Individual | `data-os-enhancements="hover"`                       | hover only                                                                |
-| Individual | `data-os-enhancements="transitions modern-geometry"` | those two only                                                            |
-| Individual | `data-os-enhancements="none"`                        | none                                                                      |
+| Mechanism  | Attribute                                            | Module(s) activated                                                                        |
+| ---------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Preset     | `data-os-fidelity="faithful"`                        | none (default when attribute absent)                                                       |
+| Preset     | `data-os-fidelity="modernized"`                      | hover, focus, transitions                                                                  |
+| Preset     | `data-os-fidelity="contemporary"`                    | hover, focus, transitions, modern-spacing, modern-colors, modern-geometry, modern-controls |
+| Individual | `data-os-enhancements="hover"`                       | hover only                                                                                 |
+| Individual | `data-os-enhancements="transitions modern-geometry"` | those two only                                                                             |
+| Individual | `data-os-enhancements="none"`                        | none                                                                                       |
 
 `data-os-fidelity` should be omitted when using individual enhancements so presets do not add
 unwanted modules.
@@ -101,6 +101,22 @@ Only where period geometry is square or nearly square:
 - Lion: panel radius 8px, field radius 5px, control radius 8px, checkbox 4px — rounder
   rectangles, never capsules.
 - Modern Tactile: generic radius tokens shift slightly, button/field radii follow their tokens.
+
+### `modern-controls` (`enhancements/modern-controls.css`)
+
+Exchanges period-only control conventions for familiar modern equivalents without altering
+the theme's palette or geometry:
+
+- Windows 3.1 faithful dialog: `.os-dialog__close` renders as the **left-hand system-menu box**
+  (beveled 20×20px square with a white horizontal bar on the gray face; the dialog title keeps
+  its 26px navy bar). The period behavior is single click opens a window menu
+  (`.os-dialog__menu`), double click closes the dialog.
+- With `modern-controls`, `.os-dialog__close` is positioned at the **top-right** and shows the
+  white outlined × glyph; any `.os-dialog__menu` is hidden. The visual swap is CSS-only; the
+  playground mirrors the behavior switch in its demo JavaScript (synchronizes
+  `aria-label`/`aria-haspopup`/`aria-expanded` and disables the menu/close-mode mismatch).
+- Included in the `contemporary` preset only; individual opt-in via
+  `data-os-enhancements="modern-controls"`. Other themes are unaffected.
 
 ## Reduced motion and accessibility guarantees
 

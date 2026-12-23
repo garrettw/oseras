@@ -208,3 +208,73 @@ test("modal dialog close button and backdrop click dismiss the modal", async ({ 
   await page.mouse.click(5, 5);
   await expect(dialog).not.toHaveAttribute("open", "");
 });
+
+test("Windows 3.1 faithful dialog uses the left system-menu box with single-click menu and double-click close", async ({
+  page,
+}) => {
+  await page.goto("/?theme=windows-3.1&fidelity=faithful", { waitUntil: "networkidle" });
+  const opener = page.locator('[data-os-dialog-open="demo-dialog"]');
+  const dialog = page.locator("#demo-dialog");
+  const button = dialog.locator(".os-dialog__close");
+
+  await opener.click();
+  await expect(dialog).toHaveAttribute("open", "");
+  await expect(button).toHaveAttribute("aria-label", "Window menu");
+  await expect(button).toHaveAttribute("aria-haspopup", "menu");
+
+  const buttonBox = await button.boundingBox();
+  const titleBox = await dialog.locator(".os-dialog__title").boundingBox();
+  expect(buttonBox).not.toBeNull();
+  expect(titleBox).not.toBeNull();
+  expect(buttonBox!.x).toBeLessThan(titleBox!.x + titleBox!.width / 2);
+
+  // Single click opens the period window menu without closing the dialog.
+  await button.click();
+  const menu = dialog.locator(".os-dialog__menu");
+  await expect(menu).toBeVisible();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await expect(menu.locator('[role="menuitem"]')).toHaveCount(6);
+  await expect(menu.locator("[data-system-menu-close]")).toContainText("Close");
+  await expect(menu.locator('[role="menuitem"]:disabled').first()).toContainText("Restore");
+
+  // Escape closes only the menu first, returning focus to the system box.
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+  await expect(dialog).toHaveAttribute("open", "");
+  await expect(button).toBeFocused();
+
+  // Menu Close closes the dialog.
+  await button.click();
+  await expect(menu).toBeVisible();
+  await menu.locator("[data-system-menu-close]").click();
+  await expect(dialog).not.toHaveAttribute("open", "");
+
+  // Double-click on the system box closes the dialog directly.
+  await opener.click();
+  await expect(dialog).toHaveAttribute("open", "");
+  await button.dblclick();
+  await expect(dialog).not.toHaveAttribute("open", "");
+});
+
+test("modern-controls moves the Windows 3.1 dialog control to a top-right X close button", async ({
+  page,
+}) => {
+  await page.goto("/?theme=windows-3.1&fidelity=contemporary", { waitUntil: "networkidle" });
+  const dialog = page.locator("#demo-dialog");
+  const button = dialog.locator(".os-dialog__close");
+
+  await page.locator('[data-os-dialog-open="demo-dialog"]').click();
+  await expect(dialog).toHaveAttribute("open", "");
+  await expect(button).toHaveAttribute("aria-label", "Close dialog");
+  await expect(button).not.toHaveAttribute("aria-haspopup", /.+/);
+
+  const buttonBox = await button.boundingBox();
+  const titleBox = await dialog.locator(".os-dialog__title").boundingBox();
+  expect(buttonBox).not.toBeNull();
+  expect(titleBox).not.toBeNull();
+  expect(buttonBox!.x).toBeGreaterThan(titleBox!.x + titleBox!.width);
+
+  await button.click();
+  await expect(dialog).not.toHaveAttribute("open", "");
+  await expect(dialog.locator(".os-dialog__menu")).toHaveCount(0);
+});

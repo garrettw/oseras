@@ -114,6 +114,7 @@ const ENHANCEMENTS = [
   "modern-spacing",
   "modern-colors",
   "modern-geometry",
+  "modern-controls",
 ].map((name) => src(`enhancements/${name}.css`, "os.enhancements"));
 
 const UTILITIES = [

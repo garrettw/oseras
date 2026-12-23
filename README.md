@@ -58,7 +58,7 @@ Each historical theme is its own component implementation, not a recolored Moder
 
 | Theme                     | Reference                                           | Defining traits                                                                                                                                                                               |
 | ------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Windows 3.1**           | Windows 3.1 (1992), Windows Default scheme          | Square black-outlined 1px bevels, white sunken fields, System-font density, navy selection, unlike any later 3D gray Windows                                                                  |
+| **Windows 3.1**           | Windows 3.1 (1992), Windows Default scheme          | 13px System-font scale, 78px buttons with two-step highlight bevels, 25px white sunken fields, white dialog client areas, navy captions and selection                                         |
 | **Windows 95**            | Windows 95 RTM (1995), 3D gray scheme, 96 DPI       | Two-tone box-shadow bevels, `#c0c0c0` faces, sunken white fields, 11px system text, dotted focus rectangle, navy selection                                                                    |
 | **Windows 98**            | Windows 98 / 98 SE (1998–1999), Windows Standard    | Three-pixel default-button bevel, 75px buttons, 21px fields, navy-on-focus selects, compact checks, thin dark slider track, 2px 3D controls                                                   |
 | **Windows 2000 / Me**     | Windows 2000 Windows Standard and Windows Me (2000) | Warm `#d4d0c8` stone face, softer `#404040` bevels, Tahoma 11px text, deep navy marks and selection; documented hybrid reference                                                              |
@@ -98,14 +98,15 @@ Windows 95 button and does not gain modern hover feedback unless you ask for it.
 Enhancements are small, independent CSS modules that can be layered on top of any theme
 without changing its identity:
 
-| Enhancement       | What it adds                                                        |
-| ----------------- | ------------------------------------------------------------------- |
-| `hover`           | Pointer hover feedback on controls                                  |
-| `focus`           | A wider, more prominent focus ring on top of the always-on baseline |
-| `transitions`     | Smooth state transitions (collapsed under `prefers-reduced-motion`) |
-| `modern-spacing`  | Larger targets and more generous field rhythm                       |
-| `modern-colors`   | Higher-contrast accent and status colors                            |
-| `modern-geometry` | Softer corners where period geometry was square                     |
+| Enhancement       | What it adds                                                                                          |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| `hover`           | Pointer hover feedback on controls                                                                    |
+| `focus`           | A wider, more prominent focus ring on top of the always-on baseline                                   |
+| `transitions`     | Smooth state transitions (collapsed under `prefers-reduced-motion`)                                   |
+| `modern-spacing`  | Larger targets and more generous field rhythm                                                         |
+| `modern-colors`   | Higher-contrast accent and status colors                                                              |
+| `modern-geometry` | Softer corners where period geometry was square                                                       |
+| `modern-controls` | Exchanges period-only controls (e.g. the Windows 3.1 system-menu box) for familiar modern equivalents |
 
 You configure them declaratively on `<html>` or any container:
 
@@ -123,7 +124,7 @@ Or use a convenience preset:
 | -------------------- | ------------------------- |
 | `faithful` (default) | none                      |
 | `modernized`         | `hover focus transitions` |
-| `contemporary`       | all six                   |
+| `contemporary`       | all seven                 |
 
 `data-os-enhancements` accepts any combination, so you are never forced to take the whole
 bundle. Presets are sugar over the same selectors; individual modules stay independently
@@ -188,7 +189,7 @@ Subpath exports:
 - `@oseras/css` → full bundle
 - `@oseras/css/core` → reset, base, Modern Tactile
 - `@oseras/css/themes/modern-tactile`, `/windows-3.1`, `/windows-95`, `/windows-98`, `/windows-2000`, `/windows-xp`, `/macos-platinum`, `/macos-aqua`, `/macos-snow-leopard`, `/macos-lion`
-- `@oseras/css/enhancements/hover`, `/focus`, `/transitions`, `/modern-spacing`, `/modern-colors`, `/modern-geometry`
+- `@oseras/css/enhancements/hover`, `/focus`, `/transitions`, `/modern-spacing`, `/modern-colors`, `/modern-geometry`, `/modern-controls`
 - `@oseras/css/utilities/pinstripe`, `/preview-states`
 
 The built files live in `packages/oseras/dist/` and can also be linked directly with `<link>`
@@ -323,6 +324,15 @@ few lines of optional JavaScript.
 Every theme ships its own dialog chrome: 3D beveled windows with title bars (Windows 3.1
 through 2000), Luna title bars (Blue/Silver/Olive/Energy Blue), Platinum pinstripes, Aqua's
 brushed pinstripe bar and red close button, and a restrained Modern Tactile panel.
+
+In **faithful Windows 3.1**, `.os-dialog__close` is styled as the period **system-menu box at
+the left** of the title bar (beveled square with a horizontal white bar). Period behavior:
+single click opens the window menu, double click closes the dialog. Give the button
+`aria-label="Window menu"` and `aria-haspopup="menu"` in that mode, and wire the menu and
+double-click in JavaScript. With the `modern-controls` enhancement (included in the
+`contemporary` preset), the same element moves to the **top-right as an × close button** and
+behaves as an ordinary close button. The library ships the CSS for the box, the top-right
+swap and the `.os-dialog__menu` system menu; behavior wiring is optional application JS.
 
 **Supporting elements**
 
@@ -539,7 +549,8 @@ Implemented:
   Media Center Energy Blue), Mac OS 9 Platinum, Mac OS X Aqua, Snow Leopard and Lion themes with
   independent component skins and design references.
 - Independent enhancement modules (`hover`, `focus`, `transitions`, `modern-spacing`,
-  `modern-colors`, `modern-geometry`) plus `faithful`, `modernized` and `contemporary` presets.
+  `modern-colors`, `modern-geometry`, `modern-controls`) plus `faithful`, `modernized` and
+  `contemporary` presets.
 - Initial component family: inputs (text, search, password, email, number, date), textarea,
   select, checkbox, radio, switch (extension), range, file, labels/help/error/field groups,
   buttons, native modal dialogs and surface primitives.

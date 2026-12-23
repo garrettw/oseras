@@ -74,3 +74,16 @@ test("the open modal dialog passes automated accessibility checks in every theme
     await expect(dialog).not.toHaveAttribute("open", "");
   }
 });
+
+test("the faithful Windows 3.1 system menu passes automated accessibility checks", async ({
+  page,
+}) => {
+  await page.goto("/?theme=windows-3.1&fidelity=faithful", { waitUntil: "networkidle" });
+  await page.locator('[data-os-dialog-open="demo-dialog"]').click();
+  await page.locator("#demo-dialog .os-dialog__close").click();
+  await expect(page.locator("#demo-dialog .os-dialog__menu")).toBeVisible();
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});

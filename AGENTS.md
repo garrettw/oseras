@@ -27,6 +27,7 @@ packages/oseras/                 @oseras/css — the only publishable package
       macos-lion/{tokens,components}.css
     enhancements/
       hover.css focus.css transitions.css modern-spacing.css modern-colors.css modern-geometry.css
+      modern-controls.css
     utilities/
       pinstripe.css preview-states.css
   scripts/build.mjs              fragment concatenation -> dist/ + lightningcss validation
@@ -246,7 +247,11 @@ used).
 - Demo markup in `index.astro` must use real library classes only (no fake/screenshot-only
   controls). The visual fixture page is `/fixture/` and reads its theme/preset/enhancement/variant
   from the query string in an inline script. The modal dialog demo uses a real `<dialog>` inside
-  the stage; JS only calls `showModal()` / `close()` and handles backdrop clicks.
+  the stage; JS calls `showModal()` / `close()`, handles backdrop clicks, and — on faithful
+  Windows 3.1 — moves the title-bar box to the left as a system menu (single click opens
+  `.os-dialog__menu`, double click closes) while syncing `aria-label`/`aria-haspopup`/`aria-expanded`.
+  `modern-controls` (included in `contemporary`) swaps it to a top-right X close button. Keep
+  the CSS and JS modes in sync via `dialogUsesWin31SystemBox()`.
 - Playground CSS uses `.pg-*` classes and `--pg-*` variables. Never put playground-only styles
   in the library, and never style `.os-*` from playground.css except through documented
   tokens/states.
@@ -282,6 +287,12 @@ used).
   and `close()` wiring is optional application JavaScript. Dialog `::backdrop` is a dark scrim,
   not a historical screenshot/pattern. Do not replace native `<dialog>` with a div-based modal
   without a complete accessible interaction model.
+- Faithful Windows 3.1 dialogs use the period **top-left system-menu box** (beveled square with
+  a horizontal white bar): single click opens the window menu, double click closes the dialog.
+  Do not put a top-right X on faithful Win3.1 dialogs. The `modern-controls` enhancement
+  (contemporary preset) swaps the same `.os-dialog__close` element to a top-right × close button
+  and hides `.os-dialog__menu`; `modernized` keeps the faithful system box. Keep the button's
+  accessible name as "Window menu" in system-box mode and "Close dialog" in close mode.
 - Windows 98 controls use a three-pixel default-button bevel, 75px button minimum, pressed
   text-shadow shift instead of padding shift, 21px fields, navy-on-focus selects, compact check
   marks, a thin dark slider track and beveled window borders. Keep native inputs and accessible

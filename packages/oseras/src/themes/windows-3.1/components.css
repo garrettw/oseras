@@ -1,15 +1,21 @@
 /*
  * Windows 3.1 theme — component skin (layer: os.theme).
  *
- * Scoped by [data-os-theme="windows-3.1"]. Everything is square, outlined in
- * black, and bevelled with single-pixel white/gray inset lines.
+ * Scoped by [data-os-theme="windows-3.1"]. Square, black-outlined controls:
+ * buttons and raised panels carry a two-step white/#dfdfdf highlight and a
+ * #808080 lower edge; fields, wells and pressed buttons use a single 1px
+ * sunken #808080 inset. UI text is 13px in the System font stack.
  */
 
 /* Shared ------------------------------------------------------------------ */
 
-[data-os-theme="windows-3.1"] .os-label,
-[data-os-theme="windows-3.1"] .os-legend {
-  font-weight: 600;
+[data-os-theme="windows-3.1"] .os-label {
+  font-weight: 400;
+}
+
+[data-os-theme="windows-3.1"] .os-legend,
+[data-os-theme="windows-3.1"] .os-choice-group > legend {
+  font-weight: 700;
 }
 
 [data-os-theme="windows-3.1"] .os-help {
@@ -18,11 +24,11 @@
 
 [data-os-theme="windows-3.1"] .os-error {
   color: var(--win31-error);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 [data-os-theme="windows-3.1"] .os-field {
-  gap: 3px;
+  gap: 6px;
 }
 
 /* Primitives -------------------------------------------------------------- */
@@ -37,7 +43,9 @@
 
 [data-os-theme="windows-3.1"] .os-raised {
   background: var(--win31-face);
-  box-shadow: var(--os-shadow-raised);
+  box-shadow:
+    inset 1px 1px var(--win31-light),
+    inset -1px -1px var(--win31-shadow);
 }
 
 [data-os-theme="windows-3.1"] .os-recessed {
@@ -53,13 +61,14 @@
 [data-os-theme="windows-3.1"] .os-elevated {
   background: var(--win31-face);
   box-shadow:
-    var(--os-shadow-raised),
-    2px 2px 0 rgb(0 0 0 / 45%);
+    inset 1px 1px var(--win31-light),
+    inset -1px -1px var(--win31-shadow),
+    4px 4px 0 rgb(0 0 0 / 35%);
 }
 
 [data-os-theme="windows-3.1"] .os-divider {
   height: 2px;
-  margin-block: 6px;
+  margin-block: 8px;
   border: 0;
   background: none;
   box-shadow:
@@ -67,13 +76,24 @@
     inset 0 2px 0 var(--win31-light);
 }
 
+[data-os-theme="windows-3.1"] .os-divider--vertical {
+  width: 2px;
+  height: auto;
+  margin-block: 0;
+  margin-inline: 8px;
+  box-shadow:
+    inset 1px 0 0 var(--win31-shadow),
+    inset 2px 0 0 var(--win31-light);
+}
+
 /* Buttons ----------------------------------------------------------------- */
 
 [data-os-theme="windows-3.1"] .os-button {
-  min-height: 23px;
-  padding: 4px 12px 3px;
-  font-size: 11px;
-  font-weight: 600;
+  min-width: 78px;
+  min-height: 28px;
+  padding: 3px 13px;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1;
   color: #000;
   background: var(--win31-face);
@@ -85,7 +105,7 @@
 [data-os-theme="windows-3.1"] .os-button:active:not(:disabled),
 [data-os-theme="windows-3.1"] .os-button.os-is-active,
 [data-os-theme="windows-3.1"] .os-button[aria-pressed="true"]:not(:disabled) {
-  padding: 5px 11px 2px 13px;
+  padding: 4px 12px 2px 14px;
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
@@ -96,23 +116,27 @@
   box-shadow: var(--os-shadow-raised);
 }
 
+/* Default button: 1px face gap + 1px black ring (drawn with box-shadow so
+   outline remains available for keyboard focus) */
 [data-os-theme="windows-3.1"] .os-button--primary {
   color: #000;
   background: var(--win31-face);
   border: 1px solid var(--win31-frame);
+  margin: 2px;
   box-shadow:
-    0 0 0 1px var(--win31-frame),
+    0 0 0 1px var(--win31-face),
+    0 0 0 2px var(--win31-frame),
     var(--os-shadow-raised);
-  margin: 1px;
 }
 
 [data-os-theme="windows-3.1"] .os-button--primary:active:not(:disabled),
 [data-os-theme="windows-3.1"] .os-button--primary.os-is-active,
 [data-os-theme="windows-3.1"] .os-button--primary[aria-pressed="true"]:not(:disabled) {
-  padding: 5px 11px 2px 13px;
+  padding: 4px 12px 2px 14px;
   background: var(--win31-face);
   box-shadow:
-    0 0 0 1px var(--win31-frame),
+    0 0 0 1px var(--win31-face),
+    0 0 0 2px var(--win31-frame),
     var(--os-shadow-raised-pressed);
 }
 
@@ -120,7 +144,8 @@
   color: var(--win31-shadow);
   text-shadow: 1px 1px 0 var(--win31-light);
   box-shadow:
-    0 0 0 1px var(--win31-frame),
+    0 0 0 1px var(--win31-face),
+    0 0 0 2px var(--win31-frame),
     var(--os-shadow-raised);
 }
 
@@ -137,12 +162,13 @@
 [data-os-theme="windows-3.1"] .os-button--danger:active:not(:disabled),
 [data-os-theme="windows-3.1"] .os-button--danger.os-is-active,
 [data-os-theme="windows-3.1"] .os-button--danger[aria-pressed="true"]:not(:disabled) {
-  padding: 5px 11px 2px 13px;
+  padding: 4px 12px 2px 14px;
   background: var(--win31-face);
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
 [data-os-theme="windows-3.1"] .os-button--ghost {
+  min-width: 0;
   background: transparent;
   border-color: transparent;
   box-shadow: none;
@@ -151,30 +177,34 @@
 [data-os-theme="windows-3.1"] .os-button--ghost:active:not(:disabled),
 [data-os-theme="windows-3.1"] .os-button--ghost.os-is-active,
 [data-os-theme="windows-3.1"] .os-button--ghost[aria-pressed="true"]:not(:disabled) {
+  padding: 4px 12px 2px 14px;
   background: transparent;
   border-color: var(--win31-frame);
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
 [data-os-theme="windows-3.1"] .os-button--small {
-  min-height: 20px;
-  padding: 3px 8px 2px;
+  min-width: 0;
+  min-height: 22px;
+  padding: 2px 8px;
+  font-size: 12px;
 }
 
 [data-os-theme="windows-3.1"] .os-button--large {
-  min-height: 30px;
-  padding: 7px 14px 6px;
+  min-height: 34px;
+  padding: 6px 18px;
 }
 
 [data-os-theme="windows-3.1"] .os-button--icon {
-  width: 23px;
+  width: 28px;
+  min-width: 0;
   padding: 0;
 }
 
-/* Win3.1 focus: dotted inset rectangle on buttons, solid ring on fields */
+/* Win3.1 focus: dotted inset rectangle on buttons */
 [data-os-theme="windows-3.1"] .os-button:focus-visible {
   outline: 1px dotted #000;
-  outline-offset: -4px;
+  outline-offset: -5px;
 }
 
 /* Text inputs / textarea / select ------------------------------------------ */
@@ -182,8 +212,8 @@
 [data-os-theme="windows-3.1"] .os-input,
 [data-os-theme="windows-3.1"] .os-textarea,
 [data-os-theme="windows-3.1"] .os-select {
-  padding: 3px 4px;
-  font-size: 11px;
+  padding: 3px 5px;
+  font-size: 13px;
   line-height: 1.3;
   color: #000;
   background-color: var(--os-color-field);
@@ -194,11 +224,12 @@
 
 [data-os-theme="windows-3.1"] .os-input,
 [data-os-theme="windows-3.1"] .os-select {
-  height: 23px;
+  min-height: 25px;
 }
 
 [data-os-theme="windows-3.1"] .os-textarea {
-  min-height: 4.5rem;
+  min-height: 5rem;
+  padding: 4px 5px;
 }
 
 [data-os-theme="windows-3.1"] .os-input:disabled,
@@ -217,8 +248,8 @@
 [data-os-theme="windows-3.1"] .os-input:focus-visible,
 [data-os-theme="windows-3.1"] .os-textarea:focus-visible,
 [data-os-theme="windows-3.1"] .os-select:focus-visible {
-  outline: 1px solid #000;
-  outline-offset: 1px;
+  outline: 1px dotted #000;
+  outline-offset: -4px;
 }
 
 [data-os-theme="windows-3.1"]
@@ -237,41 +268,41 @@
 }
 
 [data-os-theme="windows-3.1"] .os-input--search {
-  padding-inline-start: 22px;
-  background-position: 5px center;
-  background-size: 12px;
+  padding-inline-start: 25px;
+  background-position: 6px center;
+  background-size: 13px;
 }
 
 [data-os-theme="windows-3.1"] .os-input-affix {
-  inset-inline-start: 6px;
+  inset-inline-start: 7px;
 }
 
 [data-os-theme="windows-3.1"] .os-input-affix + .os-input {
-  padding-inline-start: 23px;
+  padding-inline-start: 26px;
 }
 
 [data-os-theme="windows-3.1"] .os-select {
-  padding-inline-end: 22px;
+  padding-inline-end: 25px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%23000' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 6px center;
+  background-position: right 7px center;
   background-size: 8px 5px;
 }
 
 [data-os-theme="windows-3.1"] .os-input--number {
-  width: 6.5rem;
+  width: 7rem;
 }
 
 [data-os-theme="windows-3.1"] .os-input--date {
   width: auto;
-  min-width: 9.5rem;
+  min-width: 10.5rem;
 }
 
 /* Checkbox & radio -------------------------------------------------------- */
 
 [data-os-theme="windows-3.1"] .os-choice {
   gap: 6px;
-  min-height: 20px;
+  min-height: 22px;
   font-weight: 400;
 }
 
@@ -293,7 +324,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='square' d='M2.5 6.5 5 9.2 10.5 3.2'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 11px;
+  background-size: 10px;
 }
 
 [data-os-theme="windows-3.1"] .os-checkbox:indeterminate {
@@ -310,6 +341,10 @@
   box-shadow: var(--os-shadow-sunken);
   background-color: var(--os-color-field);
   background-image: radial-gradient(circle at center, #000 0 2.2px, transparent 2.6px);
+}
+
+[data-os-theme="windows-3.1"] :is(.os-checkbox, .os-radio):active:not(:disabled) {
+  background-color: var(--win31-face);
 }
 
 [data-os-theme="windows-3.1"] .os-checkbox:disabled,
@@ -333,8 +368,8 @@
 /* Switch (library extension, not a Windows 3.1 control) -------------------- */
 
 [data-os-theme="windows-3.1"] .os-switch {
-  width: 38px;
-  height: 20px;
+  width: 42px;
+  height: 24px;
   background: var(--win31-face);
   border: 1px solid var(--win31-frame);
   border-radius: 0;
@@ -344,8 +379,8 @@
 [data-os-theme="windows-3.1"] .os-switch::before {
   inset-block: 3px;
   inset-inline-start: 3px;
-  width: 14px;
-  height: 12px;
+  width: 18px;
+  height: 16px;
   background: var(--win31-face);
   border: 1px solid var(--win31-frame);
   border-radius: 0;
@@ -353,7 +388,7 @@
 }
 
 [data-os-theme="windows-3.1"] .os-switch:checked::before {
-  inset-inline-start: calc(100% - 17px);
+  inset-inline-start: calc(100% - 21px);
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
@@ -361,16 +396,16 @@
   content: "";
   position: absolute;
   inset-block: 6px;
-  inset-inline-start: 6px;
-  width: 5px;
-  height: 6px;
+  inset-inline-start: 7px;
+  width: 6px;
+  height: 10px;
   background: var(--os-color-accent);
 }
 
 /* Range ------------------------------------------------------------------- */
 
 [data-os-theme="windows-3.1"] .os-range {
-  height: 22px;
+  height: 24px;
 }
 
 [data-os-theme="windows-3.1"] .os-range::-webkit-slider-runnable-track,
@@ -384,8 +419,8 @@
 
 [data-os-theme="windows-3.1"] .os-range::-webkit-slider-thumb {
   width: 11px;
-  height: 18px;
-  margin-top: -9px;
+  height: 21px;
+  margin-top: -8.5px;
   background: var(--win31-face);
   border: 1px solid var(--win31-frame);
   border-radius: 0;
@@ -394,7 +429,7 @@
 
 [data-os-theme="windows-3.1"] .os-range::-moz-range-thumb {
   width: 11px;
-  height: 18px;
+  height: 21px;
   background: var(--win31-face);
   border: 1px solid var(--win31-frame);
   border-radius: 0;
@@ -408,17 +443,17 @@
 /* File -------------------------------------------------------------------- */
 
 [data-os-theme="windows-3.1"] .os-file {
-  font-size: 11px;
+  font-size: 13px;
   color: #000;
 }
 
 [data-os-theme="windows-3.1"] .os-file::file-selector-button {
-  min-height: 23px;
+  min-height: 28px;
   margin-inline-end: 8px;
-  padding: 4px 12px 3px;
+  padding: 3px 13px;
   font-family: var(--os-font-family);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 400;
   color: #000;
   background: var(--win31-face);
   border: 1px solid var(--win31-frame);
@@ -427,7 +462,7 @@
 }
 
 [data-os-theme="windows-3.1"] .os-file::file-selector-button:active {
-  padding: 5px 11px 2px 13px;
+  padding: 4px 12px 2px 14px;
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
@@ -438,9 +473,10 @@
 /* Modal dialogs ------------------------------------------------------------ */
 
 [data-os-theme="windows-3.1"] .os-dialog {
-  width: min(27rem, calc(100vw - 2rem));
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 2px 4px 4px 2px;
   color: #000;
-  background: var(--win31-face);
+  background: var(--win31-frame-face);
   border: 1px solid #000;
   border-radius: 0;
   box-shadow:
@@ -454,41 +490,81 @@
 }
 
 [data-os-theme="windows-3.1"] .os-dialog__header {
-  min-height: 20px;
-  padding: 3px 4px;
-  margin: 3px 3px 0;
+  position: relative;
+  flex: none;
+  gap: 0;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-height: 26px;
+  padding: 2px 24px;
   color: #fff;
-  background: var(--os-color-accent);
+  background: #000080;
+  border: 1px solid #000;
 }
 
 [data-os-theme="windows-3.1"] .os-dialog__title {
-  font-weight: 700;
+  flex: 0 1 auto;
+  padding: 0 2px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
   text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+/* Faithful Win3.1 control-menu box: top-left beveled square with a
+   horizontal white bar (single click opens the menu, double click closes) */
 [data-os-theme="windows-3.1"] .os-dialog__close {
-  width: 18px;
-  height: 16px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #000;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+  color: transparent;
+  text-shadow: none;
   background: var(--win31-face);
   border: 1px solid #000;
   border-radius: 0;
-  box-shadow:
-    inset 1px 1px var(--win31-light),
-    inset -1px -1px var(--win31-shadow);
+  box-shadow: var(--os-shadow-raised);
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__close::before {
+  content: "";
+  display: block;
+  width: 13px;
+  height: 5px;
+  background: #fff;
+  border: 1px solid #000;
+  box-shadow: 0 1px 0 var(--win31-shadow);
 }
 
 [data-os-theme="windows-3.1"] .os-dialog__close:active {
-  box-shadow:
-    inset 1px 1px var(--win31-shadow),
-    inset -1px -1px var(--win31-light);
+  box-shadow: var(--os-shadow-raised-pressed);
 }
 
+[data-os-theme="windows-3.1"] .os-dialog__close:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+/* White client window outlined in black inside the gray frame */
 [data-os-theme="windows-3.1"] .os-dialog__body {
-  padding: 12px;
+  padding: 18px 18px 8px;
+  font-size: 13px;
+  line-height: 1.5;
   color: #000;
+  background: #fff;
+  border: 0;
+  border-right: 1px solid #000;
+  border-left: 1px solid #000;
 }
 
 [data-os-theme="windows-3.1"] .os-dialog__body .os-help {
@@ -496,5 +572,75 @@
 }
 
 [data-os-theme="windows-3.1"] .os-dialog__footer {
-  padding: 4px 12px 12px;
+  gap: 14px;
+  justify-content: center;
+  padding: 8px 15px 15px;
+  background: #fff;
+  border: 0;
+  border-right: 1px solid #000;
+  border-bottom: 1px solid #000;
+  border-left: 1px solid #000;
+  border-radius: 0;
+}
+
+/* System (control) menu revealed by the top-left box */
+[data-os-theme="windows-3.1"] .os-dialog__menu {
+  position: fixed;
+  z-index: 10;
+  min-width: 9.5rem;
+  padding: 2px 0;
+  margin: 0;
+  font-family: var(--os-font-family);
+  font-size: 13px;
+  color: #000;
+  background: #fff;
+  border: 1px solid #000;
+  box-shadow: 1px 1px 5px rgb(0 0 0 / 50%);
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__menu-item {
+  display: block;
+  width: 100%;
+  padding: 4px 14px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__menu-item:not(:disabled):is(:hover, :focus-visible) {
+  color: #fff;
+  background: #000080;
+  outline: none;
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__menu-item:disabled {
+  color: var(--win31-shadow);
+  text-shadow: 1px 1px 0 #fff;
+  cursor: default;
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__menu-item u {
+  text-underline-offset: 2px;
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__menu-separator {
+  height: 1px;
+  margin: 3px 2px;
+  background: var(--win31-shadow);
+}
+
+@media (forced-colors: active) {
+  [data-os-theme="windows-3.1"] .os-dialog__menu {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  [data-os-theme="windows-3.1"] .os-dialog__menu-item:not(:disabled):is(:hover, :focus-visible) {
+    color: HighlightText;
+    background: Highlight;
+  }
 }
