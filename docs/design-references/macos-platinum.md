@@ -69,7 +69,8 @@ toolbar glass.
 - Disabled: gray face, `#8b8b8b` border, no shadow.
 - Read-only: light gray face `#e9e9e9`, 1px dark border retained, softer inset shadow.
 - Invalid: danger border, light red field fill, inset red shadow. **Not a Platinum state**;
-  added for modern validation while keeping the field silhouette.
+  added for modern validation while keeping the field silhouette. Invalid selects retain the
+  right-hand dropdown arrow.
 - Search: pill-shaped (radius 999px) white field with leading magnifier glyph. The round search
   field is a deliberate modern touch; Platinum search fields in the Finder were rectangular,
   while some round search fields appeared in later Mac OS 8/9 internet utilities. This is

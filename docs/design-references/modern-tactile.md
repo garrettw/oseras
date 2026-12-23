@@ -110,6 +110,7 @@ are unchanged.
 - **Disabled:** disabled field surface, no shadow, muted text, `not-allowed` cursor.
 - **Invalid:** danger border plus a soft danger-tinted field (`--os-color-danger-soft`);
   expected to be paired with visible error text via `aria-describedby` and `aria-invalid`.
+  Invalid selects keep their right-hand arrow overlay so they remain recognizably selects.
 - **Search:** leading magnifier icon drawn as inline SVG, rendered via background-image.
 - **Number/date:** tabular numerals; date keeps native picker button (`::-webkit-calendar-picker-indicator`)
   and is left at a comfortable min-width.

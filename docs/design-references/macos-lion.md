@@ -84,7 +84,9 @@ Key differences from `macos-snow-leopard`:
   `rgb(45 125 224 / 62%)` outline and `#3b8be8` border.
 - Disabled: `#e4e4e4` fill, `#c0c0c0` border, no shadow. Read-only: `#efefef` fill, softer
   border and inset shadow.
-- Invalid: `#fae7e5` fill, `#b8281f` border and inset red shadow (modern addition).
+- Invalid: `#fae7e5` fill, `#b8281f` border and inset red shadow (modern addition). Invalid
+  selects keep their rounded-face gradient and dual-chevron arrow with a red-tinted fill so
+  they remain visually distinct from invalid text fields.
 - Search: leading magnifier glyph; number/date reuse field styling.
 - Select: rounded rectangle with silver gradient face, 5px radius, blue dual-chevron inline SVG
   on the right. Disabled select uses muted arrow and disabled gradient. Open popup list is

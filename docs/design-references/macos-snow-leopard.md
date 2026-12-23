@@ -80,7 +80,8 @@ chrome.
 - Disabled: light gray fill, `#bfbfbf` border, no shadow. Read-only: `#efefef` fill with
   softer border and inset shadow.
 - Invalid: pale red `#fbe8e6` fill, red border and inset red shadow, paired with visible error
-  copy (modern addition; Snow Leopard had no native form validation state).
+  copy (modern addition; Snow Leopard had no native form validation state). Invalid selects
+  retain their capsule/rounded face, arrow and a red-tinted gradient.
 - Search adds a leading magnifier glyph (8px inset). Number/date reuse the field; date keeps
   the native calendar indicator.
 - Select is a glossy capsule with a **blue dual-chevron** icon (inline SVG data URI) over the

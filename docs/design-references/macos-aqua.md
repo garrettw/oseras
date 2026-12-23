@@ -74,7 +74,8 @@ with CSS gradients and shadows — no images, no exported artwork, no bundled fo
 - Disabled: pale gray fill, light border, no shadow.
 - Read-only: `#f0f0f0` fill, softer border/shadow; still selectable.
 - Invalid: red border + pale red fill (`#fbe7e5`) with inset red shadow. Not a period Aqua
-  state; added for modern validation feedback.
+  state; added for modern validation feedback. Invalid selects keep the capsule silhouette,
+  blue chevrons and a red-tinted gradient face instead of collapsing into a plain field.
 - Search: white field with leading magnifier glyph in the style of Aqua search fields.
 - Select: silver Aqua popup-button capsule (`border-radius: 11px`) with a lighter gradient,
   1px gray border, raised shadow, and blue up/down chevrons drawn as inline SVG on the right.
