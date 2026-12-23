@@ -51,6 +51,9 @@
 
   /* Windows XP Luna palette and control faces (Blue defaults) */
   --xp-beige: #ece9d8;
+  --xp-frame-start: #1b70df;
+  --xp-frame-end: #003fae;
+  --xp-frame-border: #062b7d;
   --xp-ink: #003c74;
   --xp-field-border: #7f9db9;
   --xp-field-focus: #3c7fb1;
@@ -73,6 +76,8 @@
     #f2f2f1 100%
   );
   --xp-button-face-disabled: linear-gradient(180deg, #f7f6f1 0%, #e9e6dc 100%);
+  --xp-button-shadow: -1px -1px 0 #e2ded4, 1px 1px 0 #fbfaf8, inset -1px -2px 1px #d6d0c5;
+  --xp-button-shadow-active: inset 1px 2px 1px #d1ccc1, inset 0 -1px 1px #fff;
   --xp-danger-face: linear-gradient(180deg, #d05347 0%, #a93227 60%, #8f2118 100%);
   --xp-danger-face-active: linear-gradient(180deg, #7e1c14 0%, #a02b21 100%);
   --xp-hover-glow:
@@ -80,9 +85,9 @@
   --xp-focus-glow:
     inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px #bcd4f6, inset 1px -1px #89ade4,
     inset 2px -2px #89ade4;
-  --xp-checkbox-face: linear-gradient(135deg, #dcdcd7 0%, #fff 100%);
-  --xp-checkbox-active: linear-gradient(135deg, #b0b0a7 0%, #e3e1d2 100%);
-  --xp-check-border: #1d5281;
+  --xp-checkbox-face: radial-gradient(circle at 0 0, #dcdcd7 0%, #fff 75%);
+  --xp-checkbox-active: radial-gradient(circle at 0 0, #b0b0a7 0%, #f1efdf 75%);
+  --xp-check-border: #1c5180;
   --xp-hover-edge-1: #f8b636;
   --xp-hover-edge-2: #fedf9c;
   --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='%2322a122' d='M8 2h1M7 3h2M2 4h1M6 4h3M2 5h2M5 5h3M2 6h5M3 7h3M4 8h1'/%3E%3C/svg%3E");
@@ -98,11 +103,16 @@
   --xp-switch-off: linear-gradient(180deg, #d7d3c6 0%, #f0eee4 100%);
   --xp-switch-on: linear-gradient(180deg, #74bdf7 0%, #2e80e3 50%, #1b5fc2 100%);
   --xp-switch-border: #1c5bbf;
-  --xp-slider-track: linear-gradient(180deg, #d5d1c4 0%, #eeece3 100%);
-  --xp-slider-thumb: linear-gradient(180deg, #b4e6b1 0%, #6bcf69 36%, #31b32f 72%, #1f9a1d 100%);
-  --xp-slider-border: #7d9aa5;
+  --xp-slider-thumb: #f3f3ef;
+  --xp-slider-border: #778892;
+  --xp-slider-edge: #b5c4cd;
+  --xp-slider-stripe: #48cb46;
+  --xp-slider-stripe-hover: #f9b435;
+  --xp-slider-stripe-active: #229512;
   --xp-titlebar-start: #004fc4;
   --xp-titlebar-end: #1a6fe0;
+  --xp-titlebar-fg: #fff;
+  --xp-titlebar-shadow: 0 1px 1px rgb(0 0 0 / 35%);
   --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
   --xp-close-border: #7f2112;
 
@@ -143,27 +153,30 @@
 :root[data-os-theme="windows-xp"][data-os-variant="silver"],
 [data-os-theme="windows-xp"][data-os-variant="silver"],
 [data-os-variant="silver"] [data-os-theme="windows-xp"] {
-  --os-color-canvas: #5c6b7d;
-  --os-color-surface: #e8e8e8;
-  --os-color-raised: #f5f5f5;
+  --os-color-canvas: #585768;
+  --os-color-surface: #e0dfe3;
+  --os-color-raised: #f6f7f3;
   --os-color-raised-hover: #fff;
-  --os-color-recessed: #d6d6d6;
+  --os-color-recessed: #c6c5d7;
   --os-color-field-hover: #f7f9fc;
-  --os-color-field-readonly: #f1f1f1;
-  --os-color-field-disabled: #e8e8e8;
+  --os-color-field-readonly: #e0dfe3;
+  --os-color-field-disabled: #e0dfe3;
   --os-color-text-muted: #44474c;
   --os-color-text-disabled: #90949a;
   --os-color-text-placeholder: #74777c;
   --os-color-accent: #4a6d9c;
   --os-color-accent-strong: #37567e;
   --os-color-accent-soft: #dbe3ee;
-  --os-color-selection-bg: #4a6d9c;
+  --os-color-selection-bg: #b2b4bf;
+  --os-color-selection-text: #000;
 
-  --xp-beige: #e8e8e8;
+  --xp-beige: #e0dfe3;
+  --xp-frame-start: #c9c9d7;
+  --xp-frame-end: #77778f;
+  --xp-frame-border: #5c5c75;
   --xp-ink: #56626e;
   --xp-field-border: #8b98a6;
   --xp-field-focus: #5a7fa6;
-  --xp-check-border: #56626e;
   --xp-hover-edge-1: #c5d8ea;
   --xp-hover-edge-2: #f2f7fc;
   --xp-recessed-border: #b4b4b4;
@@ -175,15 +188,12 @@
   --xp-focus-outline: rgb(90 127 166 / 55%);
   --xp-focus-outline-field: rgb(90 127 166 / 45%);
   --xp-focus-inset: rgb(90 127 166 / 20%);
-  --xp-button-face: linear-gradient(180deg, #fff 0%, #f2f2f2 86%, #d6d6d6 100%);
-  --xp-button-face-active: linear-gradient(
-    180deg,
-    #c9c9c9 0%,
-    #e1e1e1 8%,
-    #e8e8e8 94%,
-    #f5f5f5 100%
-  );
-  --xp-button-face-disabled: linear-gradient(180deg, #f8f8f8 0%, #ebebeb 100%);
+  --xp-button-face: linear-gradient(180deg, #fdfdfd 0%, #f3f3f4 40%, #c6c5d7 100%);
+  --xp-button-face-active: linear-gradient(180deg, #acabbd 0%, #eeeff6 60%, #fff 65%, #fff 100%);
+  --xp-button-face-disabled: #f1f1ed;
+  --xp-button-shadow: -1px -1px #d8d5d5, 1px 1px #f3f3f4, inset 1px 0 #fff, inset -1px 0 #fff;
+  --xp-button-shadow-active:
+    -1px -1px #d8d5d5, 1px 1px #f3f3f4, inset 1px 1px #fff, inset -1px 0 #fff;
   --xp-hover-glow:
     inset -1px 1px #f2f7fc, inset 1px 2px #c5d8ea, inset -2px 2px #a9c4dc, inset 2px -2px #7fa3c2;
   --xp-focus-glow:
@@ -192,9 +202,11 @@
   --xp-switch-off: linear-gradient(180deg, #d2d2d2 0%, #efefef 100%);
   --xp-switch-on: linear-gradient(180deg, #d7e6f4 0%, #7fa8cf 52%, #4a6d9c 100%);
   --xp-switch-border: #4a6d9c;
-  --xp-slider-track: linear-gradient(180deg, #d0d0d0 0%, #ededed 100%);
-  --xp-titlebar-start: #3f4b57;
-  --xp-titlebar-end: #5f6d79;
+  --xp-slider-thumb: linear-gradient(90deg, #fff 0%, #d4d3e1 50%, #c6c6d2 100%);
+  --xp-titlebar-start: #d7d8e2;
+  --xp-titlebar-end: #f4f4f6;
+  --xp-titlebar-fg: #000;
+  --xp-titlebar-shadow: none;
   --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
   --xp-close-border: #7f2112;
 
@@ -211,25 +223,28 @@
 [data-os-theme="windows-xp"][data-os-variant="olive"],
 [data-os-variant="olive"] [data-os-theme="windows-xp"] {
   --os-color-canvas: #6b7247;
-  --os-color-surface: #efeee0;
+  --os-color-surface: #ece9d8;
   --os-color-raised: #f8f7ee;
   --os-color-recessed: #dcd9c3;
   --os-color-field-hover: #fafbf2;
-  --os-color-field-readonly: #f3f1e5;
-  --os-color-field-disabled: #efeee0;
+  --os-color-field-readonly: #ece9d8;
+  --os-color-field-disabled: #ece9d8;
   --os-color-text-muted: #454430;
   --os-color-text-disabled: #96947f;
   --os-color-text-placeholder: #76755f;
   --os-color-accent: #5f6b2e;
   --os-color-accent-strong: #48521f;
   --os-color-accent-soft: #e1e6cd;
-  --os-color-selection-bg: #5b6a2d;
+  --os-color-selection-bg: #93a070;
+  --os-color-selection-text: #000;
 
-  --xp-beige: #efeee0;
-  --xp-ink: #555b2b;
+  --xp-beige: #ece9d8;
+  --xp-frame-start: #a4b27f;
+  --xp-frame-end: #657846;
+  --xp-frame-border: #485b33;
+  --xp-ink: #376206;
   --xp-field-border: #8c916d;
   --xp-field-focus: #6f7b3a;
-  --xp-check-border: #555b2b;
   --xp-hover-edge-1: #cdd08c;
   --xp-hover-edge-2: #f8f6dc;
   --xp-recessed-border: #b9b69e;
@@ -241,15 +256,15 @@
   --xp-focus-outline: rgb(111 123 58 / 55%);
   --xp-focus-outline-field: rgb(111 123 58 / 45%);
   --xp-focus-inset: rgb(111 123 58 / 20%);
-  --xp-button-face: linear-gradient(180deg, #fff 0%, #efeddf 86%, #d8d3be 100%);
-  --xp-button-face-active: linear-gradient(
-    180deg,
-    #cbc7b2 0%,
-    #e2dfce 8%,
-    #e9e6d6 94%,
-    #f6f4e9 100%
-  );
-  --xp-button-face-disabled: linear-gradient(180deg, #f8f7f0 0%, #eae7d8 100%);
+  --xp-button-face: linear-gradient(180deg, #fffff6 0%, #f9f6e5 50%, #f6f3e0 100%);
+  --xp-button-face-active: linear-gradient(180deg, #eee9d5 0%, #ece4ce 100%);
+  --xp-button-face-disabled: #f6f2e9;
+  --xp-button-shadow:
+    -1px -1px #eceaea, 1px 1px #fafaf6, inset 0 -1px #e2d0b6, inset -1px -2px #ebe0c8,
+    inset -2px -3px #f3eedb;
+  --xp-button-shadow-active:
+    -1px -1px #eceada, 1px 1px #fafaf6, inset 0 1px #deccb2, inset 1px 2px #e7d9c3,
+    inset 2px 3px #eadec8, inset 0 -1px #f8f4e4, inset 0 -2px #f2ecd8;
   --xp-hover-glow:
     inset -1px 1px #f8f6dc, inset 1px 2px #e2dfa8, inset -2px 2px #cdd08c, inset 2px -2px #a8ad62;
   --xp-focus-glow:
@@ -258,9 +273,10 @@
   --xp-switch-off: linear-gradient(180deg, #d6d2be 0%, #efecdc 100%);
   --xp-switch-on: linear-gradient(180deg, #dce5b4 0%, #a6b063 52%, #5f6b2e 100%);
   --xp-switch-border: #5f6b2e;
-  --xp-slider-track: linear-gradient(180deg, #d4d0b9 0%, #edeada 100%);
-  --xp-titlebar-start: #46521d;
-  --xp-titlebar-end: #65712a;
+  --xp-titlebar-start: #c2cd95;
+  --xp-titlebar-end: #bbc98f;
+  --xp-titlebar-fg: #1b2208;
+  --xp-titlebar-shadow: 0 1px 0 rgb(255 255 255 / 45%);
   --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
   --xp-close-border: #7f2112;
 
@@ -292,10 +308,12 @@
   --os-color-selection-bg: #1a6f96;
 
   --xp-beige: #e3edf8;
+  --xp-frame-start: #127399;
+  --xp-frame-end: #0a4a70;
+  --xp-frame-border: #07344f;
   --xp-ink: #16516f;
   --xp-field-border: #7b9fb8;
   --xp-field-focus: #2b7fa6;
-  --xp-check-border: #16516f;
   --xp-hover-edge-1: #84d2f3;
   --xp-hover-edge-2: #dbf5ff;
   --xp-recessed-border: #a8bdd0;
@@ -316,6 +334,8 @@
     #f2f8fd 100%
   );
   --xp-button-face-disabled: linear-gradient(180deg, #f1f6fa 0%, #dfe9f1 100%);
+  --xp-button-shadow: -1px -1px 0 #cfe0ec, 1px 1px 0 #f8fbfd, inset -1px -2px 1px #c9dbe6;
+  --xp-button-shadow-active: inset 1px 2px 1px #bfd3e1, inset 0 -1px 1px #fff;
   --xp-hover-glow:
     inset -1px 1px #dbf5ff, inset 1px 2px #a8e2fa, inset -2px 2px #84d2f3, inset 2px -2px #4fb0da;
   --xp-focus-glow:
@@ -324,9 +344,10 @@
   --xp-switch-off: linear-gradient(180deg, #c9d9e6 0%, #e7f1f9 100%);
   --xp-switch-on: linear-gradient(180deg, #a8e6fb 0%, #3fa6d8 50%, #0f6b8e 100%);
   --xp-switch-border: #0f6b8e;
-  --xp-slider-track: linear-gradient(180deg, #c5d7e5 0%, #e6f0f8 100%);
   --xp-titlebar-start: #0b4668;
   --xp-titlebar-end: #127399;
+  --xp-titlebar-fg: #fff;
+  --xp-titlebar-shadow: 0 1px 1px rgb(0 0 0 / 35%);
   --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
   --xp-close-border: #7f2112;
 

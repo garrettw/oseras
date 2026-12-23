@@ -770,13 +770,14 @@ document.addEventListener("click", (event) => {
     ) {
       const now = Date.now();
       const previous = Number(closer.dataset.lastClick ?? "0");
+      const menuOpen = Boolean(dialog.querySelector(".os-dialog__menu"));
       closer.dataset.lastClick = String(now);
-      const isDoubleClick = event.detail >= 2 || (previous > 0 && now - previous < 350);
+      const isDoubleClick = event.detail >= 2 || (menuOpen && previous > 0 && now - previous < 350);
       if (isDoubleClick) {
         closer.dataset.lastClick = "0";
         removeDialogMenu(dialog);
         dialog.close();
-      } else if (dialog.querySelector(".os-dialog__menu")) {
+      } else if (menuOpen) {
         removeDialogMenu(dialog, true);
       } else {
         openDialogMenu(dialog);

@@ -159,6 +159,14 @@
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
+/* Latched/toggled buttons use the period white/face 2px checkerboard face */
+[data-os-theme="windows-98"] .os-button[aria-pressed="true"]:not(:disabled, .os-button--ghost) {
+  text-shadow: none;
+  background-color: var(--win98-face);
+  background-image: var(--win98-checker);
+  background-size: 2px 2px;
+}
+
 [data-os-theme="windows-98"] .os-button--small {
   min-width: 0;
   min-height: 20px;
@@ -210,6 +218,7 @@
 
 [data-os-theme="windows-98"] :is(.os-input, .os-textarea, .os-select):disabled {
   color: var(--os-color-text-disabled);
+  text-shadow: 1px 1px 0 var(--win98-highlight);
   background-color: var(--win98-face);
   box-shadow: var(--os-shadow-sunken);
 }
@@ -302,6 +311,11 @@
   background-color: var(--win98-title);
   outline: 1px dotted #fff;
   outline-offset: -4px;
+  box-shadow:
+    inset 1px 1px var(--win98-dark),
+    inset -1px -1px var(--win98-highlight),
+    inset 2px 2px #fff,
+    inset -2px -2px #fff;
 }
 
 [data-os-theme="windows-98"] .os-select:focus-visible option {
@@ -537,19 +551,24 @@
 }
 
 [data-os-theme="windows-98"] .os-dialog__header {
-  padding: 3px 2px 3px 3px;
+  gap: 0;
+  align-items: stretch;
+  min-height: 22px;
+  padding: 2px;
   color: #fff;
   background: linear-gradient(90deg, var(--win98-title), var(--win98-title-light));
 }
 
 [data-os-theme="windows-98"] .os-dialog__title {
+  padding: 1px 4px;
   font-weight: 700;
 }
 
 [data-os-theme="windows-98"] .os-dialog__close {
-  width: 16px;
-  height: 14px;
-  font-size: 11px;
+  width: 20px;
+  height: 18px;
+  margin-left: 2px;
+  font-size: 13px;
   font-weight: 700;
   color: #000;
   background: var(--win98-face);
@@ -573,4 +592,6 @@
 
 [data-os-theme="windows-98"] .os-dialog__footer {
   padding: 6px 10px 10px;
+  border-top: 0;
+  border-radius: 0;
 }

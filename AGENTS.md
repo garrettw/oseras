@@ -294,13 +294,19 @@ used).
   and hides `.os-dialog__menu`; `modernized` keeps the faithful system box. Keep the button's
   accessible name as "Window menu" in system-box mode and "Close dialog" in close mode.
 - Windows 98 controls use a three-pixel default-button bevel, 75px button minimum, pressed
-  text-shadow shift instead of padding shift, 21px fields, navy-on-focus selects, compact check
-  marks, a thin dark slider track and beveled window borders. Keep native inputs and accessible
-  focus rings.
-- Windows XP controls use green check/radio/slider indicators, a diagonal checkbox face, warm
-  checkbox hover glow, 23px fields/selects, a white inset select focus glow, `#7f9db9` field
-  borders, and 28px-title-bar/8px-radius dialogs. Keep Tahoma and inline CSS/SVG markup rather
-  than bundled fonts or image sprites.
+  text-shadow shift instead of padding shift, 21px fields, navy-on-focus selects with a white
+  inner focus frame, embossed disabled fields, compact check marks, a thin dark slider track,
+  beveled window borders, 20×18 caption buttons in a 22px title bar, and a white/face 2px
+  checkerboard on latched (`aria-pressed="true"`) toggles. WindowFrame/ButtonDkShadow is
+  `#000000` (not #0a0a0a). Keep native inputs and accessible focus rings.
+- Windows XP controls use green check/radio indicators on a radial silver face with a hover ring
+  glow, 9×20px silver slider thumbs with green (or hover-orange/pressed-dark-green) top and
+  bottom bands, 90px/4px-radius gradient buttons with outer highlight/shadow layers, 23px
+  fields/selects, a blue-gradient arrow segment, a 2px white inner select focus frame, and
+  skin-framed 28px title-bar dialogs (Blue/Silver/Olive/Energy Blue). Green checks/dots/stripes
+  stay green across variants; skin-specific surfaces, title bars, frames, selection and button
+  faces come from variant tokens. Keep Tahoma and inline CSS/SVG markup rather than bundled
+  fonts or image sprites.
 - Mac OS X Snow Leopard and Lion are distinct themes after the earlier Aqua theme. Snow Leopard
   keeps glossy capsule controls on unified pinstripe-free chrome; Lion uses rounded-rectangle
   buttons, flatter cooler gradients and squarer chrome. Their gradient stops, exact control

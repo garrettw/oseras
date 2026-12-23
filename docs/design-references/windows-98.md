@@ -21,7 +21,7 @@ form-control scope covered by Oseras, the observable traits are:
 | Button highlight           | `#ffffff`             | Outer top/left bevel                                            |
 | Button light               | `#dfdfdf`             | Inner top/left bevel                                            |
 | Button shadow              | `#808080`             | Inner bottom/right bevel                                        |
-| Window frame / dark shadow | `#0a0a0a`             | Outer bottom/right bevel and window frame                       |
+| Window frame / dark shadow | `#000000`             | Outer bottom/right bevel (`ButtonDkShadow`) and window frame    |
 | Window / field             | `#ffffff`             | Edits, lists                                                    |
 | Selection                  | `#000080` / `#ffffff` | Navy selection with white text                                  |
 | Active title gradient refs | `#000080 → #1084d0`   | Used by dialog title bars and recorded for future window chrome |
@@ -42,11 +42,14 @@ form-control scope covered by Oseras, the observable traits are:
 
 ### Buttons
 
-- Gray `#c0c0c0` face, 2px raised bevel with `#ffffff`, `#dfdfdf`, `#808080` and `#0a0a0a`
+- Gray `#c0c0c0` face, 2px raised bevel with `#ffffff`, `#dfdfdf`, `#808080` and `#000000`
   outer shadow. Buttons carry a **75px minimum width** so default captions keep period
   proportions; `--small`, `--icon` and `--ghost` opt out.
 - Pressed/active: reversed sunken bevel plus a 1px black `text-shadow` shift, keeping the
-  button's box dimensions stable; also triggered by `.os-is-active` and `aria-pressed="true"`.
+  button's box dimensions stable; also triggered by `.os-is-active`.
+- Latched/toggled button (`aria-pressed="true"`): sunken bevel plus the period **2px
+  white/face checkerboard** (`conic-gradient` tiled at 2px) over the button face, with no
+  pressed text-shadow. This distinguishes a toggled button from a momentary press.
 - **Default button (`--primary`):** a three-pixel default-button bevel — an outer 1px/2px black
   frame around the normal highlight/shadow/face bevel layers, with a matching sunken variant
   when pressed. No extra margin or outside ring is needed, so buttons stay aligned in rows.
@@ -59,8 +62,9 @@ form-control scope covered by Oseras, the observable traits are:
 ### Fields
 
 - White field with 2px sunken bevel; 21px height, 3×4px padding (number inputs 22px).
-- Disabled: gray face `#c0c0c0`, disabled text, bevel retained. Read-only: gray face with black
-  text (keeping black text on the gray face preserves AA contrast and a clear read-only cue).
+- Disabled: gray face `#c0c0c0`, disabled text with the period 1px white emboss shadow, bevel
+  retained. Read-only: gray face with black text (keeping black text on the gray face preserves
+  AA contrast and a clear read-only cue).
 - Invalid: modern addition (not a Win98 control state): 1px dark-red (`#800000`) outline inside
   the field, switching to a 1px outside outline on focus, with bold error text.
 - Select: 21px white 2px-sunken field with layered CSS backgrounds approximating a 16px 3D
@@ -103,8 +107,10 @@ it fits the native control) with pressed text-shadow shift.
 
 Raised/recessed: 2px 3D bevels on gray; well: white 2px sunken field; elevated: bevel plus hard
 2px offset shadow; dividers are two-pixel etched grooves. The modal dialog uses the window border
-ordering (`#0a0a0a` outer dark, `#dfdfdf` outer light, `#808080` inner shadow, `#fff` inner
-highlight), navy→`#1084d0` title-bar gradient, 3px padding and a 16×14px beveled close button.
+ordering (`#000000` outer dark, `#dfdfdf` outer light, `#808080` inner shadow, `#fff` inner
+highlight), 3px padding, a 22px navy→`#1084d0` title bar with 2px padding, a left-aligned bold
+caption, and a **20×18px** beveled close button with a 2px left gap. The dialog footer shares
+the gray face with no separator line.
 
 ## Fidelity versus enhancements
 
@@ -137,8 +143,12 @@ Optional enhancement behavior matches the shared modules:
 
 ## Basis
 
-- Documented Windows 98 "Windows Standard" system color set, 3D border drawing convention and
-  control metrics.
+- Documented Windows 98 "Windows Standard" system color set (including black WindowFrame /
+  ButtonDkShadow, `#ffffff` ButtonHilight, `#dfdfdf` ButtonLight, `#808080` ButtonShadow and
+  GrayText), 3D border drawing convention and control metrics.
+- The white/`#c0c0c0` 2×2 checkerboard used on latched toggle buttons and the 20×18px caption
+  button / 22px title-bar proportions used as cross-checks for legible, comfortably sized
+  dialog controls.
 - Period Windows 98 screenshots, system palette documentation and public Win98-style UI studies
   used as cross-checks for bevel ordering, default-button ring layers, control dimensions,
   select focus inversion, compact check-mark proportion, thin range track and title-bar/window

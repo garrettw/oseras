@@ -65,7 +65,8 @@ dotted #000; outline-offset: -4px`). This is the historical Win95 focus cue.
 - White (`#ffffff`) field with a 2px sunken bevel: outer top/left `#808080`, outer bottom/right
   `#ffffff`, inner top/left `#0a0a0a`, inner bottom/right `#dfdfdf`.
 - No rounded corners, no outline/focus ring historically (see **Accessibility deviations**).
-- Disabled: face gray `#c0c0c0`, disabled text `#808080`, same sunken bevel.
+- Disabled: face gray `#c0c0c0`, disabled text `#808080` with a 1px white emboss shadow, same
+  sunken bevel.
 - Read-only: gray `#c0c0c0` background with black text, same sunken bevel (matches Win95 edit
   controls with `ES_READONLY` which were grayed in many dialogs).
 - Invalid: no historical Win95 form validation state. The recreation keeps the sunken field and
@@ -152,6 +153,13 @@ dense spacing. All optional enhancements work without changing the Win95 identit
   box-shadow ordering convention (`inset -1px -1px #0a0a0a, inset 1px 1px #fff,
 inset -2px -2px #808080, inset 2px 2px #dfdfdf`).
 - No Microsoft assets, fonts, icons or screenshots are bundled or redistributed.
+
+### Modal dialog
+
+The dialog uses a 3px gray beveled window frame with a navy title bar, left-aligned bold caption,
+2px title-bar padding and a 20×18px raised close button offset by 2px. The body and footer share
+the gray face without a separator line. This is the faithful period control layout; keep the
+focus rectangle and accessible field outlines on top of it.
 
 ## Known simplifications
 

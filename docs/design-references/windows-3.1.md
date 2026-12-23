@@ -55,7 +55,9 @@ Geneva, Verdana, sans-serif` stack at 13px; labels, input text and buttons are r
 - Default button (`--primary`): a 1px face-colored gap followed by a 1px black outer ring
   around the normal black outline and raised bevel, with 2px margin so the ring is not clipped.
   Captions stay black on gray — Windows 3.1 did not have blue default buttons.
-- Disabled: `#808080` text with a 1px white emboss, raised bevel retained.
+- Disabled: `#808080` text with a 1px white emboss, raised bevel retained, plus a 2px
+  checkerboard dither (`background-size: 2px 2px` diagonal gradients in face color) over the
+  caption — the period's dithered disabled-label treatment.
 - `--secondary` and `--danger` use the same gray push-button treatment (danger had no red
   convention in Win3.1). `--ghost` is a library convenience: transparent at rest, pressing
   draws a black border and sunken bevel.
@@ -73,7 +75,9 @@ Geneva, Verdana, sans-serif` stack at 13px; labels, input text and buttons are r
   dark-red error text as a modern accessibility addition.
 - Select: white sunken field with a black downward triangle on the right. A native `<select>`
   cannot contain a real raised drop-down button; the arrow is a simplification, and the opened
-  list is browser-drawn.
+  list is browser-drawn. **Focused selects invert to navy/white** with a 1px white inner frame
+  (`inset 1px 1px #fff, inset -1px -1px #fff`) and white dotted focus outline, matching the
+  period combo-box behavior; options stay black-on-white in the opened list.
 - Search input: leading magnifier glyph aligned to the 13px field; password, email, number and
   date reuse the field style. Date retains the browser calendar indicator.
 
@@ -85,6 +89,8 @@ Geneva, Verdana, sans-serif` stack at 13px; labels, input text and buttons are r
 - Radio: white circle with black border and 1px sunken inset; checked shows a solid black center
   dot. Disabled uses gray face/dot.
 - Pressing a checkbox or radio tints its face to the gray button face.
+- Selects, checkboxes and radios retain their white faces at rest; the checkerboard dither is
+  reserved for disabled buttons rather than custom-painted disabled check marks.
 
 ### Switch (library extension)
 

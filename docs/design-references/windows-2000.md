@@ -56,7 +56,8 @@ inactive.
   `.os-is-active` and `aria-pressed="true"`.
 - **Default button (`--primary`):** 1px pure black outer ring plus the raised bevel and 1px
   margin, matching the classic default-button convention. Text remains black on gray.
-- Disabled: disabled gray text with white 1px emboss; raised bevel retained.
+- Disabled: disabled gray text with white 1px emboss; raised bevel retained. Disabled text
+  fields, textareas and selects carry the same 1px white emboss on the stone face.
 - `--secondary` and `--danger` share the gray face; danger red is a modern library concept
   absent from period dialogs. `--ghost` is a toolbar convenience.
 - Keyboard focus: 1px dotted black inner rectangle (offset -4px).
@@ -94,6 +95,12 @@ inactive.
   - offset shadow; approximation).
 - Divider: etched groove (#808080 line, white highlight).
 - Pinstripe utility is not part of this theme.
+
+### Modal dialog
+
+The dialog is a stone-gray window with a 2px-padded navy→`#a6caf0` gradient title bar, bold white
+left-aligned caption, and a 20×18px raised close button with a 2px gap. Body and footer share
+the stone face without a separator line; native focus rings and embossed disabled text remain.
 
 ## Fidelity versus enhancements
 

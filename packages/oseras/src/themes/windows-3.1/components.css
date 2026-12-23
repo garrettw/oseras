@@ -89,6 +89,7 @@
 /* Buttons ----------------------------------------------------------------- */
 
 [data-os-theme="windows-3.1"] .os-button {
+  position: relative;
   min-width: 78px;
   min-height: 28px;
   padding: 3px 13px;
@@ -114,6 +115,26 @@
   color: var(--win31-shadow);
   text-shadow: 1px 1px 0 var(--win31-light);
   box-shadow: var(--os-shadow-raised);
+}
+
+/* Disabled Win31 buttons carried a 2px checkerboard dither over the caption */
+[data-os-theme="windows-3.1"]
+  .os-button:not(.os-button--ghost):is(:disabled, [aria-disabled="true"])::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(45deg, var(--win31-face) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--win31-face) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--win31-face) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--win31-face) 75%);
+  background-size: 2px 2px;
+  background-position:
+    0 0,
+    0 1px,
+    1px -1px,
+    -1px 0;
 }
 
 /* Default button: 1px face gap + 1px black ring (drawn with box-shadow so
@@ -287,6 +308,22 @@
   background-repeat: no-repeat;
   background-position: right 7px center;
   background-size: 8px 5px;
+}
+
+/* Focused Win3.1 combos show the current value inverted with a white inner frame */
+[data-os-theme="windows-3.1"] .os-select:focus-visible {
+  color: var(--os-color-selection-text);
+  background-color: var(--os-color-selection-bg);
+  outline: 1px dotted #fff;
+  outline-offset: -4px;
+  box-shadow:
+    inset 1px 1px var(--win31-light),
+    inset -1px -1px var(--win31-light);
+}
+
+[data-os-theme="windows-3.1"] .os-select:focus-visible option {
+  color: #000;
+  background: #fff;
 }
 
 [data-os-theme="windows-3.1"] .os-input--number {

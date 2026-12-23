@@ -2,8 +2,8 @@
  * Windows 98 theme — tokens (layer: os.tokens).
  *
  * Reference: Microsoft Windows 98 / Windows 98 Second Edition (1998–1999),
- * default "Windows Standard" color scheme at 96 DPI: 3D gray bevels with
- * a near-black (#0a0a0a) outer dark shadow, MS Sans Serif 11px UI text, navy
+ * default "Windows Standard" color scheme at 96 DPI: 3D gray bevels with a
+ * black (#000000) outer dark shadow, MS Sans Serif 11px UI text, navy
  * selection.
  * See docs/design-references/windows-98.md.
  */
@@ -50,16 +50,22 @@
   --win98-highlight: #fff;
   --win98-light: #dfdfdf;
   --win98-shadow: #808080;
-  --win98-dark: #0a0a0a;
+  --win98-dark: #000;
   --win98-title: #000080;
   --win98-title-light: #1084d0;
   --win98-error: #800000;
+  --win98-checker: conic-gradient(
+    var(--win98-face) 0 25%,
+    var(--win98-highlight) 0 50%,
+    var(--win98-face) 0 75%,
+    var(--win98-highlight) 0
+  );
 
   --os-border-width: 0px;
   --os-edge-light: #fff;
   --os-edge-mid: #808080;
-  --os-edge-dark: #0a0a0a;
-  --os-edge-strong: #0a0a0a;
+  --os-edge-dark: #000;
+  --os-edge-strong: #000;
 
   --os-shadow-raised:
     inset -1px -1px var(--win98-dark), inset 1px 1px var(--win98-highlight),

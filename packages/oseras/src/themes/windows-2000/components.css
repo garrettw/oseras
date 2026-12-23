@@ -204,6 +204,7 @@
 
 [data-os-theme="windows-2000"] :is(.os-input, .os-textarea, .os-select):disabled {
   color: var(--os-color-text-disabled);
+  text-shadow: 1px 1px 0 var(--win2k-highlight);
   background-color: var(--win2k-face);
   box-shadow: var(--os-shadow-sunken);
 }
@@ -475,20 +476,24 @@
 }
 
 [data-os-theme="windows-2000"] .os-dialog__header {
-  min-height: 20px;
-  padding: 3px 4px;
+  gap: 0;
+  align-items: stretch;
+  min-height: 22px;
+  padding: 2px 3px;
   color: #fff;
   background: linear-gradient(90deg, var(--win2k-title), var(--win2k-title-light));
 }
 
 [data-os-theme="windows-2000"] .os-dialog__title {
+  padding: 1px 4px;
   font-weight: 700;
 }
 
 [data-os-theme="windows-2000"] .os-dialog__close {
-  width: 18px;
-  height: 16px;
-  font-size: 12px;
+  width: 20px;
+  height: 18px;
+  margin-left: 2px;
+  font-size: 13px;
   font-weight: 700;
   color: #000;
   background: var(--win2k-face);
@@ -512,4 +517,6 @@
 
 [data-os-theme="windows-2000"] .os-dialog__footer {
   padding: 6px 10px 10px;
+  border-top: 0;
+  border-radius: 0;
 }
