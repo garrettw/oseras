@@ -120,10 +120,10 @@ const THEMES = [
     ],
   },
   {
-    name: "macos-snow-leopard",
+    name: "macos-leopard",
     fragments: [
-      src("themes/macos-snow-leopard/tokens.css", "os.tokens"),
-      src("themes/macos-snow-leopard/components.css", "os.theme"),
+      src("themes/macos-leopard/tokens.css", "os.tokens"),
+      src("themes/macos-leopard/components.css", "os.theme"),
     ],
   },
   {
@@ -131,6 +131,20 @@ const THEMES = [
     fragments: [
       src("themes/macos-lion/tokens.css", "os.tokens"),
       src("themes/macos-lion/components.css", "os.theme"),
+    ],
+  },
+  {
+    name: "macos-yosemite",
+    fragments: [
+      src("themes/macos-yosemite/tokens.css", "os.tokens"),
+      src("themes/macos-yosemite/components.css", "os.theme"),
+    ],
+  },
+  {
+    name: "macos-big-sur",
+    fragments: [
+      src("themes/macos-big-sur/tokens.css", "os.tokens"),
+      src("themes/macos-big-sur/components.css", "os.theme"),
     ],
   },
 ];

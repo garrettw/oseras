@@ -4,10 +4,10 @@
 **Reference:** Apple Mac OS X 10.7 Lion (July 2011), the "back to the Mac" release that carried
 iOS-influenced restraint into Aqua. The UI remained recognisably Aqua — Lucida Grande 13px
 text, blue accents, glossy-ish push buttons and blue focus rings — but the bulbous capsule
-gloss of early Aqua/Snow Leopard gave way to **rounded-rectangle buttons**, flatter gradients,
+gloss of early Aqua/Leopard gave way to **rounded-rectangle buttons**, flatter gradients,
 cooler gray chrome and tighter, more uniform control styling.
 **Implementation:** `packages/oseras/src/themes/macos-lion/{tokens,components}.css`
-**Deliberately not:** Mac OS X 10.6 Snow Leopard (glossy capsule buttons, heavier shine line),
+**Deliberately not:** Mac OS X 10.6 Leopard (glossy capsule buttons, heavier shine line),
 OS X 10.10 Yosemite and later flat design (Helvetica Neue/San Francisco, flat buttons), or
 Windows/Linux themes.
 
@@ -21,9 +21,9 @@ Lion also introduced behaviours (full-screen windows, autosave/versions, overlay
 Launchpad/Mission Control) that live outside this component scope; the theme captures the
 control and window vocabulary relevant to Oseras' form/button/dialog set.
 
-Key differences from `macos-snow-leopard`:
+Key differences from `macos-leopard`:
 
-| Aspect                 | Snow Leopard                                  | Lion                                           |
+| Aspect                 | Leopard                                  | Lion                                           |
 | ---------------------- | --------------------------------------------- | ---------------------------------------------- |
 | Push button silhouette | Full capsule (999px radius)                   | Rounded rectangle (5px radius)                 |
 | Blue default button    | Two-layer glass with hard white shine break   | Simpler blue gradient + inner top highlight    |
@@ -70,7 +70,7 @@ Key differences from `macos-snow-leopard`:
   darker silver gradient with inset shadow.
 - **Primary:** blue gradient (`#74b7f4 → #398ce6 → #1c68cd`), 5px radius, dark blue border,
   inset top highlight, bold white label with subtle dark text-shadow. Pressed uses a deeper
-  blue gradient and inset shadow. No separate glass sheen layer — flatter than Snow Leopard.
+  blue gradient and inset shadow. No separate glass sheen layer — flatter than Leopard.
 - **Danger:** library extension: red gradient rounded rectangle with white bold label.
 - **Ghost:** borderless blue text button; pressing adds a faint blue wash.
 - **Disabled:** flat pale silver gradient, muted label, no shadow; disabled primary uses a
@@ -105,7 +105,7 @@ Key differences from `macos-snow-leopard`:
 
 No native Mac toggle switch was standard in Lion; Oseras draws a 38×21px pill with a silver
 inset track and white circular knob. Checked fills with the Lion blue gradient. Explicitly a
-library extension, flatter than Snow Leopard's counterpart.
+library extension, flatter than Leopard's counterpart.
 
 ### Range
 
@@ -131,7 +131,7 @@ filename text uses 13px Lucida Grande metrics.
 Lion's dialog is a squarer 5px-top-rounded window with a **flatter medium-silver gradient
 title bar**, centered 600-weight 13px title with subtle white text-shadow, and a smaller 12px
 red close circle on the left. Body is a light gray gradient, footer a slightly darker cool
-gray gradient; drop shadow is soft but tighter than Snow Leopard's. Backdrop is neutral dark
+gray gradient; drop shadow is soft but tighter than Leopard's. Backdrop is neutral dark
 scrim (`rgb(0 0 0 / 36%)`).
 
 ## Fidelity versus enhancements
@@ -159,7 +159,7 @@ rings, no optional hover and no transitions. Optional modules:
 3. **Invalid state** is modern (pale red fill + red border/shadow), not a Lion-era control
    state.
 4. **Switch and range fill** are documented extensions/omissions.
-5. **Lion vs. Snow Leopard structure** is documented above; treat the squared push-button
+5. **Lion vs. Leopard structure** is documented above; treat the squared push-button
    geometry and flatter gradients as the defining Lion identity in this scope. Exact control
    heights and gradient stops are informed approximations from period screenshots; no Apple
    assets/fonts/icons are bundled or redistributed.
@@ -172,5 +172,5 @@ rings, no optional hover and no transitions. Optional modules:
   Lucida Grande metrics).
 - Period OS X Lion screenshots and UI retrospectives describing the shift from capsule gloss to
   rounded-rectangle buttons and cooler, flatter chrome.
-- Oseras' own `macos-snow-leopard` and `macos-aqua` implementations used as structural
+- Oseras' own `macos-leopard` and `macos-aqua` implementations used as structural
   baselines, then re-themed independently for Lion geometry and palette.

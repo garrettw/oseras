@@ -489,15 +489,15 @@
   border-radius: 5px;
 }
 
-/* Snow Leopard: already capsule-rounded; nudge panel and field radii */
+/* Leopard: already capsule-rounded; nudge panel and field radii */
 
 :is(
   :is(
     [data-os-enhancements~="modern-geometry"],
     [data-os-fidelity="contemporary"]
-  )[data-os-theme="macos-snow-leopard"],
+  )[data-os-theme="macos-leopard"],
   :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
-    [data-os-theme="macos-snow-leopard"]
+    [data-os-theme="macos-leopard"]
 ) {
   --os-radius: 8px;
   --os-radius-field: 6px;
@@ -507,9 +507,9 @@
     :is(
       [data-os-enhancements~="modern-geometry"],
       [data-os-fidelity="contemporary"]
-    )[data-os-theme="macos-snow-leopard"],
+    )[data-os-theme="macos-leopard"],
     :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
-      [data-os-theme="macos-snow-leopard"]
+      [data-os-theme="macos-leopard"]
   )
   :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
   border-radius: 4px;

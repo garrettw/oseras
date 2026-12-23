@@ -77,8 +77,10 @@ const THEMES = [
   "macos-8",
   "macos-9",
   "macos-aqua",
-  "macos-snow-leopard",
+  "macos-leopard",
   "macos-lion",
+  "macos-yosemite",
+  "macos-big-sur",
 ];
 const DEPTHS: Depth[] = ["subtle", "balanced", "pronounced"];
 const DEFAULT_SURFACE = "#eef0f2";

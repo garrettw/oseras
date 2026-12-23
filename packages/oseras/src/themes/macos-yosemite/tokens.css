@@ -1,0 +1,121 @@
+/*
+ * OS X Yosemite theme — tokens (layer: os.tokens).
+ *
+ * Reference: Apple OS X 10.10 Yosemite (2014), the flat, translucent redesign
+ * that retired skeuomorphic Aqua: Helvetica Neue 13px UI text, white rounded
+ * push buttons with a blue default button, borderless light windows with centered
+ * titles and traffic-light controls, blue accent checks/radios and blue focus halos.
+ * See docs/design-references/macos-yosemite.md.
+ */
+
+:root[data-os-theme="macos-yosemite"],
+[data-os-theme="macos-yosemite"] {
+  color-scheme: light;
+
+  --os-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --os-font-mono: Menlo, Monaco, "Courier New", monospace;
+  --os-font-size: 13px;
+  --os-font-size-small: 11px;
+  --os-line-height: 1.35;
+  --os-font-weight-label: 400;
+
+  --os-color-canvas: #7089a2;
+  --os-color-surface: #f0f0f0;
+  --os-color-raised: #fff;
+  --os-color-raised-hover: #fafafa;
+  --os-color-recessed: #e5e5e5;
+  --os-color-field: #fff;
+  --os-color-field-hover: #f8fbff;
+  --os-color-field-readonly: #f5f5f5;
+  --os-color-field-disabled: #ebebeb;
+
+  --os-color-text: #1a1a1a;
+  --os-color-text-muted: #4a4a4a;
+  --os-color-text-disabled: #666;
+  --os-color-text-placeholder: #767676;
+
+  --os-color-accent: #146ecf;
+  --os-color-accent-strong: #0f5bb0;
+  --os-color-accent-text: #fff;
+  --os-color-accent-soft: #d9e8fa;
+  --os-color-danger: #c7362d;
+  --os-color-danger-soft: #fbe9e7;
+  --os-color-selection-bg: #146ecf;
+  --os-color-selection-text: #fff;
+
+  --os-hover-filter: brightness(1.03);
+
+  --yos-ink: #bdbdbd;
+  --yos-ink-strong: #8d8d8d;
+  --yos-soft-border: #d2d2d2;
+  --yos-field-border: #c6c6c6;
+  --yos-blue-text: #0f63bd;
+  --yos-button-face: linear-gradient(180deg, #fff 0%, #f5f5f5 100%);
+  --yos-button-face-active: linear-gradient(180deg, #e4e4e4 0%, #efefef 100%);
+  --yos-button-face-disabled: linear-gradient(180deg, #f7f7f7 0%, #efefef 100%);
+  --yos-blue-face: linear-gradient(180deg, #44a1f7 0%, #1b7fe8 100%);
+  --yos-blue-face-active: linear-gradient(180deg, #1574d8 0%, #1166c2 100%);
+  --yos-blue-face-disabled: linear-gradient(180deg, #b9d5f2 0%, #99bde4 100%);
+  --yos-danger-face: linear-gradient(180deg, #f06e65 0%, #d43a2f 100%);
+  --yos-danger-face-active: linear-gradient(180deg, #c02d24 0%, #a8211a 100%);
+  --yos-focus-halo: rgb(0 122 255 / 45%);
+  --yos-field-focus: #4a9ff5;
+  --yos-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2.7 7.4 5.6 10.2 11.3 3.8'/%3E%3C/svg%3E");
+  --yos-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' d='M3 7h8'/%3E%3C/svg%3E");
+  --yos-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2.7 7.4 5.6 10.2 11.3 3.8'/%3E%3C/svg%3E");
+  --yos-radio-dot: radial-gradient(circle at 50% 50%, #fff 0 2.3px, transparent 2.7px);
+  --yos-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M2 4.4 5 1.6l3 2.8M2 7.6 5 10.4l3-2.8'/%3E%3C/svg%3E");
+  --yos-select-arrow-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath fill='none' stroke='%23a4a4a4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M2 4.4 5 1.6l3 2.8M2 7.6 5 10.4l3-2.8'/%3E%3C/svg%3E");
+  --yos-select-face: linear-gradient(
+    90deg,
+    #fff 0 calc(100% - 24px),
+    #3a96f3 calc(100% - 24px) 100%
+  );
+  --yos-select-face-hover: linear-gradient(
+    90deg,
+    #fff 0 calc(100% - 24px),
+    #2a87e8 calc(100% - 24px) 100%
+  );
+  --yos-select-face-disabled: linear-gradient(
+    90deg,
+    #f0f0f0 0 calc(100% - 24px),
+    #d9d9d9 calc(100% - 24px) 100%
+  );
+  --yos-select-face-invalid: linear-gradient(
+    90deg,
+    #fff7f6 0 calc(100% - 24px),
+    #d94b41 calc(100% - 24px) 100%
+  );
+
+  --os-border-width: 1px;
+  --os-edge-light: #fff;
+  --os-edge-mid: #bdbdbd;
+  --os-edge-dark: #8d8d8d;
+  --os-edge-strong: #666;
+
+  --os-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 90%), 0 1px 1px rgb(0 0 0 / 8%);
+  --os-shadow-control: var(--os-shadow-raised);
+  --os-shadow-control-active: inset 0 1px 2px rgb(0 0 0 / 14%);
+  --os-shadow-sunken: inset 0 1px 2px rgb(0 0 0 / 10%);
+  --os-shadow-field: inset 0 1px 1px rgb(0 0 0 / 6%);
+  --os-shadow-recessed: inset 0 1px 2px rgb(0 0 0 / 10%);
+  --os-shadow-overlay: 0 12px 32px rgb(0 0 0 / 28%), 0 2px 6px rgb(0 0 0 / 16%);
+
+  --os-radius: 5px;
+  --os-radius-small: 3px;
+  --os-radius-field: 3px;
+  --os-radius-control: 5px;
+  --os-radius-pill: 999px;
+
+  --os-control-height: 22px;
+  --os-control-padding-x: 14px;
+  --os-control-padding-y: 2px;
+  --os-control-font-size: 13px;
+  --os-control-gap: 6px;
+
+  --os-focus-ring-width: 3px;
+  --os-focus-ring-color: #1878e6;
+  --os-focus-ring-offset: 1px;
+
+  --os-transition-duration: 120ms;
+}

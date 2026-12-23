@@ -1,11 +1,12 @@
-# Design reference: Mac OS X Snow Leopard
+# Design reference: Mac OS X Leopard
 
-**Theme id:** `macos-snow-leopard`
-**Reference:** Apple Mac OS X 10.6 Snow Leopard (August 2009), the mature Aqua appearance
-introduced with Leopard (10.5) and refined through Snow Leopard: unified pinstripe-free light
-gray window chrome, glossy Aqua capsule controls, blue focus halos and Lucida Grande 13px UI
-text.
-**Implementation:** `packages/oseras/src/themes/macos-snow-leopard/{tokens,components}.css`
+**Theme id:** `macos-leopard`
+**Reference:** Apple Mac OS X 10.5 Leopard (October 2007) through 10.6 Snow Leopard (August
+2009), the mature Aqua appearance that removed pinstripes from window chrome: unified
+pinstripe-free light gray window chrome, glossy Aqua capsule controls, blue focus halos and
+Lucida Grande 13px UI text. Snow Leopard did not introduce a distinct visual theme, so the
+same `macos-leopard` theme covers both 10.5 and 10.6.
+**Implementation:** `packages/oseras/src/themes/macos-leopard/{tokens,components}.css`
 **Deliberately not:** early Aqua 10.1–10.4 (`macos-aqua` theme, with its pinstriped title bars
 and first-generation capsule gloss), OS X Lion (`macos-lion`, which squared off push buttons
 and flattened the chrome), or OS X Yosemite and later flat design.
@@ -13,8 +14,8 @@ and flattened the chrome), or OS X Yosemite and later flat design.
 ## Historical position
 
 Leopard removed pinstripes from standard window chrome and introduced unified gray toolbars
-and title bars; Snow Leopard kept that refinement and focused on performance. In the form
-control scope covered by Oseras, Snow Leopard is still recognisably Aqua:
+and title bars; Snow Leopard retained that look and focused on performance. In the form
+control scope covered by Oseras, Leopard is still recognisably Aqua:
 
 - Glossy white/silver capsule push buttons and blue glossy default capsules.
 - Glossy blue gradient checkboxes and radio buttons.
@@ -42,7 +43,7 @@ control scope covered by Oseras, Snow Leopard is still recognisably Aqua:
 | Canvas             | `#7f95b2`                  | Blue-gray desktop reference                 |
 
 No pinstripe utility is used in this theme: `--os-color-pinstripe` is intentionally left
-undefined so the shared pinstripe helper stays opt-in and does not imply striped Snow Leopard
+undefined so the shared pinstripe helper stays opt-in and does not imply striped Leopard
 chrome.
 
 ## Typography and metrics
@@ -80,7 +81,7 @@ chrome.
 - Disabled: light gray fill, `#bfbfbf` border, no shadow. Read-only: `#efefef` fill with
   softer border and inset shadow.
 - Invalid: pale red `#fbe8e6` fill, red border and inset red shadow, paired with visible error
-  copy (modern addition; Snow Leopard had no native form validation state). Invalid selects
+  copy (modern addition; Leopard had no native form validation state). Invalid selects
   retain their capsule/rounded face, arrow and a red-tinted gradient.
 - Search adds a leading magnifier glyph (8px inset). Number/date reuse the field; date keeps
   the native calendar indicator.
@@ -100,7 +101,7 @@ chrome.
 
 ### Switch (library extension)
 
-No standard Aqua toggle switch existed on Snow Leopard. The theme draws a 40×22px pill with a
+No standard Aqua toggle switch existed on Leopard. The theme draws a 40×22px pill with a
 silver inset track and a glossy white circular knob; when checked the track becomes the blue
 Aqua gradient. Explicitly an interpretation in the period vocabulary.
 
@@ -121,12 +122,12 @@ gradient. The filename text is 13px Lucida Grande style.
 - `.os-recessed`: gray gradient with 4px radius and inset shadow.
 - `.os-well`: white field with inset shadow.
 - `.os-elevated`: light silver gradient panel with 6px radius and a broad soft shadow
-  (Snow Leopard's larger diffused window shadows, not Platinum's hard offset).
+  (Leopard's larger diffused window shadows, not Platinum's hard offset).
 - `.os-divider`: 1px gray line + 1px white highlight.
 
 ### Modal dialog chrome
 
-The Snow Leopard dialog is a rounded 7px-top window with a glossy silver gradient title bar —
+The Leopard dialog is a rounded 7px-top window with a glossy silver gradient title bar —
 **no pinstripes** — a centered bold 13px title with white text-shadow, and the red glossy
 traffic-light close button on the left. The body is a soft light-gray gradient, the footer a
 slightly darker silver gradient. A 36px padded content area keeps the close button clear of
@@ -161,7 +162,7 @@ optional hover feedback and no transitions. Optional modules:
 5. **Fonts and assets** are not bundled; exact Aqua raster/PDF assets are not reproduced —
    gradients and shadows are CSS only. The blue chevron/check/search icons are inline SVG
    data URIs.
-6. **Dialog title bar** style follows the Leopard/Snow Leopard unified Aqua trend; pinstripe
+6. **Dialog title bar** style follows the Leopard/Leopard unified Aqua trend; pinstripe
    title bars are intentionally not used (they belong to the earlier `macos-aqua` theme).
 
 ## Basis
@@ -169,8 +170,8 @@ optional hover feedback and no transitions. Optional modules:
 - Apple Human Interface Guidelines for Mac OS X 10.5 Leopard / 10.6 Snow Leopard (Aqua control
   metrics, 13px Lucida Grande text, focus halos).
 - Existing Oseras `macos-aqua` implementation used as a baseline for the 10.1–10.4 gloss
-  construction, then reworked for Snow Leopard's flatter, pinstripe-free chrome and refined
+  construction, then reworked for Leopard's flatter, pinstripe-free chrome and refined
   capsule gradients.
-- Public Aqua design retrospectives and Snow Leopard screenshots used as cross-checks. Exact
+- Public Aqua design retrospectives and Leopard screenshots used as cross-checks. Exact
   gradient stops are informed approximations. No Apple assets, fonts, icons or screenshots
   are bundled or redistributed.

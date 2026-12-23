@@ -22,8 +22,10 @@ const THEMES = [
   "macos-8",
   "macos-9",
   "macos-aqua",
-  "macos-snow-leopard",
+  "macos-leopard",
   "macos-lion",
+  "macos-yosemite",
+  "macos-big-sur",
 ];
 const ENHANCEMENTS = [
   "hover",
@@ -217,8 +219,10 @@ test("the historical themes document their reference and provenance in source", 
     "macos-8": ["Mac OS 8", "docs/design-references/macos-8.md"],
     "macos-9": ["Mac OS 9", "docs/design-references/macos-9.md"],
     "macos-aqua": ["Mac OS X", "docs/design-references/macos-aqua.md"],
-    "macos-snow-leopard": ["Snow Leopard", "docs/design-references/macos-snow-leopard.md"],
+    "macos-leopard": ["Leopard", "docs/design-references/macos-leopard.md"],
     "macos-lion": ["Lion", "docs/design-references/macos-lion.md"],
+    "macos-yosemite": ["Yosemite", "docs/design-references/macos-yosemite.md"],
+    "macos-big-sur": ["Big Sur", "docs/design-references/macos-big-sur.md"],
   };
   for (const [theme, needles] of Object.entries(expectations)) {
     const tokens = readSource(`src/themes/${theme}/tokens.css`);

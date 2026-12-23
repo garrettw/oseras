@@ -8,7 +8,7 @@ export default {
       { message: "Class names must use the os-, pg-, or is- prefix." },
     ],
     "custom-property-pattern": [
-      "^(os|win|win7|win31|win98|win2k|mac|macos|aqua|xp|sl|lion|pg)-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "^(os|win|win7|win31|win98|win2k|mac|macos|aqua|xp|leopard|lion|yos|bigsur|pg)-[a-z0-9]+(?:-[a-z0-9]+)*$",
       {},
     ],
     "custom-property-empty-line-before": null,

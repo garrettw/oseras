@@ -27,8 +27,10 @@ packages/oseras/                 @oseras/css — the only publishable package
       macos-8/{tokens,components}.css
       macos-9/{tokens,components}.css
       macos-aqua/{tokens,components}.css
-      macos-snow-leopard/{tokens,components}.css
+      macos-leopard/{tokens,components}.css
       macos-lion/{tokens,components}.css
+      macos-yosemite/{tokens,components}.css
+      macos-big-sur/{tokens,components}.css
     enhancements/
       hover.css focus.css transitions.css modern-spacing.css modern-colors.css modern-geometry.css
       modern-controls.css
@@ -55,7 +57,8 @@ docs/
   design-references/             modern-tactile.md, windows-3.1.md, windows-95.md, windows-98.md,
                                  windows-2000.md, windows-xp.md, windows-7.md,
                                  macos-system-6.md, macos-system-7.md, macos-8.md, macos-9.md,
-                                 macos-aqua.md, macos-snow-leopard.md, macos-lion.md
+                                 macos-aqua.md, macos-leopard.md, macos-lion.md,
+                                 macos-yosemite.md, macos-big-sur.md
   contributing/extending.md      procedures for components/themes/enhancements
 ```
 
@@ -150,7 +153,7 @@ used).
 - State/utility hooks: `.os-is-active`, `.os-is-hover`, `.os-is-focus`. Use `:is()`/`:where()`
   rather than adding new state class names.
 - Private/theme-local variables: `--win-*`, `--win7-*`, `--win31-*`, `--win98-*`, `--win2k-*`, `--xp-*`, `--mac-*`,
-  `--aqua-*`, `--sl-*`, `--lion-*`. Shared design tokens:
+  `--aqua-*`, `--leopard-*`, `--lion-*`, `--yos-*`, `--bigsur-*`. Shared design tokens:
   `--os-*`, defined in a theme's `tokens.css` (never in `components.css`).
 - Token groups in every theme: typography (`--os-font-*`), surfaces (`--os-color-canvas`,
   `-surface`, `-raised`, `-raised-hover`, `-recessed`, `-field`, `-field-hover`,
@@ -162,8 +165,8 @@ used).
 - Any `var(--os-*)` reference without a fallback must be declared in `index.css`; a test
   enforces this. Prefer fallbacks for hook tokens that only enhancements use.
 - Stylelint enforces class pattern `^(os|pg|is)-...` and custom property pattern
-  `^(os|win|win31|win98|win2k|mac|macos|aqua|xp|sl|lion|pg)-...` (note: theme-local vars like
-  `--win-face`, `--xp-hover-glow`, `--sl-ink`, `--lion-blue-face`, `--mac-*`, `--aqua-*`, `--pg-*`
+  `^(os|win|win7|win31|win98|win2k|mac|macos|aqua|xp|leopard|lion|yos|bigsur|pg)-...` (note: theme-local vars like
+  `--win-face`, `--xp-hover-glow`, `--leopard-ink`, `--lion-blue-face`, `--mac-*`, `--aqua-*`, `--pg-*`
   are in CSS but stylelint's
   `custom-property-pattern` checks declarations;
   if stylelint flags a new variable prefix, adjust the config deliberately rather than
@@ -312,7 +315,7 @@ used).
   stay green across variants; skin-specific surfaces, title bars, frames, selection and button
   faces come from variant tokens. Keep Tahoma and inline CSS/SVG markup rather than bundled
   fonts or image sprites.
-- Mac OS X Snow Leopard and Lion are distinct themes after the earlier Aqua theme. Snow Leopard
+- Mac OS X Leopard and Lion are distinct themes after the earlier Aqua theme. Leopard
   keeps glossy capsule controls on unified pinstripe-free chrome; Lion uses rounded-rectangle
   buttons, flatter cooler gradients and squarer chrome. Their gradient stops, exact control
   heights and dialog chrome are informed approximations from period screenshots, not asset
@@ -337,6 +340,10 @@ used).
 - Mac OS 8/9 selects use a gray gradient pop-up face with dual black chevrons; disabled and
   invalid selects must keep their chevrons and pop-up form rather than collapsing into plain
   text fields.
+- Mac OS X Leopard (`macos-leopard`) covers both 10.5 Leopard and 10.6 Snow Leopard because
+  10.6 did not introduce a distinct UI theme; do not split them again. Yosemite
+  (`macos-yosemite`) uses Helvetica Neue and the flat translucent 2014 language; Big Sur
+  (`macos-big-sur`) uses San Francisco, 10px rounded windows and the 2020 rounded light chrome.
 - Mac OS 9 Platinum (`macos-9`) reference details (e.g., default-button ring geometry and highlight blue)
   are approximations where trusted offline references were limited; the design reference lists
   what was verified and what is an assumption. Refine only with trustworthy references.

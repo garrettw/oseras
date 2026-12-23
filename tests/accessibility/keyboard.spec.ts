@@ -13,8 +13,10 @@ const THEMES = [
   "macos-8",
   "macos-9",
   "macos-aqua",
-  "macos-snow-leopard",
+  "macos-leopard",
   "macos-lion",
+  "macos-yosemite",
+  "macos-big-sur",
 ] as const;
 
 test("every theme keeps a visible keyboard focus indicator on controls", async ({ page }) => {

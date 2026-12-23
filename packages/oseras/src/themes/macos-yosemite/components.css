@@ -1,0 +1,699 @@
+/*
+ * OS X Yosemite theme — component skin (layer: os.theme).
+ *
+ * Scoped by [data-os-theme="macos-yosemite"]. Flat Yosemite controls: white
+ * rounded push buttons, blue default buttons, light gray windows with
+ * traffic-light close controls, and blue-highlight selections.
+ */
+
+/* Shared ------------------------------------------------------------------ */
+
+[data-os-theme="macos-yosemite"] .os-field {
+  gap: 4px;
+}
+
+[data-os-theme="macos-yosemite"] .os-help {
+  color: var(--os-color-text-muted);
+}
+
+[data-os-theme="macos-yosemite"] .os-error {
+  color: var(--os-color-danger);
+}
+
+[data-os-theme="macos-yosemite"] :is(.os-legend, .os-choice-group > legend) {
+  font-weight: 600;
+  color: #3a3a3a;
+}
+
+/* Primitives --------------------------------------------------------------- */
+
+[data-os-theme="macos-yosemite"] .os-raised {
+  background: var(--yos-button-face);
+  border: 1px solid var(--yos-ink);
+  border-radius: var(--os-radius);
+  box-shadow: var(--os-shadow-raised);
+}
+
+[data-os-theme="macos-yosemite"] .os-recessed {
+  background: linear-gradient(180deg, #e9e9e9 0%, #f1f1f1 100%);
+  border: 1px solid var(--yos-soft-border);
+  border-radius: var(--os-radius-field);
+  box-shadow: var(--os-shadow-recessed);
+}
+
+[data-os-theme="macos-yosemite"] .os-well {
+  background: var(--os-color-field);
+  border: 1px solid var(--yos-field-border);
+  border-radius: var(--os-radius-field);
+  box-shadow: var(--os-shadow-field);
+}
+
+[data-os-theme="macos-yosemite"] .os-elevated {
+  background: #fafafa;
+  border: 1px solid #c2c2c2;
+  border-radius: var(--os-radius);
+  box-shadow: var(--os-shadow-overlay);
+}
+
+[data-os-theme="macos-yosemite"] .os-divider {
+  height: 0;
+  margin-block: 0.75rem;
+  border: 0;
+  border-top: 1px solid #d2d2d2;
+  box-shadow: none;
+}
+
+[data-os-theme="macos-yosemite"] .os-divider--vertical {
+  width: 0;
+  height: auto;
+  margin-block: 0;
+  margin-inline: 0.75rem;
+  border-top: 0;
+  border-left: 1px solid #d2d2d2;
+  box-shadow: none;
+}
+
+/* Buttons ------------------------------------------------------------------ */
+
+[data-os-theme="macos-yosemite"] .os-button {
+  min-height: 22px;
+  padding: 2px 14px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--os-color-text);
+  background: var(--yos-button-face);
+  border: 1px solid var(--yos-ink);
+  border-radius: var(--os-radius-control);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    0 1px 1px rgb(0 0 0 / 8%);
+}
+
+[data-os-theme="macos-yosemite"] .os-button:focus-visible {
+  border-color: var(--yos-field-focus);
+}
+
+[data-os-theme="macos-yosemite"] .os-button:active:not(:disabled),
+[data-os-theme="macos-yosemite"] .os-button.os-is-active,
+[data-os-theme="macos-yosemite"] .os-button[aria-pressed="true"]:not(:disabled) {
+  background: var(--yos-button-face-active);
+  border-color: var(--yos-ink-strong);
+  box-shadow: var(--os-shadow-control-active);
+}
+
+[data-os-theme="macos-yosemite"] .os-button:disabled,
+[data-os-theme="macos-yosemite"] .os-button[aria-disabled="true"] {
+  color: var(--os-color-text-disabled);
+  background: var(--yos-button-face-disabled);
+  border-color: #d5d5d5;
+  box-shadow: none;
+  opacity: 1;
+}
+
+[data-os-theme="macos-yosemite"] .os-button--primary {
+  color: #fff;
+  font-weight: 500;
+  background: var(--yos-blue-face);
+  border-color: #1470d0;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    0 1px 1px rgb(0 0 0 / 12%);
+}
+
+[data-os-theme="macos-yosemite"] .os-button--primary:focus-visible {
+  border-color: #0f5bb0;
+}
+
+[data-os-theme="macos-yosemite"] .os-button--primary:active:not(:disabled),
+[data-os-theme="macos-yosemite"] .os-button--primary.os-is-active,
+[data-os-theme="macos-yosemite"] .os-button--primary[aria-pressed="true"]:not(:disabled) {
+  color: #fff;
+  background: var(--yos-blue-face-active);
+  border-color: #0e59ad;
+  box-shadow: inset 0 1px 2px rgb(0 35 80 / 28%);
+}
+
+[data-os-theme="macos-yosemite"] .os-button--primary:disabled {
+  color: #f7fbff;
+  background: var(--yos-blue-face-disabled);
+  border-color: #9bbbe0;
+  box-shadow: none;
+}
+
+[data-os-theme="macos-yosemite"] .os-button--secondary {
+  color: var(--os-color-text);
+  background: var(--yos-button-face);
+  border-color: var(--yos-ink);
+}
+
+[data-os-theme="macos-yosemite"] .os-button--secondary:active:not(:disabled),
+[data-os-theme="macos-yosemite"] .os-button--secondary.os-is-active,
+[data-os-theme="macos-yosemite"] .os-button--secondary[aria-pressed="true"]:not(:disabled) {
+  background: var(--yos-button-face-active);
+  box-shadow: var(--os-shadow-control-active);
+}
+
+[data-os-theme="macos-yosemite"] .os-button--danger {
+  color: #fff;
+  font-weight: 500;
+  background: var(--yos-danger-face);
+  border-color: #b32c24;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    0 1px 1px rgb(0 0 0 / 12%);
+}
+
+[data-os-theme="macos-yosemite"] .os-button--danger:active:not(:disabled),
+[data-os-theme="macos-yosemite"] .os-button--danger.os-is-active,
+[data-os-theme="macos-yosemite"] .os-button--danger[aria-pressed="true"]:not(:disabled) {
+  color: #fff;
+  background: var(--yos-danger-face-active);
+  box-shadow: inset 0 1px 2px rgb(60 8 4 / 30%);
+}
+
+[data-os-theme="macos-yosemite"] .os-button--danger:disabled {
+  color: #fbf1f0;
+  background: linear-gradient(180deg, #e3b4b0 0%, #c99490 100%);
+  border-color: #c29d9a;
+  box-shadow: none;
+}
+
+[data-os-theme="macos-yosemite"] .os-button--ghost {
+  color: var(--yos-blue-text);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+[data-os-theme="macos-yosemite"] .os-button--ghost:active:not(:disabled),
+[data-os-theme="macos-yosemite"] .os-button--ghost.os-is-active,
+[data-os-theme="macos-yosemite"] .os-button--ghost[aria-pressed="true"]:not(:disabled) {
+  color: var(--yos-blue-text);
+  background: rgb(20 110 207 / 12%);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+[data-os-theme="macos-yosemite"] .os-button--ghost:disabled {
+  color: var(--os-color-text-disabled);
+  background: transparent;
+  border-color: transparent;
+}
+
+[data-os-theme="macos-yosemite"] .os-button--small {
+  min-height: 18px;
+  padding: 1px 9px;
+  font-size: 11px;
+}
+
+[data-os-theme="macos-yosemite"] .os-button--large {
+  min-height: 28px;
+  padding: 4px 20px;
+  font-size: 15px;
+}
+
+[data-os-theme="macos-yosemite"] .os-button--icon {
+  width: 24px;
+  min-width: 0;
+  padding: 0;
+}
+
+/* Fields ------------------------------------------------------------------- */
+
+[data-os-theme="macos-yosemite"] :is(.os-input, .os-textarea, .os-select) {
+  min-height: 22px;
+  padding: 2px 7px;
+  font-size: 13px;
+  color: var(--os-color-text);
+  background-color: var(--os-color-field);
+  border: 1px solid var(--yos-field-border);
+  border-radius: var(--os-radius-field);
+  box-shadow: var(--os-shadow-field);
+}
+
+[data-os-theme="macos-yosemite"] .os-input {
+  height: 22px;
+}
+
+[data-os-theme="macos-yosemite"] .os-textarea {
+  min-height: 4.75rem;
+  padding: 4px 7px;
+  line-height: 1.45;
+}
+
+[data-os-theme="macos-yosemite"]
+  :is(.os-input, .os-textarea, .os-select):not(:disabled):is(:hover, .os-is-hover) {
+  border-color: #a9a9a9;
+}
+
+[data-os-theme="macos-yosemite"] :is(.os-input, .os-textarea, .os-select):focus-visible {
+  outline: 3px solid var(--yos-focus-halo);
+  outline-offset: 1px;
+  border-color: var(--yos-field-focus);
+  box-shadow: var(--os-shadow-field);
+}
+
+[data-os-theme="macos-yosemite"] :is(.os-input, .os-textarea, .os-select):disabled {
+  color: var(--os-color-text-disabled);
+  background-color: var(--os-color-field-disabled);
+  border-color: #d5d5d5;
+  box-shadow: none;
+}
+
+[data-os-theme="macos-yosemite"] :is(.os-input, .os-textarea)[readonly]:not(:disabled) {
+  background-color: var(--os-color-field-readonly);
+  border-color: var(--yos-field-border);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 5%);
+}
+
+[data-os-theme="macos-yosemite"]
+  :is(
+    .os-input--invalid,
+    .os-textarea--invalid,
+    .os-select--invalid,
+    .os-input[aria-invalid="true"],
+    .os-textarea[aria-invalid="true"],
+    .os-select[aria-invalid="true"]
+  ) {
+  background-color: var(--os-color-danger-soft);
+  border-color: var(--os-color-danger);
+  box-shadow: inset 0 1px 2px rgb(199 54 45 / 12%);
+}
+
+[data-os-theme="macos-yosemite"]
+  :is(
+    .os-input--invalid,
+    .os-textarea--invalid,
+    .os-select--invalid,
+    .os-input[aria-invalid="true"],
+    .os-textarea[aria-invalid="true"],
+    .os-select[aria-invalid="true"]
+  ):focus-visible {
+  border-color: var(--os-color-danger);
+  outline-color: rgb(199 54 45 / 40%);
+}
+
+[data-os-theme="macos-yosemite"] .os-input--search {
+  padding-inline-start: 25px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23767676' stroke-width='1.7' stroke-linecap='round' d='M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm3.5 7.8L13.5 13.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 8px center;
+  background-size: 13px 13px;
+}
+
+[data-os-theme="macos-yosemite"] .os-input-affix {
+  inset-inline-start: 8px;
+}
+
+[data-os-theme="macos-yosemite"] .os-input-affix + .os-input {
+  padding-inline-start: 27px;
+}
+
+[data-os-theme="macos-yosemite"] .os-select {
+  height: 22px;
+  padding: 2px 28px 2px 7px;
+  background-color: #fff;
+  background-image: var(--yos-select-arrow), var(--yos-select-face);
+  background-repeat: no-repeat, no-repeat;
+  background-position:
+    right 8px center,
+    center;
+  background-size:
+    9px 11px,
+    100% 100%;
+  border: 1px solid #c0c0c0;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 80%),
+    0 1px 1px rgb(0 0 0 / 6%);
+}
+
+[data-os-theme="macos-yosemite"]
+  .os-select:not(:disabled, [aria-disabled="true"]):is(:hover, .os-is-hover) {
+  background-color: #fff;
+  background-image: var(--yos-select-arrow), var(--yos-select-face-hover);
+  border-color: #a9a9a9;
+}
+
+[data-os-theme="macos-yosemite"] .os-select:focus-visible {
+  outline: 3px solid var(--yos-focus-halo);
+  outline-offset: 1px;
+  border-color: var(--yos-field-focus);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 80%),
+    0 1px 1px rgb(0 0 0 / 6%);
+}
+
+[data-os-theme="macos-yosemite"] .os-select:disabled {
+  color: var(--os-color-text-disabled);
+  background-color: var(--os-color-field-disabled);
+  background-image: var(--yos-select-arrow-disabled), var(--yos-select-face-disabled);
+  background-repeat: no-repeat, no-repeat;
+  background-position:
+    right 8px center,
+    center;
+  background-size:
+    9px 11px,
+    100% 100%;
+  border-color: #d5d5d5;
+  box-shadow: none;
+}
+
+[data-os-theme="macos-yosemite"] .os-select:is(.os-select--invalid, [aria-invalid="true"]) {
+  color: var(--os-color-text);
+  background-color: var(--os-color-danger-soft);
+  background-image: var(--yos-select-arrow), var(--yos-select-face-invalid);
+  background-repeat: no-repeat, no-repeat;
+  background-position:
+    right 8px center,
+    center;
+  background-size:
+    9px 11px,
+    100% 100%;
+  border-color: var(--os-color-danger);
+  box-shadow: inset 0 1px 2px rgb(199 54 45 / 12%);
+}
+
+[data-os-theme="macos-yosemite"] .os-input--number {
+  width: 7rem;
+}
+
+[data-os-theme="macos-yosemite"] .os-input--date {
+  width: auto;
+  min-width: 10.5rem;
+}
+
+/* Checkbox & radio --------------------------------------------------------- */
+
+[data-os-theme="macos-yosemite"] .os-choice {
+  gap: 6px;
+  min-height: 20px;
+  font-size: 13px;
+}
+
+[data-os-theme="macos-yosemite"] .os-checkbox {
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%);
+  border: 1px solid #b9b9b9;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 0 rgb(0 0 0 / 4%);
+}
+
+[data-os-theme="macos-yosemite"] .os-checkbox:checked {
+  background-color: #1b7fe8;
+  background-image: var(--yos-check), linear-gradient(180deg, #44a1f7 0%, #1b7fe8 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size:
+    12px 12px,
+    100% 100%;
+  border-color: #1474d8;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%);
+}
+
+[data-os-theme="macos-yosemite"] .os-checkbox:indeterminate {
+  background-color: #1b7fe8;
+  background-image:
+    var(--yos-check-indeterminate), linear-gradient(180deg, #44a1f7 0%, #1b7fe8 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size:
+    12px 12px,
+    100% 100%;
+  border-color: #1474d8;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%);
+}
+
+[data-os-theme="macos-yosemite"] .os-radio {
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(180deg, #fff 0%, #f5f5f5 100%);
+  border: 1px solid #b9b9b9;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 0 rgb(0 0 0 / 4%);
+}
+
+[data-os-theme="macos-yosemite"] .os-radio:checked {
+  background-color: #1b7fe8;
+  background-image: var(--yos-radio-dot), linear-gradient(180deg, #44a1f7 0%, #1b7fe8 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size:
+    100% 100%,
+    100% 100%;
+  border-color: #1474d8;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%);
+}
+
+[data-os-theme="macos-yosemite"] .os-checkbox:disabled,
+[data-os-theme="macos-yosemite"] .os-radio:disabled {
+  background-color: #ebebeb;
+  background-image: none;
+  border-color: #d2d2d2;
+  box-shadow: none;
+  opacity: 1;
+}
+
+[data-os-theme="macos-yosemite"] .os-checkbox:checked:disabled {
+  background-color: #a8c9ec;
+  background-image: var(--yos-check-disabled), linear-gradient(180deg, #b9d5f2 0%, #99bde4 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size:
+    12px 12px,
+    100% 100%;
+  border-color: #9bbbe0;
+}
+
+[data-os-theme="macos-yosemite"] .os-checkbox:indeterminate:disabled {
+  background-color: #a8c9ec;
+  background-image: var(--yos-check-disabled), linear-gradient(180deg, #b9d5f2 0%, #99bde4 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size:
+    12px 12px,
+    100% 100%;
+  border-color: #9bbbe0;
+}
+
+[data-os-theme="macos-yosemite"] .os-radio:checked:disabled {
+  background-color: #a8c9ec;
+  background-image: var(--yos-radio-dot), linear-gradient(180deg, #b9d5f2 0%, #99bde4 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size:
+    100% 100%,
+    100% 100%;
+  border-color: #9bbbe0;
+}
+
+[data-os-theme="macos-yosemite"] .os-choice:has(:disabled) {
+  color: var(--os-color-text-disabled);
+}
+
+/* Switch (library extension, not native in Yosemite) ----------------------- */
+
+[data-os-theme="macos-yosemite"] .os-switch {
+  width: 38px;
+  height: 22px;
+  background: linear-gradient(180deg, #dcdcdc 0%, #e9e9e9 100%);
+  border: 1px solid #c2c2c2;
+  border-radius: var(--os-radius-pill);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 12%);
+}
+
+[data-os-theme="macos-yosemite"] .os-switch::before {
+  inset-block: 2px;
+  inset-inline-start: 2px;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(180deg, #fff 0%, #f2f2f2 100%);
+  border: 1px solid #bcbcbc;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 28%);
+}
+
+[data-os-theme="macos-yosemite"] .os-switch:checked {
+  background: linear-gradient(180deg, #44a1f7 0%, #1b7fe8 100%);
+  border-color: #1474d8;
+}
+
+[data-os-theme="macos-yosemite"] .os-switch:checked::before {
+  inset-inline-start: calc(100% - 18px);
+  border-color: #1470d0;
+}
+
+[data-os-theme="macos-yosemite"] .os-switch:disabled {
+  opacity: 0.55;
+}
+
+/* Range -------------------------------------------------------------------- */
+
+[data-os-theme="macos-yosemite"] .os-range {
+  height: 20px;
+}
+
+[data-os-theme="macos-yosemite"] .os-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #d0d0d0;
+  border: 0;
+  border-radius: var(--os-radius-pill);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 14%);
+}
+
+[data-os-theme="macos-yosemite"] .os-range::-moz-range-track {
+  height: 4px;
+  background: #d0d0d0;
+  border: 0;
+  border-radius: var(--os-radius-pill);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 14%);
+}
+
+[data-os-theme="macos-yosemite"] .os-range::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  background: linear-gradient(180deg, #fff 0%, #f1f1f1 100%);
+  border: 1px solid #b9b9b9;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+}
+
+[data-os-theme="macos-yosemite"] .os-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(180deg, #fff 0%, #f1f1f1 100%);
+  border: 1px solid #b9b9b9;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+}
+
+[data-os-theme="macos-yosemite"] .os-range:disabled {
+  opacity: 0.55;
+}
+
+/* File --------------------------------------------------------------------- */
+
+[data-os-theme="macos-yosemite"] .os-file {
+  font-size: 13px;
+  color: var(--os-color-text);
+}
+
+[data-os-theme="macos-yosemite"] .os-file::file-selector-button {
+  min-height: 22px;
+  margin-inline-end: 8px;
+  padding: 2px 14px;
+  font-family: var(--os-font-family);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--os-color-text);
+  background: var(--yos-button-face);
+  border: 1px solid var(--yos-ink);
+  border-radius: var(--os-radius-control);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    0 1px 1px rgb(0 0 0 / 8%);
+}
+
+[data-os-theme="macos-yosemite"] .os-file::file-selector-button:active {
+  background: var(--yos-button-face-active);
+  box-shadow: var(--os-shadow-control-active);
+}
+
+[data-os-theme="macos-yosemite"] .os-file:disabled {
+  color: var(--os-color-text-disabled);
+}
+
+[data-os-theme="macos-yosemite"] .os-file:disabled::file-selector-button {
+  color: var(--os-color-text-disabled);
+  background: var(--yos-button-face-disabled);
+  border-color: #d5d5d5;
+  box-shadow: none;
+}
+
+/* Modal dialogs ------------------------------------------------------------ */
+
+[data-os-theme="macos-yosemite"] .os-dialog {
+  width: min(29rem, calc(100vw - 2rem));
+  color: var(--os-color-text);
+  background: var(--os-color-surface);
+  border: 1px solid #b5b5b5;
+  border-radius: 7px;
+  box-shadow:
+    0 12px 32px rgb(0 0 0 / 28%),
+    0 2px 6px rgb(0 0 0 / 16%);
+}
+
+[data-os-theme="macos-yosemite"] .os-dialog::backdrop {
+  background: rgb(0 0 0 / 28%);
+}
+
+[data-os-theme="macos-yosemite"] .os-dialog__header {
+  position: relative;
+  min-height: 28px;
+  padding: 0 36px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, #ededed 0%, #d9d9d9 100%);
+  border-bottom: 1px solid #b5b5b5;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 65%);
+}
+
+[data-os-theme="macos-yosemite"] .os-dialog__title {
+  flex: 0 1 auto;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+[data-os-theme="macos-yosemite"] .os-dialog__close {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  background: linear-gradient(180deg, #ff7068 0%, #ff5f57 55%, #e0443e 100%);
+  border: 1px solid #c33a34;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 40%),
+    0 1px 0 rgb(0 0 0 / 8%);
+}
+
+[data-os-theme="macos-yosemite"] .os-dialog__close:is(:hover, .os-is-hover) {
+  background: linear-gradient(180deg, #ff7d76 0%, #ff6b63 55%, #eb4a44 100%);
+}
+
+[data-os-theme="macos-yosemite"] .os-dialog__close:active {
+  background: linear-gradient(180deg, #d83a33 0%, #c9302c 100%);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 25%);
+}
+
+[data-os-theme="macos-yosemite"] .os-dialog__body {
+  padding: 16px 16px 12px;
+  color: var(--os-color-text);
+  background: var(--os-color-surface);
+}
+
+[data-os-theme="macos-yosemite"] .os-dialog__body .os-help {
+  color: var(--os-color-text-muted);
+}
+
+[data-os-theme="macos-yosemite"] .os-dialog__footer {
+  gap: 8px;
+  padding: 10px 16px 16px;
+  background: var(--os-color-surface);
+  border-top: 1px solid #d5d5d5;
+}
