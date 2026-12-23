@@ -156,6 +156,43 @@ const rangeFileCode = `
 </div>
 `;
 
+const dialogCode = `
+<button class="os-button os-button--primary" type="button"
+        data-os-dialog-open="delete-dialog" aria-haspopup="dialog">
+  Delete workspace
+</button>
+
+<dialog class="os-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title">
+  <header class="os-dialog__header">
+    <h2 class="os-dialog__title" id="delete-dialog-title">Delete workspace?</h2>
+    <button class="os-dialog__close" type="button" aria-label="Close dialog"
+            data-os-dialog-close>&times;</button>
+  </header>
+  <div class="os-dialog__body">
+    <p>This removes the workspace, its history, and every archived release.</p>
+    <p class="os-help">This action cannot be undone.</p>
+  </div>
+  <footer class="os-dialog__footer">
+    <button class="os-button" type="button" data-os-dialog-close>Cancel</button>
+    <button class="os-button os-button--danger" type="button" data-os-dialog-close>
+      Delete workspace
+    </button>
+  </footer>
+</dialog>
+
+<script>
+  // Native <dialog> handles focus trapping, Escape and focus return.
+  document.addEventListener("click", (event) => {
+    const opener = event.target.closest("[data-os-dialog-open]");
+    if (opener) {
+      document.getElementById(opener.dataset.osDialogOpen).showModal();
+    } else if (event.target.closest("[data-os-dialog-close]")) {
+      event.target.closest("dialog").close();
+    }
+  });
+</script>
+`;
+
 const primitiveCode = `
 <div class="os-raised">Raised surface</div>
 <div class="os-recessed">Recessed surface</div>
@@ -182,6 +219,7 @@ const primitiveCode = `
       <a href="#selection">Selection</a>
       <a href="#toggles">Toggles</a>
       <a href="#states">States</a>
+      <a href="#dialogs">Dialogs</a>
       <a href="#surfaces">Surfaces</a>
     </nav>
 
@@ -216,6 +254,22 @@ const primitiveCode = `
             ))
           }
         </div>
+      </section>
+
+      <section class="pg-panel" data-pg-only="windows-xp" hidden>
+        <h2 class="pg-panel__title">Windows XP color scheme</h2>
+        <p class="pg-panel__hint">
+          Luna shipped in three colors; Media Center Edition added Energy Blue.
+        </p>
+        <div class="pg-segmented pg-segmented--grid" role="group" aria-label="Windows XP color scheme">
+          <button type="button" class="pg-segment" data-variant="blue" aria-pressed="true">Blue</button>
+          <button type="button" class="pg-segment" data-variant="silver" aria-pressed="false">Silver</button>
+          <button type="button" class="pg-segment" data-variant="olive" aria-pressed="false">Olive Green</button>
+          <button type="button" class="pg-segment" data-variant="media-center" aria-pressed="false">Media Center</button>
+        </div>
+        <p class="pg-panel__note" id="pg-variant-note">
+          Luna Blue: warm beige chrome with blue title bars and blue glows.
+        </p>
       </section>
 
       <section class="pg-panel">
@@ -333,6 +387,7 @@ const primitiveCode = `
           </div>
           <div class="pg-stage__badges" aria-live="polite">
             <span class="pg-badge" id="pg-badge-theme">modern-tactile</span>
+            <span class="pg-badge" id="pg-badge-variant" data-pg-only="windows-xp" hidden>Luna Blue</span>
             <span class="pg-badge" id="pg-badge-fidelity">faithful</span>
             <span class="pg-badge" id="pg-badge-depth" data-pg-only="modern-tactile">depth: balanced</span>
           </div>
@@ -641,6 +696,63 @@ const primitiveCode = `
               Disabled buttons keep their shape but lose the raised affordance where the theme
               historically did so. Windows 95 disables with etched text; Aqua fades the surface;
               Modern Tactile removes the shadow.
+            </p>
+          </Example>
+
+          <Example
+            id="dialogs"
+            title="Modal dialogs"
+            description="Native <dialog class=&quot;os-dialog&quot;> styled in each theme. The element uses the browser's top layer, focus containment, Escape handling and focus return; only showModal()/close() wiring is needed in JavaScript."
+            code={dialogCode}
+          >
+            <div class="pg-row">
+              <button
+                class="os-button os-button--primary"
+                type="button"
+                data-os-dialog-open="demo-dialog"
+                aria-haspopup="dialog"
+              >
+                Open dialog
+              </button>
+            </div>
+
+            <dialog
+              class="os-dialog"
+              id="demo-dialog"
+              aria-labelledby="demo-dialog-title"
+              aria-describedby="demo-dialog-desc"
+            >
+              <header class="os-dialog__header">
+                <h2 class="os-dialog__title" id="demo-dialog-title">Delete workspace?</h2>
+                <button
+                  class="os-dialog__close"
+                  type="button"
+                  aria-label="Close dialog"
+                  data-os-dialog-close
+                >
+                  &times;
+                </button>
+              </header>
+              <div class="os-dialog__body">
+                <p id="demo-dialog-desc">
+                  This removes the workspace, its history, and every archived release.
+                </p>
+                <p class="os-help">This action cannot be undone.</p>
+              </div>
+              <footer class="os-dialog__footer">
+                <button class="os-button" type="button" data-os-dialog-close>Cancel</button>
+                <button class="os-button os-button--danger" type="button" data-os-dialog-close>
+                  Delete workspace
+                </button>
+              </footer>
+            </dialog>
+
+            <p class="pg-note">
+              Theme chrome follows the active identity: beveled 3D title bars in Windows 3.1
+              through 2000, a Luna blue (or Silver/Olive/Energy Blue) title bar in Windows XP,
+              pinstripes in Mac OS 9 Platinum, and a brushed pinstripe title bar with a red
+              Aqua close button in Mac OS X Aqua. Backdrop clicks, the close button and Escape
+              dismiss the modal; focus returns to “Open dialog”.
             </p>
           </Example>
 

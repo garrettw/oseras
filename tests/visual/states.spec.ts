@@ -40,3 +40,45 @@ test("modern tactile: dimensionality levels change only intensity", async ({ pag
     });
   }
 });
+
+const XP_VARIANTS = ["silver", "olive", "media-center"] as const;
+
+/*
+ * Windows XP Luna color schemes (Blue is covered above as "windows-xp").
+ * Media Center Edition uses the Energy Blue scheme.
+ */
+for (const variant of XP_VARIANTS) {
+  test(`windows-xp ${variant}: faithful appearance`, async ({ page }) => {
+    await page.goto(`/fixture/?theme=windows-xp&variant=${variant}&fidelity=faithful`, {
+      waitUntil: "networkidle",
+    });
+    await expect(page.locator("#fixture")).toHaveScreenshot(`windows-xp-${variant}-faithful.png`, {
+      animations: "disabled",
+    });
+  });
+}
+
+/* Modal dialog chrome for every theme, opened through the playground demo. */
+for (const theme of THEMES) {
+  test(`${theme}: modal dialog`, async ({ page }) => {
+    await page.goto(`/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
+    await page.locator('[data-os-dialog-open="demo-dialog"]').click();
+    const dialog = page.locator("#demo-dialog");
+    await expect(dialog).toHaveAttribute("open", "");
+    await expect(dialog).toHaveScreenshot(`${theme}-dialog.png`, { animations: "disabled" });
+  });
+}
+
+for (const variant of XP_VARIANTS) {
+  test(`windows-xp ${variant}: modal dialog`, async ({ page }) => {
+    await page.goto(`/?theme=windows-xp&variant=${variant}&fidelity=faithful`, {
+      waitUntil: "networkidle",
+    });
+    await page.locator('[data-os-dialog-open="demo-dialog"]').click();
+    const dialog = page.locator("#demo-dialog");
+    await expect(dialog).toHaveAttribute("open", "");
+    await expect(dialog).toHaveScreenshot(`windows-xp-${variant}-dialog.png`, {
+      animations: "disabled",
+    });
+  });
+}

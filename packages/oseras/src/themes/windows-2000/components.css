@@ -116,6 +116,7 @@
 [data-os-theme="windows-2000"] .os-button--primary.os-is-active,
 [data-os-theme="windows-2000"] .os-button--primary[aria-pressed="true"]:not(:disabled) {
   padding: 5px 11px 3px 13px;
+  background: var(--win2k-face);
   box-shadow:
     0 0 0 1px #000,
     var(--os-shadow-raised-pressed);
@@ -140,6 +141,7 @@
 [data-os-theme="windows-2000"]
   :is(.os-button--secondary, .os-button--danger)[aria-pressed="true"]:not(:disabled) {
   padding: 5px 11px 3px 13px;
+  background: var(--win2k-face);
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
@@ -150,7 +152,8 @@
 }
 
 [data-os-theme="windows-2000"] .os-button--ghost:active:not(:disabled),
-[data-os-theme="windows-2000"] .os-button--ghost.os-is-active {
+[data-os-theme="windows-2000"] .os-button--ghost.os-is-active,
+[data-os-theme="windows-2000"] .os-button--ghost[aria-pressed="true"]:not(:disabled) {
   padding: 5px 11px 3px 13px;
   background: var(--win2k-face);
   box-shadow: var(--os-shadow-raised-pressed);
@@ -448,4 +451,65 @@
 [data-os-theme="windows-2000"] .os-file:disabled {
   color: var(--os-color-text-disabled);
   opacity: 1;
+}
+
+/* Modal dialogs ------------------------------------------------------------ */
+
+[data-os-theme="windows-2000"] .os-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 3px;
+  color: #000;
+  background: var(--win2k-face);
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset -1px -1px var(--win2k-dark),
+    inset 1px 1px var(--win2k-highlight),
+    inset -2px -2px var(--win2k-shadow),
+    inset 2px 2px var(--win2k-light),
+    4px 4px 0 rgb(0 0 0 / 35%);
+}
+
+[data-os-theme="windows-2000"] .os-dialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+
+[data-os-theme="windows-2000"] .os-dialog__header {
+  min-height: 20px;
+  padding: 3px 4px;
+  color: #fff;
+  background: linear-gradient(90deg, var(--win2k-title), var(--win2k-title-light));
+}
+
+[data-os-theme="windows-2000"] .os-dialog__title {
+  font-weight: 700;
+}
+
+[data-os-theme="windows-2000"] .os-dialog__close {
+  width: 18px;
+  height: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #000;
+  background: var(--win2k-face);
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--os-shadow-raised);
+}
+
+[data-os-theme="windows-2000"] .os-dialog__close:active {
+  box-shadow: var(--os-shadow-raised-pressed);
+}
+
+[data-os-theme="windows-2000"] .os-dialog__body {
+  padding: 12px 10px 10px;
+  color: #000;
+}
+
+[data-os-theme="windows-2000"] .os-dialog__body .os-help {
+  color: var(--os-color-text-muted);
+}
+
+[data-os-theme="windows-2000"] .os-dialog__footer {
+  padding: 6px 10px 10px;
 }

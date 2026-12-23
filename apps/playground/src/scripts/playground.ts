@@ -7,6 +7,7 @@
 
 type Fidelity = "faithful" | "modernized" | "contemporary" | "custom";
 type Depth = "subtle" | "balanced" | "pronounced";
+type XpVariant = "blue" | "silver" | "olive" | "media-center";
 
 interface TokenOverrides {
   surface: string | null;
@@ -21,8 +22,23 @@ interface State {
   fidelity: Fidelity;
   enhancements: string[];
   depth: Depth;
+  variant: XpVariant;
   tokens: TokenOverrides;
 }
+
+const XP_VARIANTS: XpVariant[] = ["blue", "silver", "olive", "media-center"];
+const XP_VARIANT_LABELS: Record<XpVariant, string> = {
+  blue: "Luna Blue",
+  silver: "Luna Silver",
+  olive: "Luna Olive Green",
+  "media-center": "Media Center · Energy Blue",
+};
+const XP_VARIANT_NOTES: Record<XpVariant, string> = {
+  blue: "Luna Blue: warm beige chrome with blue title bars and blue glows.",
+  silver: "Luna Silver: cool neutral gray chrome with slate-blue glows.",
+  olive: "Luna Olive Green: cream/olive chrome with green-gold glows.",
+  "media-center": "Media Center Edition (Energy Blue): pale blue chrome with teal-blue glows.",
+};
 
 const PRESETS: Record<string, string[]> = {
   faithful: [],
@@ -47,8 +63,17 @@ const PRESET_NOTES: Record<string, string> = {
   custom: "Custom: an explicit combination of independently enabled enhancements.",
 };
 
-const THEMES = ["modern-tactile", "windows-95", "macos-platinum", "macos-aqua"];
-const DEPTHS = ["subtle", "balanced", "pronounced"];
+const THEMES = [
+  "modern-tactile",
+  "windows-3.1",
+  "windows-95",
+  "windows-98",
+  "windows-2000",
+  "windows-xp",
+  "macos-platinum",
+  "macos-aqua",
+];
+const DEPTHS: Depth[] = ["subtle", "balanced", "pronounced"];
 const DEFAULT_SURFACE = "#eef0f2";
 const DEFAULT_ACCENT = "#2c67ad";
 const INK = "#1b1f26";
@@ -60,6 +85,7 @@ const state: State = {
   fidelity: "faithful",
   enhancements: [],
   depth: "balanced",
+  variant: "blue",
   tokens: { surface: null, accent: null, edge: null, shadow: null, radius: null },
 };
 
@@ -171,6 +197,12 @@ function applyStage() {
   stage.dataset.osTheme = state.theme;
   stage.dataset.osDepth = state.depth;
 
+  if (state.theme === "windows-xp") {
+    stage.dataset.osVariant = state.variant;
+  } else {
+    delete stage.dataset.osVariant;
+  }
+
   if (state.fidelity === "custom") {
     delete stage.dataset.osFidelity;
     if (state.enhancements.length > 0) {
@@ -213,7 +245,13 @@ function syncUI() {
     btn.setAttribute("aria-pressed", String(btn.dataset.depth === state.depth));
   });
 
+  document.querySelectorAll<HTMLButtonElement>("[data-variant]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.variant === state.variant));
+  });
+  setText("pg-variant-note", XP_VARIANT_NOTES[state.variant]);
+
   setText("pg-badge-theme", state.theme);
+  setText("pg-badge-variant", XP_VARIANT_LABELS[state.variant]);
   setText(
     "pg-badge-fidelity",
     state.fidelity === "custom" ? `custom: ${state.enhancements.length} enh.` : state.fidelity,
@@ -254,7 +292,9 @@ function buildTokenCss(): string {
   const lines: string[] = [];
   lines.push("/* Oseras CSS — paste into your stylesheet */");
   lines.push(
-    `/* <html data-os-theme="${state.theme}" data-os-depth="${state.depth}"` +
+    `/* <html data-os-theme="${state.theme}"` +
+      (state.theme === "windows-xp" ? ` data-os-variant="${state.variant}"` : "") +
+      ` data-os-depth="${state.depth}"` +
       (state.fidelity === "custom"
         ? state.enhancements.length
           ? ` data-os-enhancements="${state.enhancements.join(" ")}"`
@@ -376,6 +416,9 @@ function syncUrl() {
     params.set("enh", state.enhancements.join(","));
   }
   if (state.depth !== "balanced") params.set("depth", state.depth);
+  if (state.theme === "windows-xp" && state.variant !== "blue") {
+    params.set("variant", state.variant);
+  }
   if (state.tokens.surface) params.set("surface", state.tokens.surface);
   if (state.tokens.accent) params.set("accent", state.tokens.accent);
   if (state.tokens.edge !== null) params.set("edge", String(state.tokens.edge));
@@ -393,7 +436,12 @@ function parseUrl() {
   if (theme && THEMES.includes(theme)) state.theme = theme;
 
   const depth = params.get("depth");
-  if (depth && DEPTHS.includes(depth)) state.depth = depth as Depth;
+  if (depth && DEPTHS.includes(depth as Depth)) state.depth = depth as Depth;
+
+  const variant = params.get("variant");
+  if (variant && XP_VARIANTS.includes(variant as XpVariant)) {
+    state.variant = variant as XpVariant;
+  }
 
   const fidelity = params.get("fidelity");
   const enh = params.get("enh");
@@ -469,6 +517,16 @@ document.querySelectorAll<HTMLButtonElement>("[data-depth]").forEach((btn) => {
   });
 });
 
+document.querySelectorAll<HTMLButtonElement>("[data-variant]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const value = btn.dataset.variant as XpVariant | undefined;
+    if (value && XP_VARIANTS.includes(value)) {
+      state.variant = value;
+      applyStage();
+    }
+  });
+});
+
 /* Token controls: any manual change moves to "custom" only for tokens, not enhancements. */
 
 const surfaceInput = document.getElementById("pg-surface") as HTMLInputElement;
@@ -510,6 +568,7 @@ document.getElementById("pg-reset-config")?.addEventListener("click", () => {
   state.fidelity = "faithful";
   state.enhancements = [];
   state.depth = "balanced";
+  state.variant = "blue";
   resetTokens();
   showToast("Configuration reset");
 });
@@ -548,6 +607,35 @@ async function copyText(text: string, okMessage: string) {
     showToast(ok ? okMessage : "Copy failed — select the text manually");
   }
 }
+
+document.addEventListener("click", (event) => {
+  const origin = event.target as HTMLElement;
+  const opener = origin.closest<HTMLElement>("[data-os-dialog-open]");
+  if (opener) {
+    const dialog = document.getElementById(opener.dataset.osDialogOpen ?? "");
+    if (dialog instanceof HTMLDialogElement && !dialog.open) {
+      dialog.showModal();
+    }
+    return;
+  }
+
+  const closer = origin.closest<HTMLElement>("[data-os-dialog-close]");
+  if (closer) {
+    closer.closest("dialog")?.close();
+    return;
+  }
+
+  // Clicking the backdrop (anywhere outside the dialog box) closes the modal.
+  if (origin instanceof HTMLDialogElement && origin.open) {
+    const rect = origin.getBoundingClientRect();
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+    if (outside) origin.close();
+  }
+});
 
 document.addEventListener("click", (event) => {
   const target = (event.target as HTMLElement).closest<HTMLElement>("[data-copy-code]");

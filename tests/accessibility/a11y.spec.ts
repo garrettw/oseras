@@ -43,3 +43,32 @@ test("fixture page passes automated accessibility checks in every theme", async 
     expect(results.violations, `violations in ${theme}`).toEqual([]);
   }
 });
+
+test("Windows XP Luna variants pass automated accessibility checks", async ({ page }) => {
+  for (const variant of ["silver", "olive", "media-center"]) {
+    await page.goto(`/?theme=windows-xp&variant=${variant}&fidelity=faithful`, {
+      waitUntil: "networkidle",
+    });
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(results.violations, `violations in windows-xp variant ${variant}`).toEqual([]);
+  }
+});
+
+test("the open modal dialog passes automated accessibility checks in every theme", async ({
+  page,
+}) => {
+  for (const theme of THEMES) {
+    await page.goto(`/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
+    await page.locator('[data-os-dialog-open="demo-dialog"]').click();
+    const dialog = page.locator("#demo-dialog");
+    await expect(dialog).toHaveAttribute("open", "");
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(results.violations, `dialog violations in ${theme}`).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(dialog).not.toHaveAttribute("open", "");
+  }
+});

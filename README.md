@@ -56,15 +56,27 @@ Modern Tactile is what you get when you import the core stylesheet with no theme
 
 Each historical theme is its own component implementation, not a recolored Modern Tactile:
 
-| Theme                 | Reference                                           | Defining traits                                                                                                                                       |
-| --------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Windows 3.1**       | Windows 3.1 (1992), Windows Default scheme          | Square black-outlined 1px bevels, white sunken fields, System-font density, navy selection, unlike any later 3D gray Windows                          |
-| **Windows 95**        | Windows 95 RTM (1995), 3D gray scheme, 96 DPI       | Two-tone box-shadow bevels, `#c0c0c0` faces, sunken white fields, 11px system text, dotted focus rectangle, navy selection                            |
-| **Windows 98**        | Windows 98 / 98 SE (1998–1999), Windows Standard    | Pure-black outer bevel shadow, 2px 3D controls, etched disabled text, period MS Sans Serif metrics                                                    |
-| **Windows 2000 / Me** | Windows 2000 Windows Standard and Windows Me (2000) | Warm `#d4d0c8` stone face, softer `#404040` bevels, Tahoma 11px text, deep navy marks and selection; documented hybrid reference                      |
-| **Windows XP**        | Windows XP (2001–2006), default Luna (blue) style   | Beige dialog chrome, rounded gradient buttons, period-native orange hover glow, blue default/focus glow, blue-bordered white fields, Tahoma text      |
-| **Mac OS 9 Platinum** | Mac OS 8.5–9.2.2 Platinum, blue highlight           | Rounded push buttons, double-outlined default buttons, ring radios, black check marks, 3px focus halo, Geneva/Charcoal-style metrics                  |
-| **Mac OS X Aqua**     | Mac OS X 10.1–10.4 Aqua                             | Glossy blue capsule default buttons, pill-shaped white buttons, blue focus glow, glossy blue checks/radios, popup chevrons, pinstripe-friendly chrome |
+| Theme                 | Reference                                           | Defining traits                                                                                                                                                            |
+| --------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Windows 3.1**       | Windows 3.1 (1992), Windows Default scheme          | Square black-outlined 1px bevels, white sunken fields, System-font density, navy selection, unlike any later 3D gray Windows                                               |
+| **Windows 95**        | Windows 95 RTM (1995), 3D gray scheme, 96 DPI       | Two-tone box-shadow bevels, `#c0c0c0` faces, sunken white fields, 11px system text, dotted focus rectangle, navy selection                                                 |
+| **Windows 98**        | Windows 98 / 98 SE (1998–1999), Windows Standard    | Pure-black outer bevel shadow, 2px 3D controls, etched disabled text, period MS Sans Serif metrics                                                                         |
+| **Windows 2000 / Me** | Windows 2000 Windows Standard and Windows Me (2000) | Warm `#d4d0c8` stone face, softer `#404040` bevels, Tahoma 11px text, deep navy marks and selection; documented hybrid reference                                           |
+| **Windows XP**        | Windows XP (2001–2006), Luna color schemes          | Beige/colored dialog chrome, rounded gradient buttons, native hover/focus glows, blue-bordered fields, Tahoma text; Blue, Silver, Olive Green and Media Center Energy Blue |
+| **Mac OS 9 Platinum** | Mac OS 8.5–9.2.2 Platinum, blue highlight           | Rounded push buttons, double-outlined default buttons, ring radios, black check marks, 3px focus halo, Geneva/Charcoal-style metrics                                       |
+| **Mac OS X Aqua**     | Mac OS X 10.1–10.4 Aqua                             | Glossy blue capsule default buttons, pill-shaped white buttons, blue focus glow, glossy blue checks/radios, popup chevrons, pinstripe-friendly chrome                      |
+
+Windows XP Luna shipped in three main colors — **Blue** (default), **Silver**, and **Olive
+Green** — and Media Center Edition added the alternate blue **Energy Blue** scheme (Royale
+lineage). Select them on the same element as the theme:
+
+```html
+<html data-os-theme="windows-xp" data-os-variant="silver"></html>
+<!-- data-os-variant: blue (default) | silver | olive | media-center -->
+```
+
+Each variant changes the chrome/control palette, title bars, button faces, focus/hover glows,
+slider/switch accents and check marks while preserving Luna's geometry and behavior.
 
 The design references, including what was simplified or approximated, are documented in
 [`docs/design-references/`](docs/design-references/).
@@ -217,6 +229,7 @@ Select a theme and enhancements on `<html>` or on a closed container:
 ```
 
 `data-os-theme` may also be scoped to a single element, so two themes can coexist on one page.
+Windows XP also accepts `data-os-variant="blue|silver|olive|media-center"` on the same element.
 
 ### 4. Customize with tokens
 
@@ -267,6 +280,47 @@ ring; in Aqua it is the glossy blue capsule; in Platinum it carries the double o
 
 - `.os-range`
 
+**Modal dialogs**
+
+Built on the native `<dialog>` element, so the browser provides the top layer, backdrop,
+focus containment, Escape-to-close and focus return. CSS only styles it; open/close wiring is a
+few lines of optional JavaScript.
+
+- `.os-dialog` — dialog window (`.os-dialog[open]` is displayed as a column)
+- `.os-dialog__header` / `.os-dialog__title` — title bar and heading
+- `.os-dialog__close` — themed close button (provide `aria-label="Close dialog"`)
+- `.os-dialog__body` — content region
+- `.os-dialog__footer` — right-aligned action area for `.os-button`s
+- `::backdrop` — dimmed backdrop in every theme
+
+```html
+<button class="os-button" type="button" data-os-dialog-open="confirm-dialog">Delete</button>
+<dialog class="os-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+  <header class="os-dialog__header">
+    <h2 class="os-dialog__title" id="confirm-title">Delete workspace?</h2>
+    <button class="os-dialog__close" type="button" aria-label="Close dialog" data-os-dialog-close>
+      &times;
+    </button>
+  </header>
+  <div class="os-dialog__body"><p>This action cannot be undone.</p></div>
+  <footer class="os-dialog__footer">
+    <button class="os-button" type="button" data-os-dialog-close>Cancel</button>
+    <button class="os-button os-button--danger" type="button" data-os-dialog-close>Delete</button>
+  </footer>
+</dialog>
+<script>
+  document.addEventListener("click", (event) => {
+    const opener = event.target.closest("[data-os-dialog-open]");
+    if (opener) document.getElementById(opener.dataset.osDialogOpen).showModal();
+    else if (event.target.closest("[data-os-dialog-close]")) event.target.closest("dialog").close();
+  });
+</script>
+```
+
+Every theme ships its own dialog chrome: 3D beveled windows with title bars (Windows 3.1
+through 2000), Luna title bars (Blue/Silver/Olive/Energy Blue), Platinum pinstripes, Aqua's
+brushed pinstripe bar and red close button, and a restrained Modern Tactile panel.
+
 **Supporting elements**
 
 - `.os-field`, `.os-label`, `.os-legend`, `.os-required`, `.os-help`, `.os-error`
@@ -315,11 +369,14 @@ pnpm preview      # serves the built static site
 The playground lets you:
 
 - Switch between Modern Tactile, Windows 3.1, 95, 98, 2000/Me, XP, Mac OS 9 Platinum and Mac OS X Aqua.
+- When Windows XP is active, switch Luna color schemes: Blue, Silver, Olive Green and Media Center
+  (Energy Blue).
 - Choose fidelity presets or toggle each enhancement independently.
 - Adjust Modern Tactile depth and tokens (surface, accent, edge contrast, shadow intensity,
   corner radius) with live preview and a generated CSS snippet.
-- Inspect rendered components, controlled state examples, markup examples and copyable code.
-- Copy a shareable configuration link; settings are encoded in the URL query string.
+- Inspect rendered components, controlled state examples, markup examples and copyable code,
+  including a working native modal dialog demo with theme-specific chrome.
+- Copy a shareable configuration link; settings (including XP variant) are encoded in the URL query string.
 
 The site builds to ordinary static files and needs no server, API or runtime service.
 
@@ -475,13 +532,14 @@ Implemented:
 
 - pnpm workspace with a single CSS package (`@oseras/css`) and a static Astro playground.
 - Modern Tactile design system with subtle/balanced/pronounced dimensionality and token tuning.
-- Windows 3.1, Windows 95, Windows 98, Windows 2000/Me, Windows XP, Mac OS 9 Platinum and Mac OS X Aqua
-  themes with independent component skins and design references.
+- Windows 3.1, Windows 95, Windows 98, Windows 2000/Me, Windows XP (Blue, Silver, Olive Green,
+  Media Center Energy Blue), Mac OS 9 Platinum and Mac OS X Aqua themes with independent component
+  skins and design references.
 - Independent enhancement modules (`hover`, `focus`, `transitions`, `modern-spacing`,
   `modern-colors`, `modern-geometry`) plus `faithful`, `modernized` and `contemporary` presets.
 - Initial component family: inputs (text, search, password, email, number, date), textarea,
   select, checkbox, radio, switch (extension), range, file, labels/help/error/field groups,
-  buttons and surface primitives.
+  buttons, native modal dialogs and surface primitives.
 - Static playground with theme/preset/enhancement configuration, token tuning, state matrix,
   live token readout, markup examples, copy helpers and URL sharing.
 - Integration, accessibility and visual regression tests.
@@ -490,7 +548,7 @@ Implemented:
 Not yet done / deliberately deferred:
 
 - Additional themes (KDE 3 Plastik, further eras) — the theme architecture is ready.
-- Future components: tabs, menus, toolbars, dialogs, window chrome, progress bars, scrollbars,
+- Future components: tabs, menus, toolbars, window chrome, progress bars, scrollbars,
   separators, group boxes, lists, tables.
 - Custom accessible replacements for native `select`/date pickers (not justified yet; native
   limitations are documented instead).

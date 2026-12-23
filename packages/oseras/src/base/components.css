@@ -155,6 +155,99 @@
   align-items: center;
 }
 
+/* Native modal dialogs ---------------------------------------------------- */
+
+/*
+ * The structural shell for <dialog class="os-dialog">. Native showModal()
+ * provides the top layer, backdrop, focus containment, Escape handling and
+ * focus return. Themes provide the window chrome and surface treatment.
+ */
+
+.os-dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  line-height: var(--os-line-height);
+  color: var(--os-color-text);
+  background: var(--os-color-surface);
+  border: 0;
+  border-radius: 0;
+}
+
+.os-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.os-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.os-dialog__header {
+  display: flex;
+  flex: none;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.os-dialog__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+}
+
+.os-dialog__close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  font: inherit;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.os-dialog__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.os-dialog__body p {
+  margin: 0;
+}
+
+.os-dialog__footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.os-dialog :where(.os-button, .os-dialog__close):focus-visible {
+  outline: var(--os-focus-ring-width) solid var(--os-focus-ring-color);
+  outline-offset: var(--os-focus-ring-offset);
+}
+
 /* Focus ------------------------------------------------------------------- */
 
 /*
@@ -238,5 +331,17 @@
 
   :where(.os-range) {
     accent-color: Highlight;
+  }
+
+  :where(.os-dialog) {
+    color: CanvasText;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  :where(.os-dialog__close) {
+    color: ButtonText;
+    background: ButtonFace;
+    border: 1px solid ButtonText;
   }
 }

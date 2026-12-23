@@ -107,8 +107,10 @@
 }
 
 [data-os-theme="windows-3.1"] .os-button--primary:active:not(:disabled),
-[data-os-theme="windows-3.1"] .os-button--primary.os-is-active {
+[data-os-theme="windows-3.1"] .os-button--primary.os-is-active,
+[data-os-theme="windows-3.1"] .os-button--primary[aria-pressed="true"]:not(:disabled) {
   padding: 5px 11px 2px 13px;
+  background: var(--win31-face);
   box-shadow:
     0 0 0 1px var(--win31-frame),
     var(--os-shadow-raised-pressed);
@@ -130,8 +132,13 @@
 }
 
 [data-os-theme="windows-3.1"] .os-button--secondary:active:not(:disabled),
-[data-os-theme="windows-3.1"] .os-button--danger:active:not(:disabled) {
+[data-os-theme="windows-3.1"] .os-button--secondary.os-is-active,
+[data-os-theme="windows-3.1"] .os-button--secondary[aria-pressed="true"]:not(:disabled),
+[data-os-theme="windows-3.1"] .os-button--danger:active:not(:disabled),
+[data-os-theme="windows-3.1"] .os-button--danger.os-is-active,
+[data-os-theme="windows-3.1"] .os-button--danger[aria-pressed="true"]:not(:disabled) {
   padding: 5px 11px 2px 13px;
+  background: var(--win31-face);
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
@@ -141,7 +148,10 @@
   box-shadow: none;
 }
 
-[data-os-theme="windows-3.1"] .os-button--ghost:active:not(:disabled) {
+[data-os-theme="windows-3.1"] .os-button--ghost:active:not(:disabled),
+[data-os-theme="windows-3.1"] .os-button--ghost.os-is-active,
+[data-os-theme="windows-3.1"] .os-button--ghost[aria-pressed="true"]:not(:disabled) {
+  background: transparent;
   border-color: var(--win31-frame);
   box-shadow: var(--os-shadow-raised-pressed);
 }
@@ -423,4 +433,68 @@
 
 [data-os-theme="windows-3.1"] .os-file:disabled {
   color: var(--win31-shadow);
+}
+
+/* Modal dialogs ------------------------------------------------------------ */
+
+[data-os-theme="windows-3.1"] .os-dialog {
+  width: min(27rem, calc(100vw - 2rem));
+  color: #000;
+  background: var(--win31-face);
+  border: 1px solid #000;
+  border-radius: 0;
+  box-shadow:
+    inset 1px 1px var(--win31-light),
+    inset -1px -1px var(--win31-shadow),
+    4px 4px 0 rgb(0 0 0 / 35%);
+}
+
+[data-os-theme="windows-3.1"] .os-dialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__header {
+  min-height: 20px;
+  padding: 3px 4px;
+  margin: 3px 3px 0;
+  color: #fff;
+  background: var(--os-color-accent);
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__title {
+  font-weight: 700;
+  text-align: center;
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__close {
+  width: 18px;
+  height: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #000;
+  background: var(--win31-face);
+  border: 1px solid #000;
+  border-radius: 0;
+  box-shadow:
+    inset 1px 1px var(--win31-light),
+    inset -1px -1px var(--win31-shadow);
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__close:active {
+  box-shadow:
+    inset 1px 1px var(--win31-shadow),
+    inset -1px -1px var(--win31-light);
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__body {
+  padding: 12px;
+  color: #000;
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__body .os-help {
+  color: var(--os-color-text-muted);
+}
+
+[data-os-theme="windows-3.1"] .os-dialog__footer {
+  padding: 4px 12px 12px;
 }

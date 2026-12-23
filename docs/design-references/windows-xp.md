@@ -1,7 +1,9 @@
 # Design reference: Windows XP (Luna)
 
 **Theme id:** `windows-xp`
-**Reference:** Microsoft Windows XP (2001–2006), default **Luna (blue)** visual style, at 96 DPI.
+**Reference:** Microsoft Windows XP (2001–2006), **Luna** visual style at 96 DPI, in its main
+color schemes — Blue (default), Silver and Olive Green — plus the alternate blue **Energy Blue**
+scheme introduced with Windows XP Media Center Edition.
 **Implementation:** `packages/oseras/src/themes/windows-xp/{tokens,components}.css`
 **Deliberately not:** Windows XP "Windows Classic" theme (covered conceptually by the late
 classic themes), Windows Vista/7 Aero glass, or Windows 8/10 flat controls.
@@ -47,13 +49,13 @@ compact 21–23px controls, unlike Aqua's 13px Lucida Grande.
   vertical gradient. No outer drop shadow.
 - **Period-native hover:** Windows XP already had button hover feedback. This theme implements
   it directly in `os.theme` (using `:hover` and the `.os-is-hover` preview hook): the orange/gold
-  inset glow (`--xp-orange-glow`) appears while the gradient is retained. Because it is native
+  inset glow (`--xp-hover-glow`) appears while the gradient is retained. Because it is native
   XP appearance, it works even in the `faithful` preset; the optional `hover` enhancement adds
   only a small brightness lift on top of it.
 - **Pressed/active:** darker gradient from `#cdcac3` toward `#f2f2f1`; also when `.os-is-active`
   or `aria-pressed="true"`.
 - **Default button (`--primary`):** the Luna default push button keeps the silver gradient and
-  border but carries the persistent blue inset glow (`--xp-blue-glow`), not a solid blue fill.
+  border but carries the persistent blue inset glow (`--xp-focus-glow`), not a solid blue fill.
   Pressed keeps the blue glow over the active gradient.
 - **Focus-visible:** blue inset glow plus a 2px translucent blue outline offset 1px for reliable
   keyboard visibility.
@@ -165,6 +167,44 @@ Because XP had useful native hover feedback, that feedback lives in the theme an
 9. **Fonts not bundled**; Tahoma falls back to system sans fonts, slightly changing metrics.
 10. **No Luna title bars, toolbars, tabs, scrollbars, icons or taskbar** in the initial scope;
     those remain future components.
+
+## Luna color variants
+
+Windows XP Luna was not a single palette. Oseras exposes the main schemes with
+`data-os-variant` on the same element as `data-os-theme="windows-xp"`:
+
+| `data-os-variant` | Name                               | Intent                                                                                                                                     |
+| ----------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| absent / `blue`   | Luna Blue                          | Warm beige `#ece9d8` chrome, blue title bars, gold/orange hover glow, blue focus/default glow                                              |
+| `silver`          | Luna Silver                        | Cool neutral gray chrome, slate title bars, silver-blue hover/focus glows, silver slider/switch accents                                    |
+| `olive`           | Luna Olive Green                   | Cream/olive chrome, green title bars, green-gold hover/focus glows, olive slider/switch accents                                            |
+| `media-center`    | Media Center Edition — Energy Blue | Pale blue chrome, teal-blue title bars, cyan-blue hover/focus glows and slider/switch accents; derived from the Royale/Energy Blue lineage |
+
+Each variant overrides shared `--os-*` tokens plus XP-private variables (`--xp-*`) for button
+faces, hover/focus glow rings, slider/switch gradients, checkbox check-mark SVG colors, title
+bar gradient and field borders. Geometry and component behavior remain identical across
+variants. Dialog title bars and close buttons follow the active variant (the close button stays
+Luna red in all four).
+
+**Assumptions / limitations:** Media Center Edition's Energy Blue is closely associated with the
+Royale theme family; its exact title-bar and control art varied across MCE releases and
+third-party ports. The variant uses the documented pale-blue/teal character of that scheme
+rather than pixel-matching a specific build. Silver and Olive Green palettes are calibrated from
+period screenshots and common UI recollections; exact 3% gradient stops may differ slightly.
+The hover/focus glow hues for Silver, Olive and Energy Blue are cohesive interpretations — the
+period variants did have their own themed button art, but trusted offline references were
+limited. All variant differences live in tokens so they can be tuned without touching component
+rules.
+
+## Modal dialog chrome
+
+The XP dialog uses the Luna window silhouette: 7px top / 4px bottom corners, 1px `--xp-ink`
+border, beige (`--xp-beige`) body, soft 10px/28px drop shadow and an inset title bar with a
+variant-colored gradient, bold white title, and a glossy red close button (`--xp-close-face`).
+The footer shares the beige face with a soft top divider. Native `<dialog>` supplies the top
+layer, focus trap, Escape handling and backdrop; Oseras styles `::backdrop` with a dark scrim
+rather than a period screenshot. The dialog title bar is the first place the Luna title-bar
+gradients documented in the token palette are actually painted.
 
 ## Basis
 

@@ -553,3 +553,64 @@
   color: var(--os-color-text-disabled);
   opacity: 1;
 }
+
+/* Modal dialogs ------------------------------------------------------------ */
+
+[data-os-theme="windows-95"] .os-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 3px;
+  color: #000;
+  background: var(--win-face);
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset -1px -1px var(--win-dark),
+    inset 1px 1px var(--win-highlight),
+    inset -2px -2px var(--win-shadow),
+    inset 2px 2px var(--win-light),
+    4px 4px 0 rgb(0 0 0 / 32%);
+}
+
+[data-os-theme="windows-95"] .os-dialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+
+[data-os-theme="windows-95"] .os-dialog__header {
+  min-height: 18px;
+  padding: 2px 3px 2px 4px;
+  color: #fff;
+  background: var(--os-color-accent);
+}
+
+[data-os-theme="windows-95"] .os-dialog__title {
+  font-weight: 700;
+}
+
+[data-os-theme="windows-95"] .os-dialog__close {
+  width: 16px;
+  height: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  background: var(--win-face);
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--os-shadow-raised);
+}
+
+[data-os-theme="windows-95"] .os-dialog__close:active {
+  box-shadow: var(--os-shadow-raised-pressed);
+}
+
+[data-os-theme="windows-95"] .os-dialog__body {
+  padding: 12px 10px 10px;
+  color: #000;
+}
+
+[data-os-theme="windows-95"] .os-dialog__body .os-help {
+  color: var(--os-color-text-muted);
+}
+
+[data-os-theme="windows-95"] .os-dialog__footer {
+  padding: 6px 10px 10px;
+}

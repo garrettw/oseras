@@ -121,12 +121,13 @@ No JavaScript entry point exists; `sideEffects` lists CSS files so bundlers reta
 
 ## Data attributes
 
-| Attribute              | Values                                                                                              | Meaning                                                                                   |
-| ---------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `data-os-theme`        | `modern-tactile` (default when absent), `windows-95`, `macos-platinum`, `macos-aqua`                | Visual identity                                                                           |
-| `data-os-fidelity`     | `faithful` (default), `modernized`, `contemporary`                                                  | Enhancement preset                                                                        |
-| `data-os-enhancements` | space-separated: `hover focus transitions modern-spacing modern-colors modern-geometry` (or `none`) | Individual enhancements; overrides preset behavior only when `data-os-fidelity` is absent |
-| `data-os-depth`        | `subtle`, `balanced` (default), `pronounced`                                                        | Modern Tactile intensity only                                                             |
+| Attribute              | Values                                                                                              | Meaning                                                                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `data-os-theme`        | `modern-tactile` (default when absent), `windows-95`, `macos-platinum`, `macos-aqua`                | Visual identity                                                                                                |
+| `data-os-fidelity`     | `faithful` (default), `modernized`, `contemporary`                                                  | Enhancement preset                                                                                             |
+| `data-os-enhancements` | space-separated: `hover focus transitions modern-spacing modern-colors modern-geometry` (or `none`) | Individual enhancements; overrides preset behavior only when `data-os-fidelity` is absent                      |
+| `data-os-depth`        | `subtle`, `balanced` (default), `pronounced`                                                        | Modern Tactile intensity only                                                                                  |
+| `data-os-variant`      | `blue` (default), `silver`, `olive`, `media-center`                                                 | Windows XP Luna color scheme; ignored by other themes. Put on the same element as `data-os-theme="windows-xp"` |
 
 If both `data-os-fidelity` (a preset) and `data-os-enhancements` are present, preset selectors
 and explicit token selectors both apply; the playground avoids this by removing
@@ -160,8 +161,23 @@ Each theme defines the full `--os-*` token set in its `tokens.css`:
 - Optional utility: `--os-color-pinstripe` (Platinum/Aqua)
 
 Historical themes may add private variables prefixed with their own namespace (`--win-*`,
-`--mac-*`, `--aqua-*`) for gradients and bevels that are not part of the public token contract.
+`--win31-*`, `--win98-*`, `--win2k-*`, `--xp-*`, `--mac-*`, `--aqua-*`) for gradients and bevels
+that are not part of the public token contract. Windows XP color variants are implemented by
+re-declaring shared `--os-*` tokens and these `--xp-*` private variables under
+`[data-os-theme="windows-xp"][data-os-variant="…"]` (and ancestor variant forms), so component
+rules stay variant-agnostic.
 A test ensures every `var(--os-*)` without a fallback is declared somewhere in `index.css`.
+
+## Modal dialogs
+
+`.os-dialog` is built on the native `<dialog>` element. Shared structure lives in `os.base`
+(flex column when `[open]`, header/body/footer layout, close button reset, `::backdrop` default
+and forced-colors fallback). Each theme styles the window chrome in its own `components.css`.
+Native `showModal()` provides top-layer stacking, inert background, focus containment, Escape
+dismissal, `::backdrop` and focus return; the library ships no JavaScript. Top-layer dialogs
+remain DOM descendants of their theme scope, so `[data-os-theme] .os-dialog` selectors and
+inherited custom properties continue to apply. Ctrl/Cmd-click/backdrop dismissal is the
+application's choice; the playground demo wires open/close and backdrop click in a few lines.
 
 ## Accessibility layers
 

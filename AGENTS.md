@@ -179,6 +179,20 @@ used).
 7. Run `pnpm build`, update visual snapshots after review, and run `pnpm lint:css`,
    `pnpm format`, `pnpm test`.
 
+### Add a theme variant (e.g. Windows XP color scheme)
+
+1. Add token override blocks in the theme's `tokens.css` keyed by
+   `[data-os-theme="<id>"][data-os-variant="<name>"]` (plus `:root[...]` and ancestor form
+   `[data-os-variant="<name>"] [data-os-theme="<id>"]`). Override shared tokens and private
+   theme variables that the component sheet already reads.
+2. Keep component rules variant-agnostic; if a component needs a new variant-sensitive color,
+   introduce a private variable with a default in the base token block.
+3. Add the variant to the playground control (`[data-variant]` buttons, `XP_VARIANTS`,
+   labels/notes, URL `variant` param), fixture query handling, Playwright visual/a11y lists,
+   README and the theme design reference.
+4. Never create separate theme ids for palette variants of the same visual style; variants belong
+   under `data-os-variant`.
+
 ### Add a theme
 
 1. Create `src/themes/<id>/tokens.css` and `components.css`. Header comment must state the exact
@@ -212,12 +226,13 @@ used).
 ## 6. Playground conventions
 
 - The preview stage is `#pg-stage` inside `index.astro`; it carries `data-os-theme`,
-  `data-os-fidelity`/`data-os-enhancements` and `data-os-depth`. Do not put theme attributes
-  on the playground chrome; chrome stays Modern Tactile.
+  `data-os-fidelity`/`data-os-enhancements`, `data-os-depth` and (for Windows XP)
+  `data-os-variant`. Do not put theme attributes on the playground chrome; chrome stays Modern
+  Tactile.
 - State lives in vanilla TypeScript (`src/scripts/playground.ts`). URL parameters:
   `theme`, `fidelity` (`faithful|modernized|contemporary|custom`), `enh` (comma list, only with
-  custom), `depth`, `surface`, `accent`, `edge`, `shadow`, `radius` (tokens only when Modern
-  Tactile is active; hex colors without `#` or encoded `#` both parse because URLSearchParams
+  custom), `depth`, `variant` (Windows XP: `blue|silver|olive|media-center`), `surface`, `accent`,
+  `edge`, `shadow`, `radius` (tokens only when Modern Tactile is active; hex colors without `#` or encoded `#` both parse because URLSearchParams
   decodes).
 - Token sliders create CSS variable overrides using `color-mix`-like hex mixing helpers in TS
   (pure JS) and apply inline custom properties on `#pg-stage` only for Modern Tactile. Clear
@@ -225,8 +240,9 @@ used).
 - Copy buttons: use the existing `copyText` helper and toast. Generated CSS comes from
   `buildTokenCss()`; keep it in sync with any new token controls.
 - Demo markup in `index.astro` must use real library classes only (no fake/screenshot-only
-  controls). The visual fixture page is `/fixture/` and reads its theme/preset/enhancement from
-  the query string in an inline script.
+  controls). The visual fixture page is `/fixture/` and reads its theme/preset/enhancement/variant
+  from the query string in an inline script. The modal dialog demo uses a real `<dialog>` inside
+  the stage; JS only calls `showModal()` / `close()` and handles backdrop clicks.
 - Playground CSS uses `.pg-*` classes and `--pg-*` variables. Never put playground-only styles
   in the library, and never style `.os-*` from playground.css except through documented
   tokens/states.
@@ -249,9 +265,18 @@ used).
 
 - Native `<select>` and date pickers have browser/OS-drawn popups; only the closed control is
   themed. This is documented rather than replacing native controls.
-- Switch controls have no direct historical counterpart in Windows 95/Platinum/Aqua; they are
-  library extensions styled in each theme's vocabulary. Do not claim historical accuracy for
-  them.
+- Switch controls have no direct historical counterpart in Windows 95/Platinum/Aqua (or XP
+  Luna); they are library extensions styled in each theme's vocabulary. Do not claim historical
+  accuracy for them.
+- Windows XP Luna color variants (Blue, Silver, Olive Green, Media Center Energy Blue):
+  palette/glow/title-bar tokens are documented approximations, especially Energy Blue's exact
+  Royale-derived art. Variants are token overrides under `data-os-variant`, not separate themes.
+  Check marks, radios, sliders, switches, dialogs and badges inherit the variant's accent; the
+  shapes and layout do not change.
+- Modal dialogs use the native `<dialog>` element. The library ships dialog CSS only; `showModal()`
+  and `close()` wiring is optional application JavaScript. Dialog `::backdrop` is a dark scrim,
+  not a historical screenshot/pattern. Do not replace native `<dialog>` with a div-based modal
+  without a complete accessible interaction model.
 - Windows 95 focus indicators: the historical UI used a dotted inner rectangle on buttons and
   no visible focus ring on text fields. Oseras keeps the dotted button treatment and adds a
   minimal 1px visible outline on fields/selects to satisfy accessibility; this is a documented

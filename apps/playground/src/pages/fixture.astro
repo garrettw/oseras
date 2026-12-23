@@ -76,6 +76,8 @@ import "@oseras/css";
         }
         const depth = params.get("depth");
         if (depth) html.dataset.osDepth = depth;
+        const variant = params.get("variant");
+        if (variant) html.dataset.osVariant = variant;
       })();
     </script>
   </head>

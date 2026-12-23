@@ -1,10 +1,14 @@
 /*
  * Windows XP theme — tokens (layer: os.tokens).
  *
- * Reference: Microsoft Windows XP (2001–2006) default "Luna" visual style
- * (blue), before Windows Vista's Aero. Tahoma 8pt/11px UI text, beige
- * dialog chrome (#ece9d8), rounded 3px controls, gradient push buttons with
- * orange hover glow and blue focus/default glow, and #789dbc field borders.
+ * Reference: Microsoft Windows XP (2001–2006) "Luna" visual style, before
+ * Windows Vista's Aero. Tahoma 8pt/11px UI text, beige dialog chrome
+ * (#ece9d8), rounded 3px controls, gradient push buttons with period hover
+ * and focus/default glows, and #789dbc field borders.
+ *
+ * Luna color schemes are exposed with data-os-variant on the same element:
+ *   "blue" (default), "silver", "olive", "media-center" (Media Center
+ *   Edition's Energy Blue / Royale-derived blue scheme).
  * See docs/design-references/windows-xp.md.
  */
 
@@ -45,12 +49,21 @@
 
   --os-hover-filter: brightness(1.03);
 
-  /* Windows XP Luna palette and control faces */
+  /* Windows XP Luna palette and control faces (Blue defaults) */
   --xp-beige: #ece9d8;
   --xp-ink: #003c74;
   --xp-field-border: #789dbc;
   --xp-field-focus: #3c7fb1;
   --xp-error: #b52a20;
+  --xp-recessed-border: #b8b3a4;
+  --xp-soft-border: #b9b5aa;
+  --xp-readonly-border: #b9b5aa;
+  --xp-disabled-field-border: #c9c5b8;
+  --xp-link: #003c9e;
+  --xp-knob-border: #6f8fae;
+  --xp-focus-outline: rgb(60 127 177 / 55%);
+  --xp-focus-outline-field: rgb(60 127 177 / 45%);
+  --xp-focus-inset: rgb(60 127 177 / 20%);
   --xp-button-face: linear-gradient(180deg, #fff 0%, #ecebe5 86%, #d8d0c4 100%);
   --xp-button-face-active: linear-gradient(
     180deg,
@@ -62,11 +75,25 @@
   --xp-button-face-disabled: linear-gradient(180deg, #f7f6f1 0%, #e9e6dc 100%);
   --xp-danger-face: linear-gradient(180deg, #d05347 0%, #a93227 60%, #8f2118 100%);
   --xp-danger-face-active: linear-gradient(180deg, #7e1c14 0%, #a02b21 100%);
-  --xp-orange-glow:
+  --xp-hover-glow:
     inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761, inset 2px -2px #e5a01a;
-  --xp-blue-glow:
+  --xp-focus-glow:
     inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px #bcd4f6, inset 1px -1px #89ade4,
     inset 2px -2px #89ade4;
+  --xp-checkbox-face: linear-gradient(180deg, #fff 0%, #f1efe7 100%);
+  --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%231c5bbf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  --xp-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%231c5bbf' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
+  --xp-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%239a968c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  --xp-switch-off: linear-gradient(180deg, #d7d3c6 0%, #f0eee4 100%);
+  --xp-switch-on: linear-gradient(180deg, #74bdf7 0%, #2e80e3 50%, #1b5fc2 100%);
+  --xp-switch-border: #1c5bbf;
+  --xp-slider-track: linear-gradient(180deg, #d5d1c4 0%, #eeece3 100%);
+  --xp-slider-thumb: linear-gradient(180deg, #8fc8fb 0%, #3f8fea 45%, #1c5bbf 100%);
+  --xp-slider-border: #1c5bbf;
+  --xp-titlebar-start: #004fc4;
+  --xp-titlebar-end: #1a6fe0;
+  --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
+  --xp-close-border: #7f2112;
 
   --os-border-width: 1px;
   --os-edge-light: #fff;
@@ -98,4 +125,212 @@
   --os-focus-ring-offset: 1px;
 
   --os-transition-duration: 100ms;
+}
+
+/* Luna Silver ------------------------------------------------------------- */
+
+:root[data-os-theme="windows-xp"][data-os-variant="silver"],
+[data-os-theme="windows-xp"][data-os-variant="silver"],
+[data-os-variant="silver"] [data-os-theme="windows-xp"] {
+  --os-color-canvas: #5c6b7d;
+  --os-color-surface: #e8e8e8;
+  --os-color-raised: #f5f5f5;
+  --os-color-raised-hover: #fff;
+  --os-color-recessed: #d6d6d6;
+  --os-color-field-hover: #f7f9fc;
+  --os-color-field-readonly: #f1f1f1;
+  --os-color-field-disabled: #e8e8e8;
+  --os-color-text-muted: #44474c;
+  --os-color-text-disabled: #90949a;
+  --os-color-text-placeholder: #74777c;
+  --os-color-accent: #4a6d9c;
+  --os-color-accent-strong: #37567e;
+  --os-color-accent-soft: #dbe3ee;
+  --os-color-selection-bg: #4a6d9c;
+
+  --xp-beige: #e8e8e8;
+  --xp-ink: #56626e;
+  --xp-field-border: #8b98a6;
+  --xp-field-focus: #5a7fa6;
+  --xp-recessed-border: #b4b4b4;
+  --xp-soft-border: #b4b4b4;
+  --xp-readonly-border: #b4b4b4;
+  --xp-disabled-field-border: #c4c4c4;
+  --xp-link: #37567e;
+  --xp-knob-border: #7b8d9e;
+  --xp-focus-outline: rgb(90 127 166 / 55%);
+  --xp-focus-outline-field: rgb(90 127 166 / 45%);
+  --xp-focus-inset: rgb(90 127 166 / 20%);
+  --xp-button-face: linear-gradient(180deg, #fff 0%, #f2f2f2 86%, #d6d6d6 100%);
+  --xp-button-face-active: linear-gradient(
+    180deg,
+    #c9c9c9 0%,
+    #e1e1e1 8%,
+    #e8e8e8 94%,
+    #f5f5f5 100%
+  );
+  --xp-button-face-disabled: linear-gradient(180deg, #f8f8f8 0%, #ebebeb 100%);
+  --xp-hover-glow:
+    inset -1px 1px #f2f7fc, inset 1px 2px #c5d8ea, inset -2px 2px #a9c4dc, inset 2px -2px #7fa3c2;
+  --xp-focus-glow:
+    inset -1px 1px #e2eef8, inset 1px 2px #a9c6e0, inset -2px 2px #c9dcec, inset 1px -1px #88aecd,
+    inset 2px -2px #88aecd;
+  --xp-checkbox-face: linear-gradient(180deg, #fff 0%, #edf0f4 100%);
+  --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%234a6d9c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  --xp-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%234a6d9c' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
+  --xp-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%2390949a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  --xp-switch-off: linear-gradient(180deg, #d2d2d2 0%, #efefef 100%);
+  --xp-switch-on: linear-gradient(180deg, #d7e6f4 0%, #7fa8cf 52%, #4a6d9c 100%);
+  --xp-switch-border: #4a6d9c;
+  --xp-slider-track: linear-gradient(180deg, #d0d0d0 0%, #ededed 100%);
+  --xp-slider-thumb: linear-gradient(180deg, #fff 0%, #c8d4e0 45%, #7f93a8 100%);
+  --xp-slider-border: #5b7086;
+  --xp-titlebar-start: #3f4b57;
+  --xp-titlebar-end: #5f6d79;
+  --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
+  --xp-close-border: #7f2112;
+
+  --os-edge-mid: #8b98a6;
+  --os-edge-dark: #56626e;
+  --os-edge-strong: #56626e;
+  --os-focus-ring-color: #5a7fa6;
+  --os-shadow-raised: 0 1px 2px rgb(0 0 0 / 14%), inset 0 1px 0 #fff;
+}
+
+/* Luna Olive Green -------------------------------------------------------- */
+
+:root[data-os-theme="windows-xp"][data-os-variant="olive"],
+[data-os-theme="windows-xp"][data-os-variant="olive"],
+[data-os-variant="olive"] [data-os-theme="windows-xp"] {
+  --os-color-canvas: #6b7247;
+  --os-color-surface: #efeee0;
+  --os-color-raised: #f8f7ee;
+  --os-color-recessed: #dcd9c3;
+  --os-color-field-hover: #fafbf2;
+  --os-color-field-readonly: #f3f1e5;
+  --os-color-field-disabled: #efeee0;
+  --os-color-text-muted: #454430;
+  --os-color-text-disabled: #96947f;
+  --os-color-text-placeholder: #76755f;
+  --os-color-accent: #5f6b2e;
+  --os-color-accent-strong: #48521f;
+  --os-color-accent-soft: #e1e6cd;
+  --os-color-selection-bg: #5b6a2d;
+
+  --xp-beige: #efeee0;
+  --xp-ink: #555b2b;
+  --xp-field-border: #8c916d;
+  --xp-field-focus: #6f7b3a;
+  --xp-recessed-border: #b9b69e;
+  --xp-soft-border: #b8b59c;
+  --xp-readonly-border: #b8b59c;
+  --xp-disabled-field-border: #c9c6b0;
+  --xp-link: #49541f;
+  --xp-knob-border: #848561;
+  --xp-focus-outline: rgb(111 123 58 / 55%);
+  --xp-focus-outline-field: rgb(111 123 58 / 45%);
+  --xp-focus-inset: rgb(111 123 58 / 20%);
+  --xp-button-face: linear-gradient(180deg, #fff 0%, #efeddf 86%, #d8d3be 100%);
+  --xp-button-face-active: linear-gradient(
+    180deg,
+    #cbc7b2 0%,
+    #e2dfce 8%,
+    #e9e6d6 94%,
+    #f6f4e9 100%
+  );
+  --xp-button-face-disabled: linear-gradient(180deg, #f8f7f0 0%, #eae7d8 100%);
+  --xp-hover-glow:
+    inset -1px 1px #f8f6dc, inset 1px 2px #e2dfa8, inset -2px 2px #cdd08c, inset 2px -2px #a8ad62;
+  --xp-focus-glow:
+    inset -1px 1px #e6efd3, inset 1px 2px #b4c98d, inset -2px 2px #cddca9, inset 1px -1px #93ad68,
+    inset 2px -2px #93ad68;
+  --xp-checkbox-face: linear-gradient(180deg, #fff 0%, #f1f0e2 100%);
+  --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%235f6b2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  --xp-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%235f6b2e' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
+  --xp-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%2396947f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  --xp-switch-off: linear-gradient(180deg, #d6d2be 0%, #efecdc 100%);
+  --xp-switch-on: linear-gradient(180deg, #dce5b4 0%, #a6b063 52%, #5f6b2e 100%);
+  --xp-switch-border: #5f6b2e;
+  --xp-slider-track: linear-gradient(180deg, #d4d0b9 0%, #edeada 100%);
+  --xp-slider-thumb: linear-gradient(180deg, #e8eab8 0%, #a6b063 45%, #68742c 100%);
+  --xp-slider-border: #4f5a20;
+  --xp-titlebar-start: #46521d;
+  --xp-titlebar-end: #65712a;
+  --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
+  --xp-close-border: #7f2112;
+
+  --os-edge-mid: #8c916d;
+  --os-edge-dark: #555b2b;
+  --os-edge-strong: #555b2b;
+  --os-focus-ring-color: #6f7b3a;
+  --os-shadow-raised: 0 1px 2px rgb(0 0 0 / 14%), inset 0 1px 0 #fff;
+}
+
+/* Media Center Edition — Energy Blue -------------------------------------- */
+
+:root[data-os-theme="windows-xp"][data-os-variant="media-center"],
+[data-os-theme="windows-xp"][data-os-variant="media-center"],
+[data-os-variant="media-center"] [data-os-theme="windows-xp"] {
+  --os-color-canvas: #1d5b80;
+  --os-color-surface: #e3edf8;
+  --os-color-raised: #f3f8fd;
+  --os-color-recessed: #cdddec;
+  --os-color-field-hover: #f5fbff;
+  --os-color-field-readonly: #eef4fa;
+  --os-color-field-disabled: #e3edf8;
+  --os-color-text-muted: #2c4356;
+  --os-color-text-disabled: #8a99a8;
+  --os-color-text-placeholder: #6b7f90;
+  --os-color-accent: #0f6b8e;
+  --os-color-accent-strong: #0a5270;
+  --os-color-accent-soft: #d2e8f3;
+  --os-color-selection-bg: #1a6f96;
+
+  --xp-beige: #e3edf8;
+  --xp-ink: #16516f;
+  --xp-field-border: #7b9fb8;
+  --xp-field-focus: #2b7fa6;
+  --xp-recessed-border: #a8bdd0;
+  --xp-soft-border: #a8becf;
+  --xp-readonly-border: #a8becf;
+  --xp-disabled-field-border: #bdcfde;
+  --xp-link: #0a5270;
+  --xp-knob-border: #6e93aa;
+  --xp-focus-outline: rgb(43 127 166 / 55%);
+  --xp-focus-outline-field: rgb(43 127 166 / 45%);
+  --xp-focus-inset: rgb(43 127 166 / 20%);
+  --xp-button-face: linear-gradient(180deg, #fff 0%, #e8f1f8 86%, #cbdce9 100%);
+  --xp-button-face-active: linear-gradient(
+    180deg,
+    #bacddc 0%,
+    #d7e4ee 8%,
+    #e1ecf5 94%,
+    #f2f8fd 100%
+  );
+  --xp-button-face-disabled: linear-gradient(180deg, #f1f6fa 0%, #dfe9f1 100%);
+  --xp-hover-glow:
+    inset -1px 1px #dbf5ff, inset 1px 2px #a8e2fa, inset -2px 2px #84d2f3, inset 2px -2px #4fb0da;
+  --xp-focus-glow:
+    inset -1px 1px #d9f4ff, inset 1px 2px #86cbe9, inset -2px 2px #b4e1f5, inset 1px -1px #5cb2d6,
+    inset 2px -2px #5cb2d6;
+  --xp-checkbox-face: linear-gradient(180deg, #fff 0%, #e9f2fa 100%);
+  --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%230f6b8e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  --xp-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%230f6b8e' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
+  --xp-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%238a99a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  --xp-switch-off: linear-gradient(180deg, #c9d9e6 0%, #e7f1f9 100%);
+  --xp-switch-on: linear-gradient(180deg, #a8e6fb 0%, #3fa6d8 50%, #0f6b8e 100%);
+  --xp-switch-border: #0f6b8e;
+  --xp-slider-track: linear-gradient(180deg, #c5d7e5 0%, #e6f0f8 100%);
+  --xp-slider-thumb: linear-gradient(180deg, #a8e6fb 0%, #3fa6d8 45%, #0f6b8e 100%);
+  --xp-slider-border: #0b5574;
+  --xp-titlebar-start: #0b4668;
+  --xp-titlebar-end: #127399;
+  --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
+  --xp-close-border: #7f2112;
+
+  --os-edge-mid: #7b9fb8;
+  --os-edge-dark: #16516f;
+  --os-edge-strong: #16516f;
+  --os-focus-ring-color: #2b7fa6;
+  --os-shadow-raised: 0 1px 2px rgb(0 0 0 / 14%), inset 0 1px 0 #fff;
 }

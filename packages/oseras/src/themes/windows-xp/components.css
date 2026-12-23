@@ -34,7 +34,7 @@
 
 [data-os-theme="windows-xp"] .os-recessed {
   background: var(--os-color-recessed);
-  border: 1px solid #b8b3a4;
+  border: 1px solid var(--xp-recessed-border);
   border-radius: var(--os-radius);
   box-shadow: var(--os-shadow-recessed);
 }
@@ -57,7 +57,7 @@
   height: 0;
   margin-block: 0.75rem;
   border: 0;
-  border-top: 1px solid #b9b5aa;
+  border-top: 1px solid var(--xp-soft-border);
   box-shadow: 0 1px 0 #fff;
 }
 
@@ -67,7 +67,7 @@
   margin-block: 0;
   margin-inline: 0.75rem;
   border-top: 0;
-  border-left: 1px solid #b9b5aa;
+  border-left: 1px solid var(--xp-soft-border);
   box-shadow: 1px 0 0 #fff;
 }
 
@@ -97,39 +97,40 @@
 [data-os-theme="windows-xp"] .os-button[aria-disabled="true"] {
   color: var(--os-color-text-disabled);
   background: var(--xp-button-face-disabled);
-  border-color: #b9b5aa;
+  border-color: var(--xp-soft-border);
   box-shadow: none;
 }
 
 /* Windows XP's period-native hover glow (also previewable with .os-is-hover) */
 [data-os-theme="windows-xp"]
   .os-button:not(:disabled, [aria-disabled="true"]):is(:hover, .os-is-hover) {
-  box-shadow: var(--xp-orange-glow);
+  box-shadow: var(--xp-hover-glow);
 }
 
 [data-os-theme="windows-xp"] .os-button:focus-visible {
-  outline: 2px solid rgb(60 127 177 / 55%);
+  outline: 2px solid var(--xp-focus-outline);
   outline-offset: 1px;
-  box-shadow: var(--xp-blue-glow);
+  box-shadow: var(--xp-focus-glow);
 }
 
 [data-os-theme="windows-xp"] .os-button--primary {
   color: #000;
   background: var(--xp-button-face);
   border-color: var(--xp-ink);
-  box-shadow: var(--xp-blue-glow);
+  box-shadow: var(--xp-focus-glow);
 }
 
 [data-os-theme="windows-xp"] .os-button--primary:active:not(:disabled),
-[data-os-theme="windows-xp"] .os-button--primary.os-is-active {
+[data-os-theme="windows-xp"] .os-button--primary.os-is-active,
+[data-os-theme="windows-xp"] .os-button--primary[aria-pressed="true"]:not(:disabled) {
   background: var(--xp-button-face-active);
-  box-shadow: var(--xp-blue-glow);
+  box-shadow: var(--xp-focus-glow);
 }
 
 [data-os-theme="windows-xp"] .os-button--primary:disabled {
   color: var(--os-color-text-disabled);
   background: var(--xp-button-face-disabled);
-  border-color: #b9b5aa;
+  border-color: var(--xp-soft-border);
   box-shadow: none;
 }
 
@@ -139,8 +140,11 @@
   border-color: var(--xp-ink);
 }
 
-[data-os-theme="windows-xp"] .os-button--secondary:active:not(:disabled) {
+[data-os-theme="windows-xp"] .os-button--secondary:active:not(:disabled),
+[data-os-theme="windows-xp"] .os-button--secondary.os-is-active,
+[data-os-theme="windows-xp"] .os-button--secondary[aria-pressed="true"]:not(:disabled) {
   background: var(--xp-button-face-active);
+  box-shadow: none;
 }
 
 [data-os-theme="windows-xp"] .os-button--danger {
@@ -150,27 +154,32 @@
   border-color: #661710;
 }
 
-[data-os-theme="windows-xp"] .os-button--danger:active:not(:disabled) {
+[data-os-theme="windows-xp"] .os-button--danger:active:not(:disabled),
+[data-os-theme="windows-xp"] .os-button--danger.os-is-active,
+[data-os-theme="windows-xp"] .os-button--danger[aria-pressed="true"]:not(:disabled) {
   background: var(--xp-danger-face-active);
+  box-shadow: none;
 }
 
 [data-os-theme="windows-xp"] .os-button--danger:disabled {
   color: var(--os-color-text-disabled);
   background: var(--xp-button-face-disabled);
-  border-color: #b9b5aa;
+  border-color: var(--xp-soft-border);
 }
 
 [data-os-theme="windows-xp"] .os-button--ghost {
-  color: #003c9e;
+  color: var(--xp-link);
   background: transparent;
   border-color: transparent;
   box-shadow: none;
 }
 
 [data-os-theme="windows-xp"] .os-button--ghost:active:not(:disabled),
-[data-os-theme="windows-xp"] .os-button--ghost.os-is-active {
+[data-os-theme="windows-xp"] .os-button--ghost.os-is-active,
+[data-os-theme="windows-xp"] .os-button--ghost[aria-pressed="true"]:not(:disabled) {
   background: rgb(255 255 255 / 50%);
-  border-color: #b9b5aa;
+  border-color: var(--xp-soft-border);
+  box-shadow: none;
 }
 
 [data-os-theme="windows-xp"] .os-button--small {
@@ -216,8 +225,8 @@
   height: 21px;
   padding: 2px 26px 2px 4px;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%23003c74' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #fff 0%, #ecebe5 55%, #d8d0c4 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%23364a5a' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E"),
+    var(--xp-button-face);
   background-repeat: no-repeat, no-repeat;
   background-position:
     right 7px center,
@@ -228,23 +237,23 @@
 }
 
 [data-os-theme="windows-xp"] :is(.os-input, .os-textarea, .os-select):focus-visible {
-  outline: 2px solid rgb(60 127 177 / 45%);
+  outline: 2px solid var(--xp-focus-outline-field);
   outline-offset: 0;
   border-color: var(--xp-field-focus);
-  box-shadow: inset 0 0 0 1px rgb(60 127 177 / 20%);
+  box-shadow: inset 0 0 0 1px var(--xp-focus-inset);
 }
 
 [data-os-theme="windows-xp"] :is(.os-input, .os-textarea, .os-select):disabled {
   color: var(--os-color-text-disabled);
   background-color: var(--os-color-field-disabled);
-  border-color: #c9c5b8;
+  border-color: var(--xp-disabled-field-border);
   box-shadow: none;
 }
 
 [data-os-theme="windows-xp"] :is(.os-input, .os-textarea)[readonly]:not(:disabled) {
   color: #000;
   background-color: var(--os-color-field-readonly);
-  border-color: #b9b5aa;
+  border-color: var(--xp-soft-border);
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
 }
 
@@ -293,7 +302,7 @@
 [data-os-theme="windows-xp"] .os-select:disabled {
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%239a968c' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #f7f6f1 0%, #e9e6dc 100%);
+    var(--xp-button-face-disabled);
 }
 
 [data-os-theme="windows-xp"] .os-input--number {
@@ -317,7 +326,7 @@
 [data-os-theme="windows-xp"] .os-radio {
   width: 13px;
   height: 13px;
-  background: linear-gradient(180deg, #fff 0%, #f1efe7 100%);
+  background: var(--xp-checkbox-face);
   border: 1px solid var(--xp-field-border);
   border-radius: 2px;
   box-shadow: inset 0 1px 1px rgb(0 0 0 / 10%);
@@ -327,15 +336,15 @@
 [data-os-theme="windows-xp"] .os-checkbox:indeterminate {
   background-color: #fff;
   border-color: var(--xp-field-focus);
-  box-shadow: inset 0 1px 2px rgb(60 127 177 / 20%);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%231c5bbf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  box-shadow: inset 0 1px 2px var(--xp-focus-inset);
+  background-image: var(--xp-check);
   background-repeat: no-repeat;
   background-position: center;
   background-size: 11px;
 }
 
 [data-os-theme="windows-xp"] .os-checkbox:indeterminate {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%231c5bbf' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
+  background-image: var(--xp-check-indeterminate);
 }
 
 [data-os-theme="windows-xp"] .os-radio {
@@ -344,26 +353,26 @@
 
 [data-os-theme="windows-xp"] .os-radio:checked {
   border-color: var(--xp-field-focus);
-  box-shadow: inset 0 1px 2px rgb(60 127 177 / 18%);
+  box-shadow: inset 0 1px 2px var(--xp-focus-inset);
   background:
-    radial-gradient(circle at center, #1c5bbf 0 2.4px, transparent 2.9px),
-    linear-gradient(180deg, #fff 0%, #f1efe7 100%);
+    radial-gradient(circle at center, var(--os-color-accent) 0 2.4px, transparent 2.9px),
+    var(--xp-checkbox-face);
 }
 
 [data-os-theme="windows-xp"] :is(.os-checkbox, .os-radio):disabled {
   background: var(--os-color-field-disabled);
-  border-color: #b9b5aa;
+  border-color: var(--xp-soft-border);
   box-shadow: none;
   opacity: 1;
 }
 
 [data-os-theme="windows-xp"] .os-checkbox:checked:disabled {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%239a968c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  background-image: var(--xp-check-disabled);
 }
 
 [data-os-theme="windows-xp"] .os-radio:checked:disabled {
   background:
-    radial-gradient(circle at center, #9a968c 0 2.4px, transparent 2.9px),
+    radial-gradient(circle at center, var(--os-color-text-disabled) 0 2.4px, transparent 2.9px),
     var(--os-color-field-disabled);
 }
 
@@ -376,8 +385,8 @@
 [data-os-theme="windows-xp"] .os-switch {
   width: 40px;
   height: 21px;
-  background: linear-gradient(180deg, #d7d3c6 0%, #f0eee4 100%);
-  border: 1px solid #7c9bb8;
+  background: var(--xp-switch-off);
+  border: 1px solid var(--xp-knob-border);
   border-radius: 999px;
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 22%);
 }
@@ -388,19 +397,19 @@
   width: 17px;
   height: 17px;
   background: linear-gradient(180deg, #fff 0%, #e5e1d4 55%, #faf8f0 100%);
-  border: 1px solid #6f8fae;
+  border: 1px solid var(--xp-knob-border);
   border-radius: 50%;
   box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
 }
 
 [data-os-theme="windows-xp"] .os-switch:checked {
-  background: linear-gradient(180deg, #74bdf7 0%, #2e80e3 50%, #1b5fc2 100%);
-  border-color: #1c5bbf;
+  background: var(--xp-switch-on);
+  border-color: var(--xp-switch-border);
 }
 
 [data-os-theme="windows-xp"] .os-switch:checked::before {
   inset-inline-start: calc(100% - 18px);
-  border-color: #1c5bbf;
+  border-color: var(--xp-switch-border);
 }
 
 [data-os-theme="windows-xp"] .os-switch:disabled {
@@ -416,8 +425,8 @@
 [data-os-theme="windows-xp"] .os-range::-webkit-slider-runnable-track,
 [data-os-theme="windows-xp"] .os-range::-moz-range-track {
   height: 4px;
-  background: linear-gradient(180deg, #d5d1c4 0%, #eeece3 100%);
-  border: 1px solid #8c9baa;
+  background: var(--xp-slider-track);
+  border: 1px solid var(--xp-soft-border);
   border-radius: 2px;
   box-shadow: inset 0 1px 1px rgb(0 0 0 / 20%);
 }
@@ -426,8 +435,8 @@
   width: 13px;
   height: 19px;
   margin-top: -8px;
-  background: linear-gradient(180deg, #8fc8fb 0%, #3f8fea 45%, #1c5bbf 100%);
-  border: 1px solid #1c5bbf;
+  background: var(--xp-slider-thumb);
+  border: 1px solid var(--xp-slider-border);
   border-radius: 3px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 55%),
@@ -437,8 +446,8 @@
 [data-os-theme="windows-xp"] .os-range::-moz-range-thumb {
   width: 13px;
   height: 19px;
-  background: linear-gradient(180deg, #8fc8fb 0%, #3f8fea 45%, #1c5bbf 100%);
-  border: 1px solid #1c5bbf;
+  background: var(--xp-slider-thumb);
+  border: 1px solid var(--xp-slider-border);
   border-radius: 3px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 55%),
@@ -472,7 +481,7 @@
 
 [data-os-theme="windows-xp"]
   .os-file:not(:disabled):is(:hover, .os-is-hover)::file-selector-button {
-  box-shadow: var(--xp-orange-glow);
+  box-shadow: var(--xp-hover-glow);
 }
 
 [data-os-theme="windows-xp"] .os-file::file-selector-button:active {
@@ -488,5 +497,72 @@
 [data-os-theme="windows-xp"] .os-file:disabled::file-selector-button {
   color: var(--os-color-text-disabled);
   background: var(--xp-button-face-disabled);
-  border-color: #b9b5aa;
+  border-color: var(--xp-soft-border);
+}
+
+/* Modal dialogs ------------------------------------------------------------ */
+
+[data-os-theme="windows-xp"] .os-dialog {
+  width: min(29rem, calc(100vw - 2rem));
+  color: #000;
+  background: var(--xp-beige);
+  border: 1px solid var(--xp-ink);
+  border-radius: 7px 7px 4px 4px;
+  box-shadow:
+    0 10px 28px rgb(0 0 0 / 35%),
+    0 2px 6px rgb(0 0 0 / 25%);
+}
+
+[data-os-theme="windows-xp"] .os-dialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+
+[data-os-theme="windows-xp"] .os-dialog__header {
+  min-height: 26px;
+  padding: 4px 5px 4px 8px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--xp-titlebar-start), var(--xp-titlebar-end));
+  border-radius: 6px 6px 0 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+[data-os-theme="windows-xp"] .os-dialog__title {
+  font-weight: 700;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 35%);
+}
+
+[data-os-theme="windows-xp"] .os-dialog__close {
+  width: 21px;
+  height: 19px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--xp-close-face);
+  border: 1px solid var(--xp-close-border);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%);
+}
+
+[data-os-theme="windows-xp"] .os-dialog__close:is(:hover, .os-is-hover) {
+  filter: brightness(1.12);
+}
+
+[data-os-theme="windows-xp"] .os-dialog__close:active {
+  filter: brightness(0.9);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 35%);
+}
+
+[data-os-theme="windows-xp"] .os-dialog__body {
+  padding: 15px 14px 12px;
+  color: #000;
+}
+
+[data-os-theme="windows-xp"] .os-dialog__body .os-help {
+  color: var(--os-color-text-muted);
+}
+
+[data-os-theme="windows-xp"] .os-dialog__footer {
+  padding: 10px 14px 13px;
+  background: var(--xp-beige);
+  border-top: 1px solid var(--xp-soft-border);
 }

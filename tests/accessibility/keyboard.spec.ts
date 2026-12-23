@@ -169,3 +169,40 @@ test("forced-colors mode keeps controls bordered and uses system colors", async 
   expect(parseFloat(result.borderWidth)).toBeGreaterThan(0);
   await context.close();
 });
+
+test("native modal dialog opens, contains focus, closes with Escape and restores focus", async ({
+  page,
+}) => {
+  await page.goto("/?theme=windows-95&fidelity=faithful", { waitUntil: "networkidle" });
+  const opener = page.locator('[data-os-dialog-open="demo-dialog"]');
+  await opener.focus();
+  await page.keyboard.press("Enter");
+
+  const dialog = page.locator("#demo-dialog");
+  await expect(dialog).toHaveAttribute("open", "");
+  const focusInside = await page.evaluate(() => {
+    const active = document.activeElement;
+    return Boolean(active && active.closest("#demo-dialog"));
+  });
+  expect(focusInside).toBe(true);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toHaveAttribute("open", "");
+  await expect(opener).toBeFocused();
+});
+
+test("modal dialog close button and backdrop click dismiss the modal", async ({ page }) => {
+  await page.goto("/?theme=windows-xp&fidelity=faithful", { waitUntil: "networkidle" });
+  const opener = page.locator('[data-os-dialog-open="demo-dialog"]');
+  const dialog = page.locator("#demo-dialog");
+
+  await opener.click();
+  await expect(dialog).toHaveAttribute("open", "");
+  await dialog.locator(".os-dialog__close").click();
+  await expect(dialog).not.toHaveAttribute("open", "");
+
+  await opener.click();
+  await expect(dialog).toHaveAttribute("open", "");
+  await page.mouse.click(5, 5);
+  await expect(dialog).not.toHaveAttribute("open", "");
+});
