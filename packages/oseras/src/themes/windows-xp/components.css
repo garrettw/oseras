@@ -211,8 +211,8 @@
 }
 
 [data-os-theme="windows-xp"] .os-input {
-  height: 21px;
-  padding: 2px 4px;
+  height: 23px;
+  padding: 3px 4px;
 }
 
 [data-os-theme="windows-xp"] .os-textarea {
@@ -222,10 +222,10 @@
 }
 
 [data-os-theme="windows-xp"] .os-select {
-  height: 21px;
-  padding: 2px 26px 2px 4px;
+  height: 23px;
+  padding: 3px 26px 3px 4px;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%23364a5a' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%232b5f8a' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E"),
     var(--xp-button-face);
   background-repeat: no-repeat, no-repeat;
   background-position:
@@ -241,6 +241,16 @@
   outline-offset: 0;
   border-color: var(--xp-field-focus);
   box-shadow: inset 0 0 0 1px var(--xp-focus-inset);
+}
+
+/* Combo focus: a white inner bevel in addition to the focus ring */
+[data-os-theme="windows-xp"] .os-select:focus-visible {
+  outline: 2px solid var(--xp-focus-outline-field);
+  outline-offset: 0;
+  border-color: var(--xp-field-focus);
+  box-shadow:
+    inset 2px 2px #fff,
+    inset -2px -2px #fff;
 }
 
 [data-os-theme="windows-xp"] :is(.os-input, .os-textarea, .os-select):disabled {
@@ -327,24 +337,26 @@
   width: 13px;
   height: 13px;
   background: var(--xp-checkbox-face);
-  border: 1px solid var(--xp-field-border);
+  border: 1px solid var(--xp-check-border);
   border-radius: 2px;
-  box-shadow: inset 0 1px 1px rgb(0 0 0 / 10%);
+  box-shadow: none;
 }
 
 [data-os-theme="windows-xp"] .os-checkbox:checked,
 [data-os-theme="windows-xp"] .os-checkbox:indeterminate {
-  background-color: #fff;
-  border-color: var(--xp-field-focus);
-  box-shadow: inset 0 1px 2px var(--xp-focus-inset);
-  background-image: var(--xp-check);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 11px;
+  border-color: var(--xp-check-border);
+  background-color: transparent;
+  background-image: var(--xp-check), var(--xp-checkbox-face);
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size:
+    11px 11px,
+    100% 100%;
+  box-shadow: none;
 }
 
 [data-os-theme="windows-xp"] .os-checkbox:indeterminate {
-  background-image: var(--xp-check-indeterminate);
+  background-image: var(--xp-check-indeterminate), var(--xp-checkbox-face);
 }
 
 [data-os-theme="windows-xp"] .os-radio {
@@ -352,11 +364,30 @@
 }
 
 [data-os-theme="windows-xp"] .os-radio:checked {
-  border-color: var(--xp-field-focus);
-  box-shadow: inset 0 1px 2px var(--xp-focus-inset);
+  border-color: var(--xp-check-border);
   background:
-    radial-gradient(circle at center, var(--os-color-accent) 0 2.4px, transparent 2.9px),
+    var(--xp-radio-dot) center / 9px 9px no-repeat,
     var(--xp-checkbox-face);
+  box-shadow: none;
+}
+
+/* Warm inner hover glow and pressed face on check/radio */
+[data-os-theme="windows-xp"] :is(.os-checkbox, .os-radio):not(:disabled):is(:hover, .os-is-hover) {
+  box-shadow:
+    inset -2px -2px var(--xp-hover-edge-1),
+    inset 2px 2px var(--xp-hover-edge-2);
+}
+
+[data-os-theme="windows-xp"]
+  .os-choice:not(:has(:disabled)):is(:hover, .os-is-hover)
+  :is(.os-checkbox, .os-radio) {
+  box-shadow:
+    inset -2px -2px var(--xp-hover-edge-1),
+    inset 2px 2px var(--xp-hover-edge-2);
+}
+
+[data-os-theme="windows-xp"] :is(.os-checkbox, .os-radio):active:not(:disabled) {
+  background: var(--xp-checkbox-active);
 }
 
 [data-os-theme="windows-xp"] :is(.os-checkbox, .os-radio):disabled {
@@ -366,13 +397,21 @@
   opacity: 1;
 }
 
-[data-os-theme="windows-xp"] .os-checkbox:checked:disabled {
+[data-os-theme="windows-xp"] .os-checkbox:checked:disabled,
+[data-os-theme="windows-xp"] .os-checkbox:indeterminate:disabled {
   background-image: var(--xp-check-disabled);
 }
 
 [data-os-theme="windows-xp"] .os-radio:checked:disabled {
   background:
-    radial-gradient(circle at center, var(--os-color-text-disabled) 0 2.4px, transparent 2.9px),
+    radial-gradient(
+        circle at 40% 35%,
+        #c7c5bd 0 0.9px,
+        #a8a59d 1px 1.9px,
+        #8f8c84 2.1px 2.8px,
+        transparent 3.1px
+      )
+      center / 9px 9px no-repeat,
     var(--os-color-field-disabled);
 }
 
@@ -432,23 +471,23 @@
 }
 
 [data-os-theme="windows-xp"] .os-range::-webkit-slider-thumb {
-  width: 13px;
-  height: 19px;
-  margin-top: -8px;
+  width: 11px;
+  height: 21px;
+  margin-top: -7.5px;
   background: var(--xp-slider-thumb);
   border: 1px solid var(--xp-slider-border);
-  border-radius: 3px;
+  border-radius: 2px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 55%),
     0 1px 1px rgb(0 0 0 / 25%);
 }
 
 [data-os-theme="windows-xp"] .os-range::-moz-range-thumb {
-  width: 13px;
-  height: 19px;
+  width: 11px;
+  height: 21px;
   background: var(--xp-slider-thumb);
   border: 1px solid var(--xp-slider-border);
-  border-radius: 3px;
+  border-radius: 2px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 55%),
     0 1px 1px rgb(0 0 0 / 25%);
@@ -507,8 +546,9 @@
   color: #000;
   background: var(--xp-beige);
   border: 1px solid var(--xp-ink);
-  border-radius: 7px 7px 4px 4px;
+  border-radius: 8px 8px 4px 4px;
   box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 35%),
     0 10px 28px rgb(0 0 0 / 35%),
     0 2px 6px rgb(0 0 0 / 25%);
 }
@@ -518,15 +558,18 @@
 }
 
 [data-os-theme="windows-xp"] .os-dialog__header {
-  min-height: 26px;
-  padding: 4px 5px 4px 8px;
+  min-height: 28px;
+  padding: 3px 5px 3px 7px;
   color: #fff;
   background: linear-gradient(180deg, var(--xp-titlebar-start), var(--xp-titlebar-end));
-  border-radius: 6px 6px 0 0;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%);
+  border-radius: 7px 7px 0 0;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 35%),
+    inset 0 -1px 0 rgb(0 0 0 / 18%);
 }
 
 [data-os-theme="windows-xp"] .os-dialog__title {
+  padding-inline-start: 2px;
   font-weight: 700;
   text-shadow: 0 1px 1px rgb(0 0 0 / 35%);
 }

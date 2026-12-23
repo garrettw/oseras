@@ -161,9 +161,9 @@ and classic pinstripe-friendly gray surfaces. Optional enhancements:
 - Apple Human Interface Guidelines (Mac OS 8/9 editions) for Platinum control metrics, focus
   halo, and default-button treatment.
 - Well-documented Platinum palette and geometry from public UI archives and open-source
-  Platinum-style CSS recreations (e.g., system.css / 98.css-adjacent projects and classic Mac
-  CSS studies) used as a cross-check for radii, 22px control height, double default ring, and
-  ring-radio treatment. No Apple assets, fonts, icons or screenshots are bundled.
+  Platinum-style CSS studies used as a cross-check for radii, 22px control height, double
+  default ring, and ring-radio treatment. No Apple assets, fonts, icons or screenshots are
+  bundled.
 - Because live web lookup was unavailable while writing the initial implementation, details
   explicitly marked **assumption** or **approximation** above should be verified against
   trustworthy primary references before tightening claims of historical accuracy.

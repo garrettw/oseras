@@ -4,7 +4,7 @@
  * Reference: Microsoft Windows XP (2001–2006) "Luna" visual style, before
  * Windows Vista's Aero. Tahoma 8pt/11px UI text, beige dialog chrome
  * (#ece9d8), rounded 3px controls, gradient push buttons with period hover
- * and focus/default glows, and #789dbc field borders.
+ * and focus/default glows, and #7f9db9 field borders.
  *
  * Luna color schemes are exposed with data-os-variant on the same element:
  *   "blue" (default), "silver", "olive", "media-center" (Media Center
@@ -52,7 +52,7 @@
   /* Windows XP Luna palette and control faces (Blue defaults) */
   --xp-beige: #ece9d8;
   --xp-ink: #003c74;
-  --xp-field-border: #789dbc;
+  --xp-field-border: #7f9db9;
   --xp-field-focus: #3c7fb1;
   --xp-error: #b52a20;
   --xp-recessed-border: #b8b3a4;
@@ -80,16 +80,27 @@
   --xp-focus-glow:
     inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px #bcd4f6, inset 1px -1px #89ade4,
     inset 2px -2px #89ade4;
-  --xp-checkbox-face: linear-gradient(180deg, #fff 0%, #f1efe7 100%);
-  --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%231c5bbf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
-  --xp-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%231c5bbf' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
-  --xp-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%239a968c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  --xp-checkbox-face: linear-gradient(135deg, #dcdcd7 0%, #fff 100%);
+  --xp-checkbox-active: linear-gradient(135deg, #b0b0a7 0%, #e3e1d2 100%);
+  --xp-check-border: #1d5281;
+  --xp-hover-edge-1: #f8b636;
+  --xp-hover-edge-2: #fedf9c;
+  --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='%2322a122' d='M8 2h1M7 3h2M2 4h1M6 4h3M2 5h2M5 5h3M2 6h5M3 7h3M4 8h1'/%3E%3C/svg%3E");
+  --xp-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath fill='none' stroke='%2322a122' stroke-width='2' d='M2 5.5h7'/%3E%3C/svg%3E");
+  --xp-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='%239a968c' d='M8 2h1M7 3h2M2 4h1M6 4h3M2 5h2M5 5h3M2 6h5M3 7h3M4 8h1'/%3E%3C/svg%3E");
+  --xp-radio-dot: radial-gradient(
+    circle at 40% 35%,
+    #b7e6b4 0 0.9px,
+    #63d361 1px 1.9px,
+    #2db02b 2.1px 2.8px,
+    transparent 3.1px
+  );
   --xp-switch-off: linear-gradient(180deg, #d7d3c6 0%, #f0eee4 100%);
   --xp-switch-on: linear-gradient(180deg, #74bdf7 0%, #2e80e3 50%, #1b5fc2 100%);
   --xp-switch-border: #1c5bbf;
   --xp-slider-track: linear-gradient(180deg, #d5d1c4 0%, #eeece3 100%);
-  --xp-slider-thumb: linear-gradient(180deg, #8fc8fb 0%, #3f8fea 45%, #1c5bbf 100%);
-  --xp-slider-border: #1c5bbf;
+  --xp-slider-thumb: linear-gradient(180deg, #b4e6b1 0%, #6bcf69 36%, #31b32f 72%, #1f9a1d 100%);
+  --xp-slider-border: #7d9aa5;
   --xp-titlebar-start: #004fc4;
   --xp-titlebar-end: #1a6fe0;
   --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
@@ -97,7 +108,7 @@
 
   --os-border-width: 1px;
   --os-edge-light: #fff;
-  --os-edge-mid: #789dbc;
+  --os-edge-mid: #7f9db9;
   --os-edge-dark: #003c74;
   --os-edge-strong: #003c74;
 
@@ -152,6 +163,9 @@
   --xp-ink: #56626e;
   --xp-field-border: #8b98a6;
   --xp-field-focus: #5a7fa6;
+  --xp-check-border: #56626e;
+  --xp-hover-edge-1: #c5d8ea;
+  --xp-hover-edge-2: #f2f7fc;
   --xp-recessed-border: #b4b4b4;
   --xp-soft-border: #b4b4b4;
   --xp-readonly-border: #b4b4b4;
@@ -175,16 +189,10 @@
   --xp-focus-glow:
     inset -1px 1px #e2eef8, inset 1px 2px #a9c6e0, inset -2px 2px #c9dcec, inset 1px -1px #88aecd,
     inset 2px -2px #88aecd;
-  --xp-checkbox-face: linear-gradient(180deg, #fff 0%, #edf0f4 100%);
-  --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%234a6d9c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
-  --xp-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%234a6d9c' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
-  --xp-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%2390949a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
   --xp-switch-off: linear-gradient(180deg, #d2d2d2 0%, #efefef 100%);
   --xp-switch-on: linear-gradient(180deg, #d7e6f4 0%, #7fa8cf 52%, #4a6d9c 100%);
   --xp-switch-border: #4a6d9c;
   --xp-slider-track: linear-gradient(180deg, #d0d0d0 0%, #ededed 100%);
-  --xp-slider-thumb: linear-gradient(180deg, #fff 0%, #c8d4e0 45%, #7f93a8 100%);
-  --xp-slider-border: #5b7086;
   --xp-titlebar-start: #3f4b57;
   --xp-titlebar-end: #5f6d79;
   --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
@@ -221,6 +229,9 @@
   --xp-ink: #555b2b;
   --xp-field-border: #8c916d;
   --xp-field-focus: #6f7b3a;
+  --xp-check-border: #555b2b;
+  --xp-hover-edge-1: #cdd08c;
+  --xp-hover-edge-2: #f8f6dc;
   --xp-recessed-border: #b9b69e;
   --xp-soft-border: #b8b59c;
   --xp-readonly-border: #b8b59c;
@@ -244,16 +255,10 @@
   --xp-focus-glow:
     inset -1px 1px #e6efd3, inset 1px 2px #b4c98d, inset -2px 2px #cddca9, inset 1px -1px #93ad68,
     inset 2px -2px #93ad68;
-  --xp-checkbox-face: linear-gradient(180deg, #fff 0%, #f1f0e2 100%);
-  --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%235f6b2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
-  --xp-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%235f6b2e' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
-  --xp-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%2396947f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
   --xp-switch-off: linear-gradient(180deg, #d6d2be 0%, #efecdc 100%);
   --xp-switch-on: linear-gradient(180deg, #dce5b4 0%, #a6b063 52%, #5f6b2e 100%);
   --xp-switch-border: #5f6b2e;
   --xp-slider-track: linear-gradient(180deg, #d4d0b9 0%, #edeada 100%);
-  --xp-slider-thumb: linear-gradient(180deg, #e8eab8 0%, #a6b063 45%, #68742c 100%);
-  --xp-slider-border: #4f5a20;
   --xp-titlebar-start: #46521d;
   --xp-titlebar-end: #65712a;
   --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);
@@ -290,6 +295,9 @@
   --xp-ink: #16516f;
   --xp-field-border: #7b9fb8;
   --xp-field-focus: #2b7fa6;
+  --xp-check-border: #16516f;
+  --xp-hover-edge-1: #84d2f3;
+  --xp-hover-edge-2: #dbf5ff;
   --xp-recessed-border: #a8bdd0;
   --xp-soft-border: #a8becf;
   --xp-readonly-border: #a8becf;
@@ -313,16 +321,10 @@
   --xp-focus-glow:
     inset -1px 1px #d9f4ff, inset 1px 2px #86cbe9, inset -2px 2px #b4e1f5, inset 1px -1px #5cb2d6,
     inset 2px -2px #5cb2d6;
-  --xp-checkbox-face: linear-gradient(180deg, #fff 0%, #e9f2fa 100%);
-  --xp-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%230f6b8e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
-  --xp-check-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%230f6b8e' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
-  --xp-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%238a99a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
   --xp-switch-off: linear-gradient(180deg, #c9d9e6 0%, #e7f1f9 100%);
   --xp-switch-on: linear-gradient(180deg, #a8e6fb 0%, #3fa6d8 50%, #0f6b8e 100%);
   --xp-switch-border: #0f6b8e;
   --xp-slider-track: linear-gradient(180deg, #c5d7e5 0%, #e6f0f8 100%);
-  --xp-slider-thumb: linear-gradient(180deg, #a8e6fb 0%, #3fa6d8 45%, #0f6b8e 100%);
-  --xp-slider-border: #0b5574;
   --xp-titlebar-start: #0b4668;
   --xp-titlebar-end: #127399;
   --xp-close-face: linear-gradient(180deg, #f08a75 0%, #d04b33 55%, #b5301a 100%);

@@ -3,7 +3,8 @@
  *
  * Reference: Microsoft Windows 98 / Windows 98 Second Edition (1998–1999),
  * default "Windows Standard" color scheme at 96 DPI: 3D gray bevels with
- * pure-black outer dark shadow, MS Sans Serif 11px UI text, navy selection.
+ * a near-black (#0a0a0a) outer dark shadow, MS Sans Serif 11px UI text, navy
+ * selection.
  * See docs/design-references/windows-98.md.
  */
 
@@ -49,7 +50,7 @@
   --win98-highlight: #fff;
   --win98-light: #dfdfdf;
   --win98-shadow: #808080;
-  --win98-dark: #000;
+  --win98-dark: #0a0a0a;
   --win98-title: #000080;
   --win98-title-light: #1084d0;
   --win98-error: #800000;
@@ -57,8 +58,8 @@
   --os-border-width: 0px;
   --os-edge-light: #fff;
   --os-edge-mid: #808080;
-  --os-edge-dark: #000;
-  --os-edge-strong: #000;
+  --os-edge-dark: #0a0a0a;
+  --os-edge-strong: #0a0a0a;
 
   --os-shadow-raised:
     inset -1px -1px var(--win98-dark), inset 1px 1px var(--win98-highlight),
@@ -74,6 +75,19 @@
   --os-shadow-recessed: var(--os-shadow-sunken);
   --os-shadow-field: var(--os-shadow-sunken);
   --os-shadow-overlay: 2px 2px 0 rgb(0 0 0 / 50%);
+
+  /* Special bevels: default-button ring and window frame */
+  --win98-default-raised:
+    inset -2px -2px var(--win98-dark), inset 1px 1px var(--win98-dark),
+    inset 2px 2px var(--win98-highlight), inset -3px -3px var(--win98-shadow),
+    inset 3px 3px var(--win98-light);
+  --win98-default-pressed:
+    inset 2px 2px var(--win98-dark), inset -1px -1px var(--win98-dark),
+    inset -2px -2px var(--win98-highlight), inset 3px 3px var(--win98-shadow),
+    inset -3px -3px var(--win98-light);
+  --win98-window-border:
+    inset -1px -1px var(--win98-dark), inset 1px 1px var(--win98-light),
+    inset -2px -2px var(--win98-shadow), inset 2px 2px var(--win98-highlight);
 
   --os-radius: 0px;
   --os-radius-small: 0px;

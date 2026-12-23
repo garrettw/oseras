@@ -148,9 +148,9 @@ dense spacing. All optional enhancements work without changing the Win95 identit
   `#ffffff`, `#dfdfdf`, `#808080`, `#0a0a0a`, `#000080`, `#008080`).
 - Windows 95 HIG / "Windows Interface Guidelines for Software Design" (button metrics, 96 DPI
   system font, default-button ring, focus rectangle conventions).
-- Classic 98.css/95.css-style public CSS recreations as a cross-check for the bevel box-shadow
-  ordering convention (`inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080,
-inset 2px 2px #dfdfdf`).
+- Public classic-Windows CSS recreations and period screenshots as a cross-check for the bevel
+  box-shadow ordering convention (`inset -1px -1px #0a0a0a, inset 1px 1px #fff,
+inset -2px -2px #808080, inset 2px 2px #dfdfdf`).
 - No Microsoft assets, fonts, icons or screenshots are bundled or redistributed.
 
 ## Known simplifications

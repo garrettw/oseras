@@ -131,6 +131,6 @@ Optional modules:
 
 - Documented Windows 2000 "Windows Standard" classic system color scheme and classic 3D border
   colors; Windows Me default appearance references; Tahoma 8pt system UI convention.
-- Comparison with 98.css/XP.css-family recreations and classic Windows UI references for bevel
-  ordering and default-button ring behavior.
+- Comparison with public late-classic Windows CSS recreations and classic Windows UI references
+  for bevel ordering and default-button ring behavior.
 - No Microsoft assets, fonts, icons or screenshots are bundled or redistributed.

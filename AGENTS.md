@@ -275,12 +275,21 @@ used).
 - Windows XP Luna color variants (Blue, Silver, Olive Green, Media Center Energy Blue):
   palette/glow/title-bar tokens are documented approximations, especially Energy Blue's exact
   Royale-derived art. Variants are token overrides under `data-os-variant`, not separate themes.
-  Check marks, radios, sliders, switches, dialogs and badges inherit the variant's accent; the
-  shapes and layout do not change.
+  Title-bar gradients, switches, dialogs and badges inherit the variant's accent; green
+  checks/radio dots/slider thumbs stay green across variants (Luna common-control convention),
+  and shapes/layout do not change.
 - Modal dialogs use the native `<dialog>` element. The library ships dialog CSS only; `showModal()`
   and `close()` wiring is optional application JavaScript. Dialog `::backdrop` is a dark scrim,
   not a historical screenshot/pattern. Do not replace native `<dialog>` with a div-based modal
   without a complete accessible interaction model.
+- Windows 98 controls use a three-pixel default-button bevel, 75px button minimum, pressed
+  text-shadow shift instead of padding shift, 21px fields, navy-on-focus selects, compact check
+  marks, a thin dark slider track and beveled window borders. Keep native inputs and accessible
+  focus rings.
+- Windows XP controls use green check/radio/slider indicators, a diagonal checkbox face, warm
+  checkbox hover glow, 23px fields/selects, a white inset select focus glow, `#7f9db9` field
+  borders, and 28px-title-bar/8px-radius dialogs. Keep Tahoma and inline CSS/SVG markup rather
+  than bundled fonts or image sprites.
 - Mac OS X Snow Leopard and Lion are distinct themes after the earlier Aqua theme. Snow Leopard
   keeps glossy capsule controls on unified pinstripe-free chrome; Lion uses rounded-rectangle
   buttons, flatter cooler gradients and squarer chrome. Their gradient stops, exact control

@@ -56,17 +56,17 @@ Modern Tactile is what you get when you import the core stylesheet with no theme
 
 Each historical theme is its own component implementation, not a recolored Modern Tactile:
 
-| Theme                     | Reference                                           | Defining traits                                                                                                                                                            |
-| ------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Windows 3.1**           | Windows 3.1 (1992), Windows Default scheme          | Square black-outlined 1px bevels, white sunken fields, System-font density, navy selection, unlike any later 3D gray Windows                                               |
-| **Windows 95**            | Windows 95 RTM (1995), 3D gray scheme, 96 DPI       | Two-tone box-shadow bevels, `#c0c0c0` faces, sunken white fields, 11px system text, dotted focus rectangle, navy selection                                                 |
-| **Windows 98**            | Windows 98 / 98 SE (1998–1999), Windows Standard    | Pure-black outer bevel shadow, 2px 3D controls, etched disabled text, period MS Sans Serif metrics                                                                         |
-| **Windows 2000 / Me**     | Windows 2000 Windows Standard and Windows Me (2000) | Warm `#d4d0c8` stone face, softer `#404040` bevels, Tahoma 11px text, deep navy marks and selection; documented hybrid reference                                           |
-| **Windows XP**            | Windows XP (2001–2006), Luna color schemes          | Beige/colored dialog chrome, rounded gradient buttons, native hover/focus glows, blue-bordered fields, Tahoma text; Blue, Silver, Olive Green and Media Center Energy Blue |
-| **Mac OS 9 Platinum**     | Mac OS 8.5–9.2.2 Platinum, blue highlight           | Rounded push buttons, double-outlined default buttons, ring radios, black check marks, 3px focus halo, Geneva/Charcoal-style metrics                                       |
-| **Mac OS X Aqua**         | Mac OS X 10.1–10.4 Aqua                             | Glossy blue capsule default buttons, pill-shaped white buttons, blue focus glow, glossy blue checks/radios, popup chevrons, pinstripe-friendly chrome                      |
-| **Mac OS X Snow Leopard** | Mac OS X 10.6 Snow Leopard (2009)                   | Pinstripe-free unified light gray chrome, glossy Aqua capsule buttons, blue focus halos, Lucida Grande 13px, soft shadows                                                  |
-| **Mac OS X Lion**         | Mac OS X 10.7 Lion (2011)                           | Rounded-rectangle push buttons (not capsules), flatter cooler gradients, squarer chrome, crisper blue focus rings, compact controls                                        |
+| Theme                     | Reference                                           | Defining traits                                                                                                                                                                               |
+| ------------------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Windows 3.1**           | Windows 3.1 (1992), Windows Default scheme          | Square black-outlined 1px bevels, white sunken fields, System-font density, navy selection, unlike any later 3D gray Windows                                                                  |
+| **Windows 95**            | Windows 95 RTM (1995), 3D gray scheme, 96 DPI       | Two-tone box-shadow bevels, `#c0c0c0` faces, sunken white fields, 11px system text, dotted focus rectangle, navy selection                                                                    |
+| **Windows 98**            | Windows 98 / 98 SE (1998–1999), Windows Standard    | Three-pixel default-button bevel, 75px buttons, 21px fields, navy-on-focus selects, compact checks, thin dark slider track, 2px 3D controls                                                   |
+| **Windows 2000 / Me**     | Windows 2000 Windows Standard and Windows Me (2000) | Warm `#d4d0c8` stone face, softer `#404040` bevels, Tahoma 11px text, deep navy marks and selection; documented hybrid reference                                                              |
+| **Windows XP**            | Windows XP (2001–2006), Luna color schemes          | Beige/colored dialog chrome, gradient buttons, native hover/focus glows, 23px blue-bordered fields, green checks/radios/slider thumbs; Blue, Silver, Olive Green and Media Center Energy Blue |
+| **Mac OS 9 Platinum**     | Mac OS 8.5–9.2.2 Platinum, blue highlight           | Rounded push buttons, double-outlined default buttons, ring radios, black check marks, 3px focus halo, Geneva/Charcoal-style metrics                                                          |
+| **Mac OS X Aqua**         | Mac OS X 10.1–10.4 Aqua                             | Glossy blue capsule default buttons, pill-shaped white buttons, blue focus glow, glossy blue checks/radios, popup chevrons, pinstripe-friendly chrome                                         |
+| **Mac OS X Snow Leopard** | Mac OS X 10.6 Snow Leopard (2009)                   | Pinstripe-free unified light gray chrome, glossy Aqua capsule buttons, blue focus halos, Lucida Grande 13px, soft shadows                                                                     |
+| **Mac OS X Lion**         | Mac OS X 10.7 Lion (2011)                           | Rounded-rectangle push buttons (not capsules), flatter cooler gradients, squarer chrome, crisper blue focus rings, compact controls                                                           |
 
 Windows XP Luna shipped in three main colors — **Blue** (default), **Silver**, and **Olive
 Green** — and Media Center Edition added the alternate blue **Energy Blue** scheme (Royale
@@ -78,7 +78,8 @@ lineage). Select them on the same element as the theme:
 ```
 
 Each variant changes the chrome/control palette, title bars, button faces, focus/hover glows,
-slider/switch accents and check marks while preserving Luna's geometry and behavior.
+slider/switch accents, dialog title bars and title-bar glows while preserving Luna's geometry and behavior;
+green checks, radio dots and slider thumbs stay green across all variants, matching Luna common controls.
 
 The design references, including what was simplified or approximated, are documented in
 [`docs/design-references/`](docs/design-references/).

@@ -79,8 +79,9 @@
 /* Buttons ----------------------------------------------------------------- */
 
 [data-os-theme="windows-98"] .os-button {
+  min-width: 75px;
   min-height: 23px;
-  padding: 4px 12px;
+  padding: 0 12px;
   font-size: 11px;
   font-weight: 400;
   line-height: 1;
@@ -94,7 +95,7 @@
 [data-os-theme="windows-98"] .os-button:active:not(:disabled),
 [data-os-theme="windows-98"] .os-button.os-is-active,
 [data-os-theme="windows-98"] .os-button[aria-pressed="true"]:not(:disabled) {
-  padding: 5px 11px 3px 13px;
+  text-shadow: 1px 1px #000;
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
@@ -106,32 +107,26 @@
   box-shadow: var(--os-shadow-raised);
 }
 
+/* Default button: three-pixel black-ringed bevel */
 [data-os-theme="windows-98"] .os-button--primary {
   color: #000;
   background: var(--win98-face);
   border: 0;
-  margin: 1px;
-  box-shadow:
-    0 0 0 1px #000,
-    var(--os-shadow-raised);
+  box-shadow: var(--win98-default-raised);
 }
 
 [data-os-theme="windows-98"] .os-button--primary:active:not(:disabled),
 [data-os-theme="windows-98"] .os-button--primary.os-is-active,
 [data-os-theme="windows-98"] .os-button--primary[aria-pressed="true"]:not(:disabled) {
-  padding: 5px 11px 3px 13px;
+  text-shadow: 1px 1px #000;
   background: var(--win98-face);
-  box-shadow:
-    0 0 0 1px #000,
-    var(--os-shadow-raised-pressed);
+  box-shadow: var(--win98-default-pressed);
 }
 
 [data-os-theme="windows-98"] .os-button--primary:disabled {
   color: var(--os-color-text-disabled);
   text-shadow: 1px 1px 0 var(--win98-highlight);
-  box-shadow:
-    0 0 0 1px #000,
-    var(--os-shadow-raised);
+  box-shadow: var(--win98-default-raised);
 }
 
 [data-os-theme="windows-98"] :is(.os-button--secondary, .os-button--danger) {
@@ -144,12 +139,13 @@
 [data-os-theme="windows-98"] :is(.os-button--secondary, .os-button--danger).os-is-active,
 [data-os-theme="windows-98"]
   :is(.os-button--secondary, .os-button--danger)[aria-pressed="true"]:not(:disabled) {
-  padding: 5px 11px 3px 13px;
+  text-shadow: 1px 1px #000;
   background: var(--win98-face);
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
 [data-os-theme="windows-98"] .os-button--ghost {
+  min-width: 0;
   color: #000;
   background: transparent;
   box-shadow: none;
@@ -158,23 +154,25 @@
 [data-os-theme="windows-98"] .os-button--ghost:active:not(:disabled),
 [data-os-theme="windows-98"] .os-button--ghost.os-is-active,
 [data-os-theme="windows-98"] .os-button--ghost[aria-pressed="true"]:not(:disabled) {
-  padding: 5px 11px 3px 13px;
+  text-shadow: 1px 1px #000;
   background: var(--win98-face);
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
 [data-os-theme="windows-98"] .os-button--small {
+  min-width: 0;
   min-height: 20px;
-  padding: 3px 8px;
+  padding: 0 8px;
 }
 
 [data-os-theme="windows-98"] .os-button--large {
   min-height: 28px;
-  padding: 7px 14px;
+  padding: 0 14px;
 }
 
 [data-os-theme="windows-98"] .os-button--icon {
   width: 23px;
+  min-width: 0;
   padding: 0;
 }
 
@@ -199,7 +197,11 @@
 
 [data-os-theme="windows-98"] .os-input,
 [data-os-theme="windows-98"] .os-select {
-  height: 23px;
+  height: 21px;
+}
+
+[data-os-theme="windows-98"] .os-input--number {
+  height: 22px;
 }
 
 [data-os-theme="windows-98"] .os-textarea {
@@ -265,11 +267,46 @@
 }
 
 [data-os-theme="windows-98"] .os-select {
-  padding-inline-end: 21px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%23000' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E");
+  padding-inline-end: 24px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%23000' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E"),
+    linear-gradient(
+      180deg,
+      #fff 0 1px,
+      var(--win98-light) 1px 2px,
+      var(--win98-face) 2px calc(100% - 2px),
+      var(--win98-shadow) calc(100% - 2px) calc(100% - 1px),
+      var(--win98-dark) calc(100% - 1px) 100%
+    ),
+    linear-gradient(
+      90deg,
+      transparent calc(100% - 20px),
+      var(--win98-shadow) calc(100% - 20px) calc(100% - 19px),
+      var(--win98-highlight) calc(100% - 19px) calc(100% - 18px),
+      transparent calc(100% - 18px)
+    );
   background-repeat: no-repeat;
-  background-position: right 6px center;
-  background-size: 8px 5px;
+  background-position:
+    right 9px center,
+    right 2px center,
+    center;
+  background-size:
+    7px 4px,
+    15px calc(100% - 4px),
+    100% 100%;
+}
+
+/* A focused Win98 combo shows its value inverted navy/white */
+[data-os-theme="windows-98"] .os-select:focus-visible {
+  color: #fff;
+  background-color: var(--win98-title);
+  outline: 1px dotted #fff;
+  outline-offset: -4px;
+}
+
+[data-os-theme="windows-98"] .os-select:focus-visible option {
+  color: #000;
+  background-color: #fff;
 }
 
 [data-os-theme="windows-98"] .os-input--number {
@@ -307,7 +344,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='square' d='M2.5 6.5 5 9.2 10.5 3.2'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 11px;
+  background-size: 9px;
 }
 
 [data-os-theme="windows-98"] .os-checkbox:indeterminate {
@@ -346,6 +383,10 @@
 
 [data-os-theme="windows-98"] .os-radio:checked:disabled {
   background-image: radial-gradient(circle at center, #808080 0 2px, transparent 2.5px);
+}
+
+[data-os-theme="windows-98"] :is(.os-checkbox, .os-radio):active:not(:disabled) {
+  background-color: var(--win98-face);
 }
 
 [data-os-theme="windows-98"] .os-choice:has(:disabled) {
@@ -404,17 +445,29 @@
 
 [data-os-theme="windows-98"] .os-range::-webkit-slider-runnable-track,
 [data-os-theme="windows-98"] .os-range::-moz-range-track {
-  height: 4px;
-  background: var(--win98-face);
+  box-sizing: border-box;
+  width: 100%;
+  height: 2px;
+  background: #000;
   border: 0;
+  border-right: 1px solid var(--win98-shadow);
+  border-bottom: 1px solid var(--win98-shadow);
   border-radius: 0;
-  box-shadow: var(--os-shadow-sunken);
+  box-shadow:
+    1px 0 0 var(--win98-highlight),
+    1px 1px 0 var(--win98-highlight),
+    0 1px 0 var(--win98-highlight),
+    -1px 0 0 #a9a9a9,
+    -1px -1px 0 #a9a9a9,
+    0 -1px 0 #a9a9a9,
+    -1px 1px 0 var(--win98-highlight),
+    1px -1px 0 #a9a9a9;
 }
 
 [data-os-theme="windows-98"] .os-range::-webkit-slider-thumb {
   width: 11px;
   height: 21px;
-  margin-top: -8.5px;
+  margin-top: -9.5px;
   background: var(--win98-face);
   border: 0;
   border-radius: 0;
@@ -444,7 +497,7 @@
 [data-os-theme="windows-98"] .os-file::file-selector-button {
   min-height: 23px;
   margin-inline-end: 8px;
-  padding: 4px 12px;
+  padding: 0 12px;
   font-family: var(--os-font-family);
   font-size: 11px;
   font-weight: 400;
@@ -456,7 +509,7 @@
 }
 
 [data-os-theme="windows-98"] .os-file::file-selector-button:active {
-  padding: 5px 11px 3px 13px;
+  text-shadow: 1px 1px #000;
   box-shadow: var(--os-shadow-raised-pressed);
 }
 
@@ -475,10 +528,7 @@
   border: 0;
   border-radius: 0;
   box-shadow:
-    inset -1px -1px var(--win98-dark),
-    inset 1px 1px var(--win98-highlight),
-    inset -2px -2px var(--win98-shadow),
-    inset 2px 2px var(--win98-light),
+    var(--win98-window-border),
     4px 4px 0 rgb(0 0 0 / 35%);
 }
 
@@ -487,8 +537,7 @@
 }
 
 [data-os-theme="windows-98"] .os-dialog__header {
-  min-height: 18px;
-  padding: 2px 3px 2px 4px;
+  padding: 3px 2px 3px 3px;
   color: #fff;
   background: linear-gradient(90deg, var(--win98-title), var(--win98-title-light));
 }
