@@ -131,9 +131,9 @@
 :is(
   [data-os-enhancements~="modern-geometry"],
   [data-os-fidelity="contemporary"]
-)[data-os-theme="macos-platinum"],
+)[data-os-theme="macos-9"],
 :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
-  [data-os-theme="macos-platinum"] {
+  [data-os-theme="macos-9"] {
   --os-radius-control: 9px;
   --os-radius: 6px;
   --os-radius-field: 5px;

@@ -26,7 +26,6 @@ packages/oseras/                 @oseras/css — the only publishable package
       macos-system-7/{tokens,components}.css
       macos-8/{tokens,components}.css
       macos-9/{tokens,components}.css
-      macos-platinum/{tokens,components}.css
       macos-aqua/{tokens,components}.css
       macos-snow-leopard/{tokens,components}.css
       macos-lion/{tokens,components}.css
@@ -56,7 +55,6 @@ docs/
   design-references/             modern-tactile.md, windows-3.1.md, windows-95.md, windows-98.md,
                                  windows-2000.md, windows-xp.md, windows-7.md,
                                  macos-system-6.md, macos-system-7.md, macos-8.md, macos-9.md,
-                                 macos-platinum.md,
                                  macos-aqua.md, macos-snow-leopard.md, macos-lion.md
   contributing/extending.md      procedures for components/themes/enhancements
 ```
@@ -333,13 +331,13 @@ used).
   selection/focus and a muted red for modern danger/invalid states. Both use inline CSS/SVG
   marks and never bundle Chicago/Geneva or OS icons.
 - Mac OS 8 (`macos-8`) approximates the earlier 8.0–8.1 darker gray Platinum (black-center
-  radios, 4px controls, square-ish fields); Mac OS 9 (`macos-9`) implements the final
-  9.0–9.2.2 Platinum refinement (blue ring radios, 7px gradient buttons, pinstripe chrome).
-  The existing `macos-platinum` theme remains the legacy 8.5–9.2.2 umbrella implementation.
+  radios, 4px controls, square-ish fields); Mac OS 9 (`macos-9`) is the single final Platinum
+  theme covering the 8.5–9.2.2 evolution centered on Mac OS 9.2.2 (blue ring radios, 7px
+  gradient buttons, pinstripe chrome, dual-chevron selects).
 - Mac OS 8/9 selects use a gray gradient pop-up face with dual black chevrons; disabled and
   invalid selects must keep their chevrons and pop-up form rather than collapsing into plain
   text fields.
-- Mac OS 9 Platinum reference details (e.g., default-button ring geometry and highlight blue)
+- Mac OS 9 Platinum (`macos-9`) reference details (e.g., default-button ring geometry and highlight blue)
   are approximations where trusted offline references were limited; the design reference lists
   what was verified and what is an assumption. Refine only with trustworthy references.
 - Aqua is referenced to the early 10.1–10.4 era before the 10.5 Leopard flattening. Do not mix

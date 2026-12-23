@@ -1,21 +1,22 @@
 # Design reference: Mac OS 9
 
 **Theme id:** `macos-9`
-**Reference:** Apple Mac OS 9.0–9.2.2 (1999–2001), the final classic Mac OS Appearance Manager
-Platinum look at 96 DPI with Charcoal 12px text and the Appearance panel's blue highlight.
+**Reference:** Apple Mac OS 8.5 through Mac OS 9.2.2, the final classic Mac OS Appearance
+Manager "Platinum" look at 96 DPI with Charcoal 12px text and the Appearance panel's blue
+highlight, centered on Mac OS 9.2.2.
 **Implementation:** `packages/oseras/src/themes/macos-9/{tokens,components}.css`
-**Explicitly not:** Mac OS 8.0/8.1's earlier darker Platinum expression, Mac OS 8.5's
-transitional Appearance Manager, Mac OS X Aqua capsules, or Windows-style 3D bevels.
+**Explicitly not:** Mac OS 8.0/8.1's earlier darker Platinum expression (`macos-8`), Mac OS X
+Aqua capsules, or Windows-style 3D bevels.
 
 ## Reference summary
 
 Mac OS 9's Platinum appearance is the most refined version of the gray 3D Mac OS 8 language:
 lighter `#dddddd` window surfaces, rounded push buttons with a gentle vertical gradient, a
 double-outlined default button, pinstriped title bars, white fields with inset shadows, ring
-radios with a blue highlight center, and a 3px highlight halo around focused controls. The
-existing `macos-platinum` theme documents the broader 8.5–9.2.2 legacy reference; this theme
-is the explicit final Mac OS 9 implementation with dual-chevron pop-up controls and refined
-window chrome.
+radios with a blue highlight center, and a 3px highlight halo around focused controls. This
+theme covers the full Mac OS 8.5–9.2.2 Platinum era, centered on Mac OS 9.2.2, with the
+period dual-chevron pop-up controls and layered window chrome; the earlier Mac OS 8.0–8.1
+Platinum expression remains the separate `macos-8` theme.
 
 | Element                | Value used                                               | Notes                                                 |
 | ---------------------- | -------------------------------------------------------- | ----------------------------------------------------- |

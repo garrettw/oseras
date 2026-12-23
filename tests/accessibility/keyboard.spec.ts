@@ -12,7 +12,6 @@ const THEMES = [
   "macos-system-7",
   "macos-8",
   "macos-9",
-  "macos-platinum",
   "macos-aqua",
   "macos-snow-leopard",
   "macos-lion",
@@ -130,18 +129,18 @@ test("token tuning applies inline CSS custom properties and updates generated CS
 
 test("configuration is reflected in the URL and restored on reload", async ({ page }) => {
   await page.goto(
-    "/?theme=macos-platinum&fidelity=modernized&depth=pronounced&accent=%23aa3355&radius=8",
+    "/?theme=macos-9&fidelity=modernized&depth=pronounced&accent=%23aa3355&radius=8",
     { waitUntil: "networkidle" },
   );
   const stage = page.locator("#pg-stage");
-  await expect(stage).toHaveAttribute("data-os-theme", "macos-platinum");
+  await expect(stage).toHaveAttribute("data-os-theme", "macos-9");
   await expect(stage).toHaveAttribute("data-os-fidelity", "modernized");
   await expect(stage).toHaveAttribute("data-os-depth", "pronounced");
   await expect(page.locator('[data-enhancement="hover"]')).toBeChecked();
   await expect(page.locator('[data-enhancement="transitions"]')).toBeChecked();
 
   await page.reload({ waitUntil: "networkidle" });
-  await expect(stage).toHaveAttribute("data-os-theme", "macos-platinum");
+  await expect(stage).toHaveAttribute("data-os-theme", "macos-9");
   await expect(stage).toHaveAttribute("data-os-fidelity", "modernized");
 });
 

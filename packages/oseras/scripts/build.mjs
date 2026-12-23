@@ -113,13 +113,6 @@ const THEMES = [
     ],
   },
   {
-    name: "macos-platinum",
-    fragments: [
-      src("themes/macos-platinum/tokens.css", "os.tokens"),
-      src("themes/macos-platinum/components.css", "os.theme"),
-    ],
-  },
-  {
     name: "macos-aqua",
     fragments: [
       src("themes/macos-aqua/tokens.css", "os.tokens"),

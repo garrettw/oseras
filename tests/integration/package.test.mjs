@@ -21,7 +21,6 @@ const THEMES = [
   "macos-system-7",
   "macos-8",
   "macos-9",
-  "macos-platinum",
   "macos-aqua",
   "macos-snow-leopard",
   "macos-lion",
@@ -88,7 +87,7 @@ test("core bundles Modern Tactile only as the default identity", () => {
   assert.ok(core.includes("Modern Tactile"));
   assert.ok(core.includes("--os-color-surface"));
   assert.ok(core.includes(".os-button"));
-  for (const theme of ["windows-95", "macos-platinum", "macos-aqua"]) {
+  for (const theme of ["windows-95", "macos-9", "macos-aqua"]) {
     assert.ok(!core.includes(`data-os-theme="${theme}"`), `core.css must not include ${theme}`);
   }
 });
@@ -217,7 +216,6 @@ test("the historical themes document their reference and provenance in source", 
     "macos-system-7": ["System 7", "docs/design-references/macos-system-7.md"],
     "macos-8": ["Mac OS 8", "docs/design-references/macos-8.md"],
     "macos-9": ["Mac OS 9", "docs/design-references/macos-9.md"],
-    "macos-platinum": ["Mac OS 9", "docs/design-references/macos-platinum.md"],
     "macos-aqua": ["Mac OS X", "docs/design-references/macos-aqua.md"],
     "macos-snow-leopard": ["Snow Leopard", "docs/design-references/macos-snow-leopard.md"],
     "macos-lion": ["Lion", "docs/design-references/macos-lion.md"],

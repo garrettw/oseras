@@ -67,8 +67,7 @@ Each historical theme is its own component implementation, not a recolored Moder
 | **Mac System 6**          | Apple System 6 (1988), monochrome 1-bit             | 2px black rounded button outlines, square white fields, striped title bars, black checks/radios, inverted presses, monochrome danger emphasis                                                             |
 | **Mac System 7**          | Apple System 7 (1991–1997), colour-capable          | Thinner 1px classic outlines, 4px control corners, square fields, striped titles, blue highlight for selection and focus, red danger/invalid accent                                                       |
 | **Mac OS 8**              | Apple Mac OS 8.0–8.1 (1997–1998), early Platinum    | Darker gray `#d4d4d4` surfaces, compact 4px-radius 3D buttons, 2px field corners, dual-chevron select buttons, black-center radios, 2px blue focus halo                                                   |
-| **Mac OS 9**              | Apple Mac OS 9.0–9.2.2 (1999–2001), final Platinum  | Lighter `#dddddd` surfaces, 7px rounded gradient buttons, double-outlined default buttons, pinstripe chrome, blue-center ring radios, dual-chevron selects, 3px blue focus halo                           |
-| **Mac OS 8.5–9 Platinum** | Mac OS 8.5–9.2.2 Platinum, blue highlight           | Rounded push buttons, double-outlined default buttons, ring radios, black check marks, 3px focus halo, Geneva/Charcoal-style metrics (legacy `macos-platinum` theme)                                      |
+| **Mac OS 9**              | Apple Mac OS 8.5–9.2.2 Platinum, centered on 9.2.2  | Lighter `#dddddd` surfaces, 7px rounded gradient buttons, double-outlined default buttons, pinstripe chrome, blue-center ring radios, dual-chevron selects, 3px blue focus halo                           |
 | **Mac OS X Aqua**         | Mac OS X 10.1–10.4 Aqua                             | Glossy blue capsule default buttons, pill-shaped white buttons, blue focus glow, glossy blue checks/radios, popup chevrons, pinstripe-friendly chrome                                                     |
 | **Mac OS X Snow Leopard** | Mac OS X 10.6 Snow Leopard (2009)                   | Pinstripe-free unified light gray chrome, glossy Aqua capsule buttons, blue focus halos, Lucida Grande 13px, soft shadows                                                                                 |
 | **Mac OS X Lion**         | Mac OS X 10.7 Lion (2011)                           | Rounded-rectangle push buttons (not capsules), flatter cooler gradients, squarer chrome, crisper blue focus rings, compact controls                                                                       |
@@ -122,7 +121,7 @@ You configure them declaratively on `<html>` or any container:
 Or use a convenience preset:
 
 ```html
-<html data-os-theme="macos-platinum" data-os-fidelity="modernized"></html>
+<html data-os-theme="macos-9" data-os-fidelity="modernized"></html>
 ```
 
 | Preset               | Enhancements enabled      |
@@ -193,7 +192,7 @@ Subpath exports:
 
 - `@oseras/css` → full bundle
 - `@oseras/css/core` → reset, base, Modern Tactile
-- `@oseras/css/themes/modern-tactile`, `/windows-3.1`, `/windows-95`, `/windows-98`, `/windows-2000`, `/windows-xp`, `/windows-7`, `/macos-system-6`, `/macos-system-7`, `/macos-8`, `/macos-9`, `/macos-platinum`, `/macos-aqua`, `/macos-snow-leopard`, `/macos-lion`
+- `@oseras/css/themes/modern-tactile`, `/windows-3.1`, `/windows-95`, `/windows-98`, `/windows-2000`, `/windows-xp`, `/windows-7`, `/macos-system-6`, `/macos-system-7`, `/macos-8`, `/macos-9`, `/macos-aqua`, `/macos-snow-leopard`, `/macos-lion`
 - `@oseras/css/enhancements/hover`, `/focus`, `/transitions`, `/modern-spacing`, `/modern-colors`, `/modern-geometry`, `/modern-controls`
 - `@oseras/css/utilities/pinstripe`, `/preview-states`
 
@@ -506,7 +505,7 @@ Full details: [`docs/architecture/css-architecture.md`](docs/architecture/css-ar
 - Historical themes document any place where historical fidelity and accessibility requirements
   conflict.
 
-Automated checks run with axe-core across all fifteen themes (plus the XP color variants) and both fidelity presets, plus
+Automated checks run with axe-core across all fourteen themes (plus the XP color variants) and both fidelity presets, plus
 keyboard operability, focus visibility, reduced-motion and forced-colors tests.
 
 ---
@@ -518,7 +517,7 @@ keyboard operability, focus visibility, reduced-motion and forced-colors tests.
 - **Accessibility** (`tests/accessibility`): axe-core WCAG 2 A/AA scans for every theme and
   preset; keyboard focus and operability; URL configuration round-trip; reduced motion; forced
   colors.
-- **Visual** (`tests/visual`): one identical HTML fixture captured across all fifteen themes in
+- **Visual** (`tests/visual`): one identical HTML fixture captured across all fourteen themes in
   faithful and contemporary configurations, plus Modern Tactile depth levels.
 
 ---

@@ -12,7 +12,6 @@ const THEMES = [
   "macos-system-7",
   "macos-8",
   "macos-9",
-  "macos-platinum",
   "macos-aqua",
   "macos-snow-leopard",
   "macos-lion",

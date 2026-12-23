@@ -94,7 +94,7 @@ Only where period geometry is square or nearly square:
   switches, 4px slider thumb.
 - Windows XP: 5px radius on controls, fields and slider thumbs; 6px elevated panels and generic
   radius tokens; 3px checkbox; switches stay pill-shaped.
-- Platinum: `--os-radius-control: 9px`, `--os-radius: 6px`, `--os-radius-field: 5px`.
+- Mac OS 9: `--os-radius-control: 9px`, `--os-radius: 6px`, `--os-radius-field: 5px`.
 - Aqua: field radius 7px and generic radius 8px; capsule buttons remain capsules.
 - Snow Leopard: panel radius 8px, field radius 6px, checkbox 4px; capsule buttons remain
   capsules.
