@@ -9,7 +9,16 @@ const pkgDir = join(root, "packages/oseras");
 const dist = join(pkgDir, "dist");
 const pkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
 
-const THEMES = ["modern-tactile", "windows-95", "macos-platinum", "macos-aqua"];
+const THEMES = [
+  "modern-tactile",
+  "windows-3.1",
+  "windows-95",
+  "windows-98",
+  "windows-2000",
+  "windows-xp",
+  "macos-platinum",
+  "macos-aqua",
+];
 const ENHANCEMENTS = [
   "hover",
   "focus",
@@ -190,7 +199,11 @@ test("global resets are opt-in and never style bare HTML elements", () => {
 
 test("the historical themes document their reference and provenance in source", () => {
   const expectations = {
+    "windows-3.1": ["Windows 3.1", "docs/design-references/windows-3.1.md"],
     "windows-95": ["Windows 95", "docs/design-references/windows-95.md"],
+    "windows-98": ["Windows 98", "docs/design-references/windows-98.md"],
+    "windows-2000": ["Windows 2000", "docs/design-references/windows-2000.md"],
+    "windows-xp": ["Windows XP", "docs/design-references/windows-xp.md"],
     "macos-platinum": ["Mac OS 9", "docs/design-references/macos-platinum.md"],
     "macos-aqua": ["Mac OS X", "docs/design-references/macos-aqua.md"],
   };

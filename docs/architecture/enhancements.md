@@ -86,8 +86,14 @@ remain part of the identity; only tokens change.
 Only where period geometry is square or nearly square:
 
 - Generic radius defaults: `--os-radius: 6px`, `--os-radius-field: 5px`.
+- Windows 3.1: 3px radius on buttons, fields, textarea, select, surfaces and slider thumbs;
+  2px checkbox; pill switch with round knob.
 - Windows 95: 4px radius on buttons, fields, textarea, select, surfaces; 3px on checkbox; pill
   switches; 4px slider thumb.
+- Windows 98 and Windows 2000 / Me: 4px radius on controls and surfaces, 3px checkbox, pill
+  switches, 4px slider thumb.
+- Windows XP: 5px radius on controls, fields and slider thumbs; 6px elevated panels and generic
+  radius tokens; 3px checkbox; switches stay pill-shaped.
 - Platinum: `--os-radius-control: 9px`, `--os-radius: 6px`, `--os-radius-field: 5px`.
 - Aqua: field radius 7px and generic radius 8px; capsule buttons remain capsules.
 - Modern Tactile: generic radius tokens shift slightly, button/field radii follow their tokens.

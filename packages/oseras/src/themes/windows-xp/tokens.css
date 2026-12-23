@@ -1,0 +1,101 @@
+/*
+ * Windows XP theme — tokens (layer: os.tokens).
+ *
+ * Reference: Microsoft Windows XP (2001–2006) default "Luna" visual style
+ * (blue), before Windows Vista's Aero. Tahoma 8pt/11px UI text, beige
+ * dialog chrome (#ece9d8), rounded 3px controls, gradient push buttons with
+ * orange hover glow and blue focus/default glow, and #789dbc field borders.
+ * See docs/design-references/windows-xp.md.
+ */
+
+:root[data-os-theme="windows-xp"],
+[data-os-theme="windows-xp"] {
+  color-scheme: light;
+
+  --os-font-family: Tahoma, "Trebuchet MS", Geneva, Verdana, sans-serif;
+  --os-font-mono: "Lucida Console", "Courier New", monospace;
+  --os-font-size: 11px;
+  --os-font-size-small: 11px;
+  --os-line-height: 1.4;
+  --os-font-weight-label: 400;
+
+  --os-color-canvas: #3a6ea5;
+  --os-color-surface: #ece9d8;
+  --os-color-raised: #f7f5ec;
+  --os-color-raised-hover: #fffdf6;
+  --os-color-recessed: #dcd8c8;
+  --os-color-field: #fff;
+  --os-color-field-hover: #f7fbff;
+  --os-color-field-readonly: #f4f1e8;
+  --os-color-field-disabled: #ece9d8;
+
+  --os-color-text: #000;
+  --os-color-text-muted: #4a463f;
+  --os-color-text-disabled: #9a968c;
+  --os-color-text-placeholder: #75726a;
+
+  --os-color-accent: #1c5bbf;
+  --os-color-accent-strong: #114b9f;
+  --os-color-accent-text: #fff;
+  --os-color-accent-soft: #dbe8fa;
+  --os-color-danger: #b52a20;
+  --os-color-danger-soft: #fdecea;
+  --os-color-selection-bg: #316ac5;
+  --os-color-selection-text: #fff;
+
+  --os-hover-filter: brightness(1.03);
+
+  /* Windows XP Luna palette and control faces */
+  --xp-beige: #ece9d8;
+  --xp-ink: #003c74;
+  --xp-field-border: #789dbc;
+  --xp-field-focus: #3c7fb1;
+  --xp-error: #b52a20;
+  --xp-button-face: linear-gradient(180deg, #fff 0%, #ecebe5 86%, #d8d0c4 100%);
+  --xp-button-face-active: linear-gradient(
+    180deg,
+    #cdcac3 0%,
+    #e3e3db 8%,
+    #e5e5de 94%,
+    #f2f2f1 100%
+  );
+  --xp-button-face-disabled: linear-gradient(180deg, #f7f6f1 0%, #e9e6dc 100%);
+  --xp-danger-face: linear-gradient(180deg, #d05347 0%, #a93227 60%, #8f2118 100%);
+  --xp-danger-face-active: linear-gradient(180deg, #7e1c14 0%, #a02b21 100%);
+  --xp-orange-glow:
+    inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761, inset 2px -2px #e5a01a;
+  --xp-blue-glow:
+    inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px #bcd4f6, inset 1px -1px #89ade4,
+    inset 2px -2px #89ade4;
+
+  --os-border-width: 1px;
+  --os-edge-light: #fff;
+  --os-edge-mid: #789dbc;
+  --os-edge-dark: #003c74;
+  --os-edge-strong: #003c74;
+
+  --os-shadow-raised: 0 1px 2px rgb(0 0 0 / 16%), inset 0 1px 0 #fff;
+  --os-shadow-control: var(--os-shadow-raised);
+  --os-shadow-control-active: inset 0 1px 2px rgb(0 0 0 / 22%);
+  --os-shadow-recessed: inset 0 1px 2px rgb(0 0 0 / 16%);
+  --os-shadow-field: inset 0 1px 2px rgb(0 0 0 / 14%);
+  --os-shadow-overlay: 0 4px 12px rgb(0 0 0 / 22%), 0 1px 2px rgb(0 0 0 / 18%);
+
+  --os-radius: 4px;
+  --os-radius-small: 2px;
+  --os-radius-field: 2px;
+  --os-radius-control: 3px;
+  --os-radius-pill: 999px;
+
+  --os-control-height: 23px;
+  --os-control-padding-x: 12px;
+  --os-control-padding-y: 3px;
+  --os-control-font-size: 11px;
+  --os-control-gap: 4px;
+
+  --os-focus-ring-width: 2px;
+  --os-focus-ring-color: #2c6da8;
+  --os-focus-ring-offset: 1px;
+
+  --os-transition-duration: 100ms;
+}

@@ -1,0 +1,492 @@
+/*
+ * Windows XP theme — component skin (layer: os.theme).
+ *
+ * Scoped by [data-os-theme="windows-xp"]. Luna controls: beige chrome,
+ * rounded gradient push buttons with orange hover and blue focus/default
+ * glows, white fields with #789dbc borders, and Tahoma 11px typography.
+ */
+
+[data-os-theme="windows-xp"] .os-field {
+  gap: 4px;
+}
+
+[data-os-theme="windows-xp"] .os-help {
+  color: var(--os-color-text-muted);
+}
+
+[data-os-theme="windows-xp"] .os-error {
+  color: var(--xp-error);
+  font-weight: 700;
+}
+
+[data-os-theme="windows-xp"] :is(.os-legend, .os-choice-group > legend) {
+  font-weight: 700;
+}
+
+/* Primitives -------------------------------------------------------------- */
+
+[data-os-theme="windows-xp"] .os-raised {
+  background: var(--os-color-raised);
+  border: 1px solid var(--os-edge-mid);
+  border-radius: var(--os-radius);
+  box-shadow: var(--os-shadow-raised);
+}
+
+[data-os-theme="windows-xp"] .os-recessed {
+  background: var(--os-color-recessed);
+  border: 1px solid #b8b3a4;
+  border-radius: var(--os-radius);
+  box-shadow: var(--os-shadow-recessed);
+}
+
+[data-os-theme="windows-xp"] .os-well {
+  background: var(--os-color-field);
+  border: 1px solid var(--xp-field-border);
+  border-radius: var(--os-radius-field);
+  box-shadow: var(--os-shadow-field);
+}
+
+[data-os-theme="windows-xp"] .os-elevated {
+  background: #fffdf7;
+  border: 1px solid var(--xp-field-border);
+  border-radius: var(--os-radius);
+  box-shadow: var(--os-shadow-overlay);
+}
+
+[data-os-theme="windows-xp"] .os-divider {
+  height: 0;
+  margin-block: 0.75rem;
+  border: 0;
+  border-top: 1px solid #b9b5aa;
+  box-shadow: 0 1px 0 #fff;
+}
+
+[data-os-theme="windows-xp"] .os-divider--vertical {
+  width: 0;
+  height: auto;
+  margin-block: 0;
+  margin-inline: 0.75rem;
+  border-top: 0;
+  border-left: 1px solid #b9b5aa;
+  box-shadow: 1px 0 0 #fff;
+}
+
+/* Buttons ----------------------------------------------------------------- */
+
+[data-os-theme="windows-xp"] .os-button {
+  min-height: 23px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #000;
+  background: var(--xp-button-face);
+  border: 1px solid var(--xp-ink);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+[data-os-theme="windows-xp"] .os-button:active:not(:disabled),
+[data-os-theme="windows-xp"] .os-button.os-is-active,
+[data-os-theme="windows-xp"] .os-button[aria-pressed="true"]:not(:disabled) {
+  background: var(--xp-button-face-active);
+  box-shadow: none;
+}
+
+[data-os-theme="windows-xp"] .os-button:disabled,
+[data-os-theme="windows-xp"] .os-button[aria-disabled="true"] {
+  color: var(--os-color-text-disabled);
+  background: var(--xp-button-face-disabled);
+  border-color: #b9b5aa;
+  box-shadow: none;
+}
+
+/* Windows XP's period-native hover glow (also previewable with .os-is-hover) */
+[data-os-theme="windows-xp"]
+  .os-button:not(:disabled, [aria-disabled="true"]):is(:hover, .os-is-hover) {
+  box-shadow: var(--xp-orange-glow);
+}
+
+[data-os-theme="windows-xp"] .os-button:focus-visible {
+  outline: 2px solid rgb(60 127 177 / 55%);
+  outline-offset: 1px;
+  box-shadow: var(--xp-blue-glow);
+}
+
+[data-os-theme="windows-xp"] .os-button--primary {
+  color: #000;
+  background: var(--xp-button-face);
+  border-color: var(--xp-ink);
+  box-shadow: var(--xp-blue-glow);
+}
+
+[data-os-theme="windows-xp"] .os-button--primary:active:not(:disabled),
+[data-os-theme="windows-xp"] .os-button--primary.os-is-active {
+  background: var(--xp-button-face-active);
+  box-shadow: var(--xp-blue-glow);
+}
+
+[data-os-theme="windows-xp"] .os-button--primary:disabled {
+  color: var(--os-color-text-disabled);
+  background: var(--xp-button-face-disabled);
+  border-color: #b9b5aa;
+  box-shadow: none;
+}
+
+[data-os-theme="windows-xp"] .os-button--secondary {
+  color: #000;
+  background: var(--xp-button-face);
+  border-color: var(--xp-ink);
+}
+
+[data-os-theme="windows-xp"] .os-button--secondary:active:not(:disabled) {
+  background: var(--xp-button-face-active);
+}
+
+[data-os-theme="windows-xp"] .os-button--danger {
+  color: #fff;
+  font-weight: 600;
+  background: var(--xp-danger-face);
+  border-color: #661710;
+}
+
+[data-os-theme="windows-xp"] .os-button--danger:active:not(:disabled) {
+  background: var(--xp-danger-face-active);
+}
+
+[data-os-theme="windows-xp"] .os-button--danger:disabled {
+  color: var(--os-color-text-disabled);
+  background: var(--xp-button-face-disabled);
+  border-color: #b9b5aa;
+}
+
+[data-os-theme="windows-xp"] .os-button--ghost {
+  color: #003c9e;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+[data-os-theme="windows-xp"] .os-button--ghost:active:not(:disabled),
+[data-os-theme="windows-xp"] .os-button--ghost.os-is-active {
+  background: rgb(255 255 255 / 50%);
+  border-color: #b9b5aa;
+}
+
+[data-os-theme="windows-xp"] .os-button--small {
+  min-height: 20px;
+  padding: 2px 8px;
+}
+
+[data-os-theme="windows-xp"] .os-button--large {
+  min-height: 29px;
+  padding: 6px 16px;
+  font-size: 12px;
+}
+
+[data-os-theme="windows-xp"] .os-button--icon {
+  width: 25px;
+  padding: 0;
+}
+
+/* Fields ------------------------------------------------------------------ */
+
+[data-os-theme="windows-xp"] :is(.os-input, .os-textarea, .os-select) {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #000;
+  background-color: var(--os-color-field);
+  border: 1px solid var(--xp-field-border);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 14%);
+}
+
+[data-os-theme="windows-xp"] .os-input {
+  height: 21px;
+  padding: 2px 4px;
+}
+
+[data-os-theme="windows-xp"] .os-textarea {
+  min-height: 4.75rem;
+  padding: 3px 5px;
+  line-height: 1.45;
+}
+
+[data-os-theme="windows-xp"] .os-select {
+  height: 21px;
+  padding: 2px 26px 2px 4px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%23003c74' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fff 0%, #ecebe5 55%, #d8d0c4 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position:
+    right 7px center,
+    right center;
+  background-size:
+    7px 4px,
+    20px 100%;
+}
+
+[data-os-theme="windows-xp"] :is(.os-input, .os-textarea, .os-select):focus-visible {
+  outline: 2px solid rgb(60 127 177 / 45%);
+  outline-offset: 0;
+  border-color: var(--xp-field-focus);
+  box-shadow: inset 0 0 0 1px rgb(60 127 177 / 20%);
+}
+
+[data-os-theme="windows-xp"] :is(.os-input, .os-textarea, .os-select):disabled {
+  color: var(--os-color-text-disabled);
+  background-color: var(--os-color-field-disabled);
+  border-color: #c9c5b8;
+  box-shadow: none;
+}
+
+[data-os-theme="windows-xp"] :is(.os-input, .os-textarea)[readonly]:not(:disabled) {
+  color: #000;
+  background-color: var(--os-color-field-readonly);
+  border-color: #b9b5aa;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+[data-os-theme="windows-xp"]
+  :is(
+    .os-input--invalid,
+    .os-textarea--invalid,
+    .os-select--invalid,
+    .os-input[aria-invalid="true"],
+    .os-textarea[aria-invalid="true"],
+    .os-select[aria-invalid="true"]
+  ) {
+  background-color: var(--os-color-danger-soft);
+  border-color: var(--xp-error);
+  box-shadow: inset 0 1px 2px rgb(181 42 32 / 20%);
+}
+
+[data-os-theme="windows-xp"]
+  :is(
+    .os-input--invalid,
+    .os-textarea--invalid,
+    .os-select--invalid,
+    .os-input[aria-invalid="true"],
+    .os-textarea[aria-invalid="true"],
+    .os-select[aria-invalid="true"]
+  ):focus-visible {
+  border-color: var(--xp-error);
+  outline-color: rgb(181 42 32 / 40%);
+}
+
+[data-os-theme="windows-xp"] .os-input--search {
+  padding-inline-start: 23px;
+  background-position: 6px center;
+  background-size: 12px;
+}
+
+[data-os-theme="windows-xp"] .os-input-affix {
+  inset-inline-start: 6px;
+  color: #4a6f8f;
+}
+
+[data-os-theme="windows-xp"] .os-input-affix + .os-input {
+  padding-inline-start: 24px;
+}
+
+[data-os-theme="windows-xp"] .os-select:disabled {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath fill='%239a968c' d='M0 0h8L4 4.5z'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #f7f6f1 0%, #e9e6dc 100%);
+}
+
+[data-os-theme="windows-xp"] .os-input--number {
+  width: 6.5rem;
+}
+
+[data-os-theme="windows-xp"] .os-input--date {
+  width: auto;
+  min-width: 10rem;
+}
+
+/* Checkbox & radio -------------------------------------------------------- */
+
+[data-os-theme="windows-xp"] .os-choice {
+  gap: 5px;
+  min-height: 20px;
+  font-size: 11px;
+}
+
+[data-os-theme="windows-xp"] .os-checkbox,
+[data-os-theme="windows-xp"] .os-radio {
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(180deg, #fff 0%, #f1efe7 100%);
+  border: 1px solid var(--xp-field-border);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 10%);
+}
+
+[data-os-theme="windows-xp"] .os-checkbox:checked,
+[data-os-theme="windows-xp"] .os-checkbox:indeterminate {
+  background-color: #fff;
+  border-color: var(--xp-field-focus);
+  box-shadow: inset 0 1px 2px rgb(60 127 177 / 20%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%231c5bbf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 11px;
+}
+
+[data-os-theme="windows-xp"] .os-checkbox:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%231c5bbf' stroke-width='2' stroke-linecap='round' d='M3 6.5h7'/%3E%3C/svg%3E");
+}
+
+[data-os-theme="windows-xp"] .os-radio {
+  border-radius: 50%;
+}
+
+[data-os-theme="windows-xp"] .os-radio:checked {
+  border-color: var(--xp-field-focus);
+  box-shadow: inset 0 1px 2px rgb(60 127 177 / 18%);
+  background:
+    radial-gradient(circle at center, #1c5bbf 0 2.4px, transparent 2.9px),
+    linear-gradient(180deg, #fff 0%, #f1efe7 100%);
+}
+
+[data-os-theme="windows-xp"] :is(.os-checkbox, .os-radio):disabled {
+  background: var(--os-color-field-disabled);
+  border-color: #b9b5aa;
+  box-shadow: none;
+  opacity: 1;
+}
+
+[data-os-theme="windows-xp"] .os-checkbox:checked:disabled {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath fill='none' stroke='%239a968c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M2.4 6.7 5.2 9.4 10.6 3.2'/%3E%3C/svg%3E");
+}
+
+[data-os-theme="windows-xp"] .os-radio:checked:disabled {
+  background:
+    radial-gradient(circle at center, #9a968c 0 2.4px, transparent 2.9px),
+    var(--os-color-field-disabled);
+}
+
+[data-os-theme="windows-xp"] .os-choice:has(:disabled) {
+  color: var(--os-color-text-disabled);
+}
+
+/* Switch (library extension in Luna's visual vocabulary) ------------------- */
+
+[data-os-theme="windows-xp"] .os-switch {
+  width: 40px;
+  height: 21px;
+  background: linear-gradient(180deg, #d7d3c6 0%, #f0eee4 100%);
+  border: 1px solid #7c9bb8;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 22%);
+}
+
+[data-os-theme="windows-xp"] .os-switch::before {
+  inset-block: 1px;
+  inset-inline-start: 1px;
+  width: 17px;
+  height: 17px;
+  background: linear-gradient(180deg, #fff 0%, #e5e1d4 55%, #faf8f0 100%);
+  border: 1px solid #6f8fae;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+}
+
+[data-os-theme="windows-xp"] .os-switch:checked {
+  background: linear-gradient(180deg, #74bdf7 0%, #2e80e3 50%, #1b5fc2 100%);
+  border-color: #1c5bbf;
+}
+
+[data-os-theme="windows-xp"] .os-switch:checked::before {
+  inset-inline-start: calc(100% - 18px);
+  border-color: #1c5bbf;
+}
+
+[data-os-theme="windows-xp"] .os-switch:disabled {
+  opacity: 0.55;
+}
+
+/* Range ------------------------------------------------------------------- */
+
+[data-os-theme="windows-xp"] .os-range {
+  height: 20px;
+}
+
+[data-os-theme="windows-xp"] .os-range::-webkit-slider-runnable-track,
+[data-os-theme="windows-xp"] .os-range::-moz-range-track {
+  height: 4px;
+  background: linear-gradient(180deg, #d5d1c4 0%, #eeece3 100%);
+  border: 1px solid #8c9baa;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 20%);
+}
+
+[data-os-theme="windows-xp"] .os-range::-webkit-slider-thumb {
+  width: 13px;
+  height: 19px;
+  margin-top: -8px;
+  background: linear-gradient(180deg, #8fc8fb 0%, #3f8fea 45%, #1c5bbf 100%);
+  border: 1px solid #1c5bbf;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%),
+    0 1px 1px rgb(0 0 0 / 25%);
+}
+
+[data-os-theme="windows-xp"] .os-range::-moz-range-thumb {
+  width: 13px;
+  height: 19px;
+  background: linear-gradient(180deg, #8fc8fb 0%, #3f8fea 45%, #1c5bbf 100%);
+  border: 1px solid #1c5bbf;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%),
+    0 1px 1px rgb(0 0 0 / 25%);
+}
+
+[data-os-theme="windows-xp"] .os-range:disabled {
+  opacity: 0.55;
+}
+
+/* File -------------------------------------------------------------------- */
+
+[data-os-theme="windows-xp"] .os-file {
+  font-size: 11px;
+  color: #000;
+}
+
+[data-os-theme="windows-xp"] .os-file::file-selector-button {
+  min-height: 23px;
+  margin-inline-end: 8px;
+  padding: 3px 12px;
+  font-family: var(--os-font-family);
+  font-size: 11px;
+  font-weight: 400;
+  color: #000;
+  background: var(--xp-button-face);
+  border: 1px solid var(--xp-ink);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+[data-os-theme="windows-xp"]
+  .os-file:not(:disabled):is(:hover, .os-is-hover)::file-selector-button {
+  box-shadow: var(--xp-orange-glow);
+}
+
+[data-os-theme="windows-xp"] .os-file::file-selector-button:active {
+  background: var(--xp-button-face-active);
+  box-shadow: none;
+}
+
+[data-os-theme="windows-xp"] .os-file:disabled {
+  color: var(--os-color-text-disabled);
+  opacity: 1;
+}
+
+[data-os-theme="windows-xp"] .os-file:disabled::file-selector-button {
+  color: var(--os-color-text-disabled);
+  background: var(--xp-button-face-disabled);
+  border-color: #b9b5aa;
+}

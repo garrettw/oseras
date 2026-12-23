@@ -7,7 +7,10 @@ export default {
       "^(os|pg|is)-[a-z0-9]+(?:[-_]{1,2}[a-z0-9]+)*$",
       { message: "Class names must use the os-, pg-, or is- prefix." },
     ],
-    "custom-property-pattern": ["^(os|win|mac|macos|aqua|pg)-[a-z0-9]+(?:-[a-z0-9]+)*$", {}],
+    "custom-property-pattern": [
+      "^(os|win|win31|win98|win2k|mac|macos|aqua|xp|pg)-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      {},
+    ],
     "custom-property-empty-line-before": null,
     "declaration-empty-line-before": null,
     "no-descending-specificity": null,

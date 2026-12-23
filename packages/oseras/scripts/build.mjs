@@ -43,10 +43,38 @@ const THEMES = [
     ],
   },
   {
+    name: "windows-3.1",
+    fragments: [
+      src("themes/windows-3.1/tokens.css", "os.tokens"),
+      src("themes/windows-3.1/components.css", "os.theme"),
+    ],
+  },
+  {
     name: "windows-95",
     fragments: [
       src("themes/windows-95/tokens.css", "os.tokens"),
       src("themes/windows-95/components.css", "os.theme"),
+    ],
+  },
+  {
+    name: "windows-98",
+    fragments: [
+      src("themes/windows-98/tokens.css", "os.tokens"),
+      src("themes/windows-98/components.css", "os.theme"),
+    ],
+  },
+  {
+    name: "windows-2000",
+    fragments: [
+      src("themes/windows-2000/tokens.css", "os.tokens"),
+      src("themes/windows-2000/components.css", "os.theme"),
+    ],
+  },
+  {
+    name: "windows-xp",
+    fragments: [
+      src("themes/windows-xp/tokens.css", "os.tokens"),
+      src("themes/windows-xp/components.css", "os.theme"),
     ],
   },
   {

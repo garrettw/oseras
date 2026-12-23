@@ -11,11 +11,39 @@ const themes = [
     ref: "Original contemporary system. No historical OS is being reproduced.",
   },
   {
+    id: "windows-3.1",
+    label: "Windows 3.1",
+    short: "System font · outlined bevels",
+    desc: "Square, black-outlined 1px bevels, white sunken fields, navy selection, and dense System-font control metrics from the 1992 Program Manager era.",
+    ref: "Reference: Microsoft Windows 3.1 (1992), Windows Default color scheme at 96 DPI.",
+  },
+  {
     id: "windows-95",
     label: "Windows 95",
     short: "3D gray · beveled",
     desc: "Classic raised and sunken bevels, gray faces, navy selection, dotted keyboard focus, and period control geometry.",
     ref: "Reference: Microsoft Windows 95 RTM (1995), 3D gray scheme at 96 DPI.",
+  },
+  {
+    id: "windows-98",
+    label: "Windows 98",
+    short: "Windows Standard · 3D gray",
+    desc: "The refined 1998 standard: pure-black bevel shadows, 2px 3D controls, etched disabled labels and period MS Sans Serif metrics.",
+    ref: "Reference: Microsoft Windows 98 / Windows 98 SE (1998–1999), Windows Standard scheme.",
+  },
+  {
+    id: "windows-2000",
+    label: "Windows 2000 / Me",
+    short: "Warm stone · late-classic 3D",
+    desc: "A warmer #d4d0c8 face, softer #404040 bevels, Tahoma 11px UI text and deep navy focus from the late-classic Windows era shared by 2000 and Me.",
+    ref: "Reference: Windows 2000 (2000) Windows Standard and Windows Millennium Edition (2000) default appearance.",
+  },
+  {
+    id: "windows-xp",
+    label: "Windows XP",
+    short: "Luna · gradients & glow",
+    desc: "Beige Luna chrome, rounded gradient push buttons with period-native orange hover and blue default glow, blue-bordered white fields and Tahoma text.",
+    ref: "Reference: Microsoft Windows XP (2001–2006), default Luna (blue) visual style, before Windows Vista Aero.",
   },
   {
     id: "macos-platinum",
@@ -179,7 +207,7 @@ const primitiveCode = `
                 data-theme-ref={theme.ref}
                 aria-pressed={index === 0 ? "true" : "false"}
               >
-                <span class={`pg-theme__swatch pg-theme__swatch--${theme.id}`} aria-hidden="true" />
+                <span class={`pg-theme__swatch pg-theme__swatch--${theme.id.replaceAll(".", "-")}`} aria-hidden="true" />
                 <span class="pg-theme__text">
                   <span class="pg-theme__label">{theme.label}</span>
                   <span class="pg-theme__short">{theme.short}</span>
@@ -554,7 +582,7 @@ const primitiveCode = `
           <Example
             id="states"
             title="State matrix"
-            description="Controlled state examples. Hover and focus previews use the opt-in .os-is-hover and .os-is-focus hooks; hover requires the hover enhancement to be enabled."
+            description="Controlled state examples. Hover, focus and active previews use the opt-in .os-is-hover, .os-is-focus and .os-is-active hooks. Hover requires the hover enhancement, except in Windows XP where the period-native hover is part of the faithful theme."
           >
             <div class="pg-table-wrap">
               <table class="pg-state-table">

@@ -110,3 +110,341 @@
   --os-radius-field: 7px;
   --os-radius: 8px;
 }
+
+/* Windows 3.1: squared black-outlined controls gain gentle corners */
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-3.1"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-3.1"]
+  )
+  :is(
+    .os-button,
+    .os-input,
+    .os-textarea,
+    .os-select,
+    .os-raised,
+    .os-recessed,
+    .os-well,
+    .os-elevated,
+    .os-file::file-selector-button
+  ) {
+  border-radius: 3px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-3.1"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-3.1"]
+  )
+  :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
+  border-radius: 2px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-3.1"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-3.1"]
+  )
+  .os-switch {
+  border-radius: 999px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-3.1"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-3.1"]
+  )
+  .os-switch::before {
+  border-radius: 50%;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-3.1"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-3.1"]
+  )
+  .os-range::-webkit-slider-thumb {
+  border-radius: 3px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-3.1"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-3.1"]
+  )
+  .os-range::-moz-range-thumb {
+  border-radius: 3px;
+}
+
+/* Windows 98: softly rounded 3D controls */
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-98"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-98"]
+  )
+  :is(
+    .os-button,
+    .os-input,
+    .os-textarea,
+    .os-select,
+    .os-raised,
+    .os-recessed,
+    .os-well,
+    .os-elevated,
+    .os-file::file-selector-button
+  ) {
+  border-radius: 4px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-98"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-98"]
+  )
+  :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
+  border-radius: 3px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-98"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-98"]
+  )
+  .os-switch {
+  border-radius: 999px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-98"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-98"]
+  )
+  .os-switch::before {
+  border-radius: 50%;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-98"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-98"]
+  )
+  .os-range::-webkit-slider-thumb {
+  border-radius: 4px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-98"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-98"]
+  )
+  .os-range::-moz-range-thumb {
+  border-radius: 4px;
+}
+
+/* Windows 2000 / Me: softened late-classic corners */
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-2000"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-2000"]
+  )
+  :is(
+    .os-button,
+    .os-input,
+    .os-textarea,
+    .os-select,
+    .os-raised,
+    .os-recessed,
+    .os-well,
+    .os-elevated,
+    .os-file::file-selector-button
+  ) {
+  border-radius: 4px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-2000"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-2000"]
+  )
+  :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
+  border-radius: 3px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-2000"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-2000"]
+  )
+  .os-switch {
+  border-radius: 999px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-2000"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-2000"]
+  )
+  .os-switch::before {
+  border-radius: 50%;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-2000"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-2000"]
+  )
+  .os-range::-webkit-slider-thumb {
+  border-radius: 4px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-2000"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-2000"]
+  )
+  .os-range::-moz-range-thumb {
+  border-radius: 4px;
+}
+
+/* Windows XP: Luna controls start rounded; increase the corner softness */
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-xp"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-xp"]
+  )
+  :is(
+    .os-button,
+    .os-input,
+    .os-textarea,
+    .os-select,
+    .os-raised,
+    .os-recessed,
+    .os-well,
+    .os-elevated,
+    .os-file::file-selector-button
+  ) {
+  border-radius: 5px;
+}
+
+:is(
+  :is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="windows-xp"],
+  :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    [data-os-theme="windows-xp"]
+) {
+  --os-radius: 6px;
+  --os-radius-small: 4px;
+  --os-radius-field: 5px;
+  --os-radius-control: 5px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-xp"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-xp"]
+  )
+  .os-elevated {
+  border-radius: 6px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-xp"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-xp"]
+  )
+  :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
+  border-radius: 3px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-xp"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-xp"]
+  )
+  .os-range::-webkit-slider-thumb {
+  border-radius: 5px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="windows-xp"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="windows-xp"]
+  )
+  .os-range::-moz-range-thumb {
+  border-radius: 5px;
+}

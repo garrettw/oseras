@@ -316,6 +316,14 @@
     0 1px 2px rgb(0 0 0 / 18%);
 }
 
+.pg-theme__swatch--windows-3-1 {
+  background: #c0c0c0;
+  border: 1px solid #000;
+  box-shadow:
+    inset 1px 1px #fff,
+    inset -1px -1px #808080;
+}
+
 .pg-theme__swatch--windows-95 {
   background: #c0c0c0;
   box-shadow:
@@ -323,6 +331,31 @@
     inset 1px 1px #fff,
     inset -2px -2px #808080,
     inset 2px 2px #dfdfdf;
+}
+
+.pg-theme__swatch--windows-98 {
+  background: #c0c0c0;
+  box-shadow:
+    inset -1px -1px #000,
+    inset 1px 1px #fff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf;
+}
+
+.pg-theme__swatch--windows-2000 {
+  background: #d4d0c8;
+  box-shadow:
+    inset -1px -1px #404040,
+    inset 1px 1px #fff,
+    inset -2px -2px #808080,
+    inset 2px 2px #f4f2ed;
+}
+
+.pg-theme__swatch--windows-xp {
+  background: linear-gradient(180deg, #fff 0%, #ecebe5 86%, #d8d0c4 100%);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #bcd4f6;
 }
 
 .pg-theme__swatch--macos-platinum {

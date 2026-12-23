@@ -1,0 +1,86 @@
+/*
+ * Windows 3.1 theme — tokens (layer: os.tokens).
+ *
+ * Reference: Microsoft Windows 3.1 (1992; also Windows for Workgroups 3.11),
+ * default "Windows Default" color scheme at 96 DPI: System bitmap UI font,
+ * 1px black-outlined bevels, square geometry, white edit fields and navy
+ * selection. See docs/design-references/windows-3.1.md.
+ */
+
+:root[data-os-theme="windows-3.1"],
+[data-os-theme="windows-3.1"] {
+  color-scheme: light;
+
+  --os-font-family: "System", "MS Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
+  --os-font-mono: "Courier New", Courier, monospace;
+  --os-font-size: 11px;
+  --os-font-size-small: 11px;
+  --os-line-height: 1.35;
+  --os-font-weight-label: 600;
+
+  --os-color-canvas: #008080;
+  --os-color-surface: #c0c0c0;
+  --os-color-raised: #c0c0c0;
+  --os-color-raised-hover: #c0c0c0;
+  --os-color-recessed: #c0c0c0;
+  --os-color-field: #fff;
+  --os-color-field-hover: #f0f5fc;
+  --os-color-field-readonly: #c0c0c0;
+  --os-color-field-disabled: #c0c0c0;
+
+  --os-color-text: #000;
+  --os-color-text-muted: #303030;
+  --os-color-text-disabled: #808080;
+  --os-color-text-placeholder: #6f6f6f;
+
+  --os-color-accent: #000080;
+  --os-color-accent-strong: #000080;
+  --os-color-accent-text: #fff;
+  --os-color-accent-soft: #c0c0c0;
+  --os-color-danger: #800000;
+  --os-color-danger-soft: #fff;
+  --os-color-selection-bg: #000080;
+  --os-color-selection-text: #fff;
+
+  --os-hover-filter: brightness(1.03);
+
+  /* Windows 3.1 system palette */
+  --win31-face: #c0c0c0;
+  --win31-frame: #000;
+  --win31-light: #fff;
+  --win31-shadow: #808080;
+  --win31-error: #800000;
+
+  --os-border-width: 1px;
+  --os-edge-light: #fff;
+  --os-edge-mid: #808080;
+  --os-edge-dark: #000;
+  --os-edge-strong: #000;
+
+  --os-shadow-raised: inset 1px 1px var(--win31-light), inset -1px -1px var(--win31-shadow);
+  --os-shadow-raised-pressed: inset 1px 1px var(--win31-shadow), inset -1px -1px var(--win31-light);
+  --os-shadow-sunken: inset 1px 1px var(--win31-shadow), inset -1px -1px var(--win31-light);
+  --os-shadow-control: var(--os-shadow-raised);
+  --os-shadow-control-active: var(--os-shadow-raised-pressed);
+  --os-shadow-recessed: var(--os-shadow-sunken);
+  --os-shadow-field: var(--os-shadow-sunken);
+  --os-shadow-overlay: 2px 2px 0 rgb(0 0 0 / 45%);
+
+  --os-radius: 0px;
+  --os-radius-small: 0px;
+  --os-radius-field: 0px;
+  --os-radius-control: 0px;
+  --os-radius-pill: 0px;
+
+  --os-control-height: 23px;
+  --os-control-padding-x: 12px;
+  --os-control-padding-y: 3px;
+  --os-control-font-size: 11px;
+  --os-control-gap: 4px;
+
+  --os-focus-ring-width: 1px;
+  --os-focus-ring-color: #000;
+  --os-focus-ring-offset: 2px;
+
+  --os-transition-duration: 0ms;
+}

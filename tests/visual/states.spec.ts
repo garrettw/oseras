@@ -1,6 +1,15 @@
 import { expect, test } from "@playwright/test";
 
-const THEMES = ["modern-tactile", "windows-95", "macos-platinum", "macos-aqua"] as const;
+const THEMES = [
+  "modern-tactile",
+  "windows-3.1",
+  "windows-95",
+  "windows-98",
+  "windows-2000",
+  "windows-xp",
+  "macos-platinum",
+  "macos-aqua",
+] as const;
 
 /*
  * Visual fixtures use the same static HTML board for every theme. Captures
