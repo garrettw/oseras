@@ -91,6 +91,20 @@ const THEMES = [
       src("themes/macos-aqua/components.css", "os.theme"),
     ],
   },
+  {
+    name: "macos-snow-leopard",
+    fragments: [
+      src("themes/macos-snow-leopard/tokens.css", "os.tokens"),
+      src("themes/macos-snow-leopard/components.css", "os.theme"),
+    ],
+  },
+  {
+    name: "macos-lion",
+    fragments: [
+      src("themes/macos-lion/tokens.css", "os.tokens"),
+      src("themes/macos-lion/components.css", "os.theme"),
+    ],
+  },
 ];
 
 const ENHANCEMENTS = [

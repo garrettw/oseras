@@ -9,6 +9,8 @@ const THEMES = [
   "windows-xp",
   "macos-platinum",
   "macos-aqua",
+  "macos-snow-leopard",
+  "macos-lion",
 ] as const;
 
 /*

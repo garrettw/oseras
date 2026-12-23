@@ -1,0 +1,99 @@
+/*
+ * Mac OS X Lion theme — tokens (layer: os.tokens).
+ *
+ * Reference: Apple Mac OS X 10.7 Lion (2011), the iOS-influenced "back to
+ * the Mac" release. Aqua's bulbous capsules and sharp gloss give way to
+ * squarer rounded-rectangle push buttons, flatter cooler gray chrome,
+ * subtler gradients and sturdier control borders, while Lucida Grande 13px
+ * UI text and blue focus halos remain.
+ * See docs/design-references/macos-lion.md.
+ */
+
+:root[data-os-theme="macos-lion"],
+[data-os-theme="macos-lion"] {
+  color-scheme: light;
+
+  --os-font-family: "Lucida Grande", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --os-font-mono: Menlo, Monaco, "Courier New", monospace;
+  --os-font-size: 13px;
+  --os-font-size-small: 11px;
+  --os-line-height: 1.4;
+  --os-font-weight-label: 400;
+
+  --os-color-canvas: #5f6c7b;
+  --os-color-surface: #e9e9e9;
+  --os-color-raised: #f8f8f8;
+  --os-color-raised-hover: #fff;
+  --os-color-recessed: #d7d7d7;
+  --os-color-field: #fff;
+  --os-color-field-hover: #f7fbff;
+  --os-color-field-readonly: #efefef;
+  --os-color-field-disabled: #e4e4e4;
+
+  --os-color-text: #111;
+  --os-color-text-muted: #444;
+  --os-color-text-disabled: #8e8e8e;
+  --os-color-text-placeholder: #70757d;
+
+  --os-color-accent: #2b6fd0;
+  --os-color-accent-strong: #1c57ae;
+  --os-color-accent-text: #fff;
+  --os-color-accent-soft: #dbe7f8;
+  --os-color-danger: #b8281f;
+  --os-color-danger-soft: #fae7e5;
+  --os-color-selection-bg: #2b6fd0;
+  --os-color-selection-text: #fff;
+
+  --os-hover-filter: brightness(1.04);
+
+  /* Lion Aqua palette and control faces */
+  --lion-ink: #707070;
+  --lion-ink-strong: #585858;
+  --lion-soft-border: #b3b3b3;
+  --lion-blue-text: #1b5bb5;
+  --lion-button-face: linear-gradient(180deg, #fff 0%, #f4f4f4 50%, #dedede 100%);
+  --lion-button-face-active: linear-gradient(180deg, #cbcbcb 0%, #dedede 60%, #e9e9e9 100%);
+  --lion-button-face-disabled: linear-gradient(180deg, #f4f4f4 0%, #e8e8e8 100%);
+  --lion-blue-face: linear-gradient(180deg, #74b7f4 0%, #398ce6 48%, #1c68cd 100%);
+  --lion-blue-face-active: linear-gradient(180deg, #1859b5 0%, #2373ce 100%);
+  --lion-blue-face-disabled: linear-gradient(180deg, #b8cfe8 0%, #93b2d3 100%);
+  --lion-danger-face: linear-gradient(180deg, #e15d50 0%, #bd2a20 55%, #9f1e15 100%);
+  --lion-danger-face-active: linear-gradient(180deg, #871810 0%, #a9241a 100%);
+  --lion-focus-halo: rgb(45 125 224 / 62%);
+  --lion-field-focus: #3b8be8;
+  --lion-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2.6 7.3 5.6 10.2 11.4 3.7'/%3E%3C/svg%3E");
+  --lion-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2.6 7.3 5.6 10.2 11.4 3.7'/%3E%3C/svg%3E");
+  --lion-radio-dot: radial-gradient(circle at 50% 50%, #fff 0 2px, transparent 2.4px);
+
+  --os-border-width: 1px;
+  --os-edge-light: #fff;
+  --os-edge-mid: #9e9e9e;
+  --os-edge-dark: #676767;
+  --os-edge-strong: #4b4b4b;
+
+  --os-shadow-raised: inset 0 1px 0 rgb(255 255 255 / 92%), 0 1px 1px rgb(0 0 0 / 18%);
+  --os-shadow-control: var(--os-shadow-raised);
+  --os-shadow-control-active:
+    inset 0 1px 4px rgb(0 0 0 / 26%), inset 0 -1px 0 rgb(255 255 255 / 32%);
+  --os-shadow-recessed: inset 0 1px 2px rgb(0 0 0 / 22%);
+  --os-shadow-field: inset 0 1px 2px rgb(0 0 0 / 22%);
+  --os-shadow-overlay: 0 10px 28px rgb(0 0 0 / 34%), 0 1px 5px rgb(0 0 0 / 24%);
+
+  --os-radius: 5px;
+  --os-radius-small: 2px;
+  --os-radius-field: 3px;
+  --os-radius-control: 5px;
+  --os-radius-pill: 999px;
+
+  --os-control-height: 22px;
+  --os-control-padding-x: 14px;
+  --os-control-padding-y: 2px;
+  --os-control-font-size: 13px;
+  --os-control-gap: 6px;
+
+  --os-focus-ring-width: 2px;
+  --os-focus-ring-color: #2d7de0;
+  --os-focus-ring-offset: 2px;
+
+  --os-transition-duration: 110ms;
+}

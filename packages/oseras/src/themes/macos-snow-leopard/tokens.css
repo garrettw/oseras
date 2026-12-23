@@ -1,0 +1,115 @@
+/*
+ * Mac OS X Snow Leopard theme — tokens (layer: os.tokens).
+ *
+ * Reference: Apple Mac OS X 10.6 Snow Leopard (2009), the refined Aqua
+ * appearance after Leopard removed pinstripes from window chrome: light gray
+ * unified window surfaces, glossy white/blue capsule push buttons, Lucida
+ * Grande 13px UI text, blue focus halos, and soft window shadows.
+ * See docs/design-references/macos-snow-leopard.md.
+ */
+
+:root[data-os-theme="macos-snow-leopard"],
+[data-os-theme="macos-snow-leopard"] {
+  color-scheme: light;
+
+  --os-font-family:
+    "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --os-font-mono: Menlo, Monaco, "Courier New", monospace;
+  --os-font-size: 13px;
+  --os-font-size-small: 11px;
+  --os-line-height: 1.4;
+  --os-font-weight-label: 400;
+
+  --os-color-canvas: #7f95b2;
+  --os-color-surface: #e6e6e6;
+  --os-color-raised: #f5f5f5;
+  --os-color-raised-hover: #fcfcfc;
+  --os-color-recessed: #d5d5d5;
+  --os-color-field: #fff;
+  --os-color-field-hover: #f9fcff;
+  --os-color-field-readonly: #efefef;
+  --os-color-field-disabled: #e8e8e8;
+
+  --os-color-text: #1a1a1a;
+  --os-color-text-muted: #4b4b4b;
+  --os-color-text-disabled: #8b8b8b;
+  --os-color-text-placeholder: #767d87;
+
+  --os-color-accent: #2467c8;
+  --os-color-accent-strong: #1b52a6;
+  --os-color-accent-text: #fff;
+  --os-color-accent-soft: #dbe7f7;
+  --os-color-danger: #c02a20;
+  --os-color-danger-soft: #fbe8e6;
+  --os-color-selection-bg: #2f74d0;
+  --os-color-selection-text: #fff;
+
+  --os-hover-filter: brightness(1.04);
+
+  /* Snow Leopard Aqua refresh palette */
+  --sl-ink: #6d6d6d;
+  --sl-ink-strong: #525252;
+  --sl-soft-border: #b5b5b5;
+  --sl-blue-text: #1c5fb8;
+  --sl-white-face: linear-gradient(180deg, #fff 0%, #f9f9f9 47%, #e2e2e2 51%, #f6f6f6 100%);
+  --sl-white-face-active: linear-gradient(180deg, #c9c9c9 0%, #dadada 55%, #e8e8e8 100%);
+  --sl-white-face-disabled: linear-gradient(180deg, #f7f7f7 0%, #eaeaea 100%);
+  --sl-blue-face:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 78%) 0%,
+      rgb(255 255 255 / 34%) 44%,
+      rgb(255 255 255 / 0%) 45%
+    ),
+    linear-gradient(180deg, #7bc0f8 0%, #3d92ea 48%, #1c6ad4 50%, #2a86e8 100%);
+  --sl-blue-face-active: linear-gradient(180deg, #1a61c0 0%, #2a7fdb 100%);
+  --sl-blue-face-disabled: linear-gradient(180deg, #bfd5ec 0%, #9dbcdd 100%);
+  --sl-danger-face:
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 62%) 0%,
+      rgb(255 255 255 / 24%) 43%,
+      rgb(255 255 255 / 0%) 44%
+    ),
+    linear-gradient(180deg, #f2766a 0%, #de4437 48%, #bf261a 50%, #d63a2d 100%);
+  --sl-danger-face-active: linear-gradient(180deg, #9e1d14 0%, #c13125 100%);
+  --sl-focus-halo: rgb(64 156 255 / 75%);
+  --sl-field-focus: #4a96ec;
+  --sl-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2.6 7.3 5.6 10.2 11.4 3.7'/%3E%3C/svg%3E");
+  --sl-check-disabled: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2.6 7.3 5.6 10.2 11.4 3.7'/%3E%3C/svg%3E");
+  --sl-radio-dot: radial-gradient(circle at 50% 50%, #fff 0 2px, transparent 2.4px);
+
+  --os-border-width: 1px;
+  --os-edge-light: #fff;
+  --os-edge-mid: #9a9a9a;
+  --os-edge-dark: #6f6f6f;
+  --os-edge-strong: #555;
+
+  --os-shadow-raised:
+    inset 0 1px 0 rgb(255 255 255 / 95%), inset 0 -1px 1px rgb(0 0 0 / 8%),
+    0 1px 2px rgb(0 0 0 / 22%);
+  --os-shadow-control: var(--os-shadow-raised);
+  --os-shadow-control-active:
+    inset 0 1px 4px rgb(0 0 0 / 28%), inset 0 -1px 0 rgb(255 255 255 / 35%);
+  --os-shadow-recessed: inset 0 1px 2px rgb(0 0 0 / 24%);
+  --os-shadow-field: inset 0 1px 2px rgb(0 0 0 / 24%);
+  --os-shadow-overlay: 0 10px 30px rgb(0 0 0 / 35%), 0 2px 6px rgb(0 0 0 / 25%);
+
+  --os-radius: 6px;
+  --os-radius-small: 3px;
+  --os-radius-field: 4px;
+  --os-radius-control: 999px;
+  --os-radius-pill: 999px;
+
+  --os-control-height: 22px;
+  --os-control-padding-x: 15px;
+  --os-control-padding-y: 2px;
+  --os-control-font-size: 13px;
+  --os-control-gap: 6px;
+
+  --os-focus-ring-width: 3px;
+  --os-focus-ring-color: var(--sl-focus-halo);
+  --os-focus-ring-offset: 1px;
+
+  --os-transition-duration: 120ms;
+}

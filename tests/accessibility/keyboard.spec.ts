@@ -9,6 +9,8 @@ const THEMES = [
   "windows-xp",
   "macos-platinum",
   "macos-aqua",
+  "macos-snow-leopard",
+  "macos-lion",
 ] as const;
 
 test("every theme keeps a visible keyboard focus indicator on controls", async ({ page }) => {

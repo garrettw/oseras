@@ -72,6 +72,8 @@ const THEMES = [
   "windows-xp",
   "macos-platinum",
   "macos-aqua",
+  "macos-snow-leopard",
+  "macos-lion",
 ];
 const DEPTHS: Depth[] = ["subtle", "balanced", "pronounced"];
 const DEFAULT_SURFACE = "#eef0f2";

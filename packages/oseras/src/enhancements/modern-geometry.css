@@ -448,3 +448,56 @@
   .os-range::-moz-range-thumb {
   border-radius: 5px;
 }
+
+/* Snow Leopard: already capsule-rounded; nudge panel and field radii */
+
+:is(
+  :is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="macos-snow-leopard"],
+  :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    [data-os-theme="macos-snow-leopard"]
+) {
+  --os-radius: 8px;
+  --os-radius-field: 6px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="macos-snow-leopard"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="macos-snow-leopard"]
+  )
+  :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
+  border-radius: 4px;
+}
+
+/* Lion: rounder rectangles while keeping the flatter Lion language */
+
+:is(
+  :is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"]
+  )[data-os-theme="macos-lion"],
+  :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    [data-os-theme="macos-lion"]
+) {
+  --os-radius: 8px;
+  --os-radius-field: 5px;
+  --os-radius-control: 8px;
+}
+
+:is(
+    :is(
+      [data-os-enhancements~="modern-geometry"],
+      [data-os-fidelity="contemporary"]
+    )[data-os-theme="macos-lion"],
+    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+      [data-os-theme="macos-lion"]
+  )
+  :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
+  border-radius: 4px;
+}

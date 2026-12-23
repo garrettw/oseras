@@ -18,6 +18,8 @@ const THEMES = [
   "windows-xp",
   "macos-platinum",
   "macos-aqua",
+  "macos-snow-leopard",
+  "macos-lion",
 ];
 const ENHANCEMENTS = [
   "hover",
@@ -206,6 +208,8 @@ test("the historical themes document their reference and provenance in source", 
     "windows-xp": ["Windows XP", "docs/design-references/windows-xp.md"],
     "macos-platinum": ["Mac OS 9", "docs/design-references/macos-platinum.md"],
     "macos-aqua": ["Mac OS X", "docs/design-references/macos-aqua.md"],
+    "macos-snow-leopard": ["Snow Leopard", "docs/design-references/macos-snow-leopard.md"],
+    "macos-lion": ["Lion", "docs/design-references/macos-lion.md"],
   };
   for (const [theme, needles] of Object.entries(expectations)) {
     const tokens = readSource(`src/themes/${theme}/tokens.css`);

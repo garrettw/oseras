@@ -12,8 +12,8 @@ The repository contains two complementary things:
 1. **A modern tactile design system** (called _Modern Tactile_): Oseras' own visual language,
    built around subtle, meaningful depth and modern accessibility.
 2. **Historically faithful theme packs**: separate implementations of specific desktop
-   environments, from Windows 3.1 through Windows XP and Mac OS 9 Platinum through early
-   Mac OS X Aqua.
+   environments, from Windows 3.1 through Windows XP and Mac OS 9 Platinum through Mac OS X
+   Aqua, Snow Leopard and Lion.
 
 Both ship from a single CSS package; neither requires JavaScript at runtime.
 
@@ -56,15 +56,17 @@ Modern Tactile is what you get when you import the core stylesheet with no theme
 
 Each historical theme is its own component implementation, not a recolored Modern Tactile:
 
-| Theme                 | Reference                                           | Defining traits                                                                                                                                                            |
-| --------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Windows 3.1**       | Windows 3.1 (1992), Windows Default scheme          | Square black-outlined 1px bevels, white sunken fields, System-font density, navy selection, unlike any later 3D gray Windows                                               |
-| **Windows 95**        | Windows 95 RTM (1995), 3D gray scheme, 96 DPI       | Two-tone box-shadow bevels, `#c0c0c0` faces, sunken white fields, 11px system text, dotted focus rectangle, navy selection                                                 |
-| **Windows 98**        | Windows 98 / 98 SE (1998–1999), Windows Standard    | Pure-black outer bevel shadow, 2px 3D controls, etched disabled text, period MS Sans Serif metrics                                                                         |
-| **Windows 2000 / Me** | Windows 2000 Windows Standard and Windows Me (2000) | Warm `#d4d0c8` stone face, softer `#404040` bevels, Tahoma 11px text, deep navy marks and selection; documented hybrid reference                                           |
-| **Windows XP**        | Windows XP (2001–2006), Luna color schemes          | Beige/colored dialog chrome, rounded gradient buttons, native hover/focus glows, blue-bordered fields, Tahoma text; Blue, Silver, Olive Green and Media Center Energy Blue |
-| **Mac OS 9 Platinum** | Mac OS 8.5–9.2.2 Platinum, blue highlight           | Rounded push buttons, double-outlined default buttons, ring radios, black check marks, 3px focus halo, Geneva/Charcoal-style metrics                                       |
-| **Mac OS X Aqua**     | Mac OS X 10.1–10.4 Aqua                             | Glossy blue capsule default buttons, pill-shaped white buttons, blue focus glow, glossy blue checks/radios, popup chevrons, pinstripe-friendly chrome                      |
+| Theme                     | Reference                                           | Defining traits                                                                                                                                                            |
+| ------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Windows 3.1**           | Windows 3.1 (1992), Windows Default scheme          | Square black-outlined 1px bevels, white sunken fields, System-font density, navy selection, unlike any later 3D gray Windows                                               |
+| **Windows 95**            | Windows 95 RTM (1995), 3D gray scheme, 96 DPI       | Two-tone box-shadow bevels, `#c0c0c0` faces, sunken white fields, 11px system text, dotted focus rectangle, navy selection                                                 |
+| **Windows 98**            | Windows 98 / 98 SE (1998–1999), Windows Standard    | Pure-black outer bevel shadow, 2px 3D controls, etched disabled text, period MS Sans Serif metrics                                                                         |
+| **Windows 2000 / Me**     | Windows 2000 Windows Standard and Windows Me (2000) | Warm `#d4d0c8` stone face, softer `#404040` bevels, Tahoma 11px text, deep navy marks and selection; documented hybrid reference                                           |
+| **Windows XP**            | Windows XP (2001–2006), Luna color schemes          | Beige/colored dialog chrome, rounded gradient buttons, native hover/focus glows, blue-bordered fields, Tahoma text; Blue, Silver, Olive Green and Media Center Energy Blue |
+| **Mac OS 9 Platinum**     | Mac OS 8.5–9.2.2 Platinum, blue highlight           | Rounded push buttons, double-outlined default buttons, ring radios, black check marks, 3px focus halo, Geneva/Charcoal-style metrics                                       |
+| **Mac OS X Aqua**         | Mac OS X 10.1–10.4 Aqua                             | Glossy blue capsule default buttons, pill-shaped white buttons, blue focus glow, glossy blue checks/radios, popup chevrons, pinstripe-friendly chrome                      |
+| **Mac OS X Snow Leopard** | Mac OS X 10.6 Snow Leopard (2009)                   | Pinstripe-free unified light gray chrome, glossy Aqua capsule buttons, blue focus halos, Lucida Grande 13px, soft shadows                                                  |
+| **Mac OS X Lion**         | Mac OS X 10.7 Lion (2011)                           | Rounded-rectangle push buttons (not capsules), flatter cooler gradients, squarer chrome, crisper blue focus rings, compact controls                                        |
 
 Windows XP Luna shipped in three main colors — **Blue** (default), **Silver**, and **Olive
 Green** — and Media Center Edition added the alternate blue **Energy Blue** scheme (Royale
@@ -184,7 +186,7 @@ Subpath exports:
 
 - `@oseras/css` → full bundle
 - `@oseras/css/core` → reset, base, Modern Tactile
-- `@oseras/css/themes/modern-tactile`, `/windows-3.1`, `/windows-95`, `/windows-98`, `/windows-2000`, `/windows-xp`, `/macos-platinum`, `/macos-aqua`
+- `@oseras/css/themes/modern-tactile`, `/windows-3.1`, `/windows-95`, `/windows-98`, `/windows-2000`, `/windows-xp`, `/macos-platinum`, `/macos-aqua`, `/macos-snow-leopard`, `/macos-lion`
 - `@oseras/css/enhancements/hover`, `/focus`, `/transitions`, `/modern-spacing`, `/modern-colors`, `/modern-geometry`
 - `@oseras/css/utilities/pinstripe`, `/preview-states`
 
@@ -368,7 +370,7 @@ pnpm preview      # serves the built static site
 
 The playground lets you:
 
-- Switch between Modern Tactile, Windows 3.1, 95, 98, 2000/Me, XP, Mac OS 9 Platinum and Mac OS X Aqua.
+- Switch between Modern Tactile, Windows 3.1, 95, 98, 2000/Me, XP, Mac OS 9 Platinum, Mac OS X Aqua, Snow Leopard and Lion.
 - When Windows XP is active, switch Luna color schemes: Blue, Silver, Olive Green and Media Center
   (Energy Blue).
 - Choose fidelity presets or toggle each enhancement independently.
@@ -488,7 +490,7 @@ Full details: [`docs/architecture/css-architecture.md`](docs/architecture/css-ar
 - Historical themes document any place where historical fidelity and accessibility requirements
   conflict.
 
-Automated checks run with axe-core across all eight themes and both fidelity presets, plus
+Automated checks run with axe-core across all ten themes (plus the XP color variants) and both fidelity presets, plus
 keyboard operability, focus visibility, reduced-motion and forced-colors tests.
 
 ---
@@ -500,7 +502,7 @@ keyboard operability, focus visibility, reduced-motion and forced-colors tests.
 - **Accessibility** (`tests/accessibility`): axe-core WCAG 2 A/AA scans for every theme and
   preset; keyboard focus and operability; URL configuration round-trip; reduced motion; forced
   colors.
-- **Visual** (`tests/visual`): one identical HTML fixture captured across all eight themes in
+- **Visual** (`tests/visual`): one identical HTML fixture captured across all ten themes in
   faithful and contemporary configurations, plus Modern Tactile depth levels.
 
 ---
@@ -533,8 +535,8 @@ Implemented:
 - pnpm workspace with a single CSS package (`@oseras/css`) and a static Astro playground.
 - Modern Tactile design system with subtle/balanced/pronounced dimensionality and token tuning.
 - Windows 3.1, Windows 95, Windows 98, Windows 2000/Me, Windows XP (Blue, Silver, Olive Green,
-  Media Center Energy Blue), Mac OS 9 Platinum and Mac OS X Aqua themes with independent component
-  skins and design references.
+  Media Center Energy Blue), Mac OS 9 Platinum, Mac OS X Aqua, Snow Leopard and Lion themes with
+  independent component skins and design references.
 - Independent enhancement modules (`hover`, `focus`, `transitions`, `modern-spacing`,
   `modern-colors`, `modern-geometry`) plus `faithful`, `modernized` and `contemporary` presets.
 - Initial component family: inputs (text, search, password, email, number, date), textarea,

@@ -23,6 +23,8 @@ packages/oseras/                 @oseras/css — the only publishable package
       windows-xp/{tokens,components}.css
       macos-platinum/{tokens,components}.css
       macos-aqua/{tokens,components}.css
+      macos-snow-leopard/{tokens,components}.css
+      macos-lion/{tokens,components}.css
     enhancements/
       hover.css focus.css transitions.css modern-spacing.css modern-colors.css modern-geometry.css
     utilities/
@@ -46,7 +48,8 @@ tests/
 docs/
   architecture/                  css-architecture.md, enhancements.md, browser-support.md
   design-references/             modern-tactile.md, windows-3.1.md, windows-95.md, windows-98.md,
-                                 windows-2000.md, windows-xp.md, macos-platinum.md, macos-aqua.md
+                                 windows-2000.md, windows-xp.md, macos-platinum.md, macos-aqua.md,
+                                 macos-snow-leopard.md, macos-lion.md
   contributing/extending.md      procedures for components/themes/enhancements
 ```
 
@@ -141,7 +144,7 @@ used).
 - State/utility hooks: `.os-is-active`, `.os-is-hover`, `.os-is-focus`. Use `:is()`/`:where()`
   rather than adding new state class names.
 - Private/theme-local variables: `--win-*`, `--win31-*`, `--win98-*`, `--win2k-*`, `--xp-*`, `--mac-*`,
-  `--aqua-*`. Shared design tokens:
+  `--aqua-*`, `--sl-*`, `--lion-*`. Shared design tokens:
   `--os-*`, defined in a theme's `tokens.css` (never in `components.css`).
 - Token groups in every theme: typography (`--os-font-*`), surfaces (`--os-color-canvas`,
   `-surface`, `-raised`, `-raised-hover`, `-recessed`, `-field`, `-field-hover`,
@@ -153,8 +156,9 @@ used).
 - Any `var(--os-*)` reference without a fallback must be declared in `index.css`; a test
   enforces this. Prefer fallbacks for hook tokens that only enhancements use.
 - Stylelint enforces class pattern `^(os|pg|is)-...` and custom property pattern
-  `^(os|win|win31|win98|win2k|mac|macos|aqua|xp|pg)-...` (note: theme-local vars like
-  `--win-face`, `--xp-blue-glow`, `--mac-*`, `--aqua-*`, `--pg-*` are in CSS but stylelint's
+  `^(os|win|win31|win98|win2k|mac|macos|aqua|xp|sl|lion|pg)-...` (note: theme-local vars like
+  `--win-face`, `--xp-hover-glow`, `--sl-ink`, `--lion-blue-face`, `--mac-*`, `--aqua-*`, `--pg-*`
+  are in CSS but stylelint's
   `custom-property-pattern` checks declarations;
   if stylelint flags a new variable prefix, adjust the config deliberately rather than
   disabling the rule silently). Run `pnpm lint:css` after CSS edits.
@@ -277,6 +281,12 @@ used).
   and `close()` wiring is optional application JavaScript. Dialog `::backdrop` is a dark scrim,
   not a historical screenshot/pattern. Do not replace native `<dialog>` with a div-based modal
   without a complete accessible interaction model.
+- Mac OS X Snow Leopard and Lion are distinct themes after the earlier Aqua theme. Snow Leopard
+  keeps glossy capsule controls on unified pinstripe-free chrome; Lion uses rounded-rectangle
+  buttons, flatter cooler gradients and squarer chrome. Their gradient stops, exact control
+  heights and dialog chrome are informed approximations from period screenshots, not asset
+  extractions. Do not merge them into `macos-aqua` or into each other; keep `macos-aqua`
+  frozen as the 10.1–10.4 pinstriped era.
 - Windows 95 focus indicators: the historical UI used a dotted inner rectangle on buttons and
   no visible focus ring on text fields. Oseras keeps the dotted button treatment and adds a
   minimal 1px visible outline on fields/selects to satisfy accessibility; this is a documented
