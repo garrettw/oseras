@@ -99,7 +99,7 @@ date pickers and range inputs.
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | CSS cascade layers        | Required                                                                                                                               |
 | Native HTML form controls | Required                                                                                                                               |
-| JavaScript runtime        | Not required                                                                                                                           |
+| JavaScript runtime        | Not required for CSS/core; optional fidelity script adds draggable dialogs, default-button Enter, slider fill, Win3.1 menu             |
 | Dark mode                 | Not supported initially (light-only design)                                                                                            |
 | RTL                       | Mostly supported via logical properties (`margin-inline`, `inset-inline-start`, `padding-inline`); untested visually — see limitations |
 | Zoom / text zoom          | Supported; fixed-pixel historical heights are minimums where practical                                                                 |

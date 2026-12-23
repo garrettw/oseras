@@ -109,8 +109,9 @@ Aqua gradient. Explicitly an interpretation in the period vocabulary.
 ### Range
 
 A 6px rounded blue-gray/white track groove with inset shadow and a 16px glossy white/silver
-circular thumb. The filled left-of-thumb segment is not drawn (native range inputs have no
-standard cross-browser fill pseudo-element); documented simplification.
+circular thumb. The filled left-of-thumb segment is drawn when the optional fidelity script sets
+`--os-range-progress`; without JS the CSS-only groove renders plain (native range inputs have no
+standard cross-browser fill pseudo-element).
 
 ### File
 
@@ -159,7 +160,7 @@ optional hover feedback and no transitions. Optional modules:
    independent of the optional `focus` enhancement.
 3. **Invalid state** is a modern addition (pale red field + red border/shadow), not a Snow
    Leopard convention.
-4. **Switch and range-fill** are documented extensions/simplifications.
+4. **Switch** is documented as an extension; **range fill** is supplied by the optional fidelity script.
 5. **Fonts and assets** are not bundled; exact Aqua raster/PDF assets are not reproduced —
    gradients and shadows are CSS only. The blue chevron/check/search icons are inline SVG
    data URIs.

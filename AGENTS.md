@@ -36,7 +36,9 @@ packages/oseras/                 @oseras/css — the only publishable package
       modern-controls.css
     utilities/
       pinstripe.css preview-states.css
-  scripts/build.mjs              fragment concatenation -> dist/ + lightningcss validation
+    optional/
+      fidelity.js                optional dependency-free progressive JS helpers
+  scripts/build.mjs              fragment concatenation -> dist/ + lightningcss validation + optional JS copy
   dist/                          generated; never edit by hand
 apps/playground/                 @oseras/playground — Astro static documentation/preview site
   astro.config.mjs               static output; honours BASE_PATH for subpath hosting (GH Pages)
@@ -60,6 +62,7 @@ docs/
                                  macos-aqua.md, macos-leopard.md, macos-lion.md,
                                  macos-yosemite.md, macos-big-sur.md
   fonts.md                       user-facing font stacks, vendor links and substitutes
+  optional-javascript.md         optional fidelity script benefits, API and playground toggle
   contributing/extending.md      procedures for components/themes/enhancements
 ```
 
@@ -101,8 +104,11 @@ used).
 ## 3. Hard architectural constraints
 
 1. **CSS-first.** `@oseras/css` has no `dependencies`, no `peerDependencies`, no `main`/`module`
-   JS entry, and no runtime JavaScript. Do not add JS to the package without a compelling
-   documented reason; components must work as native HTML + CSS.
+   JS entry, and no _required_ runtime JavaScript. Components must work as native HTML + CSS.
+   The only JS shipped is the optional, dependency-free progressive-enhancement module
+   `src/optional/fidelity.js` (copied to `dist/optional/fidelity.js` and exported under
+   `./optional/*`); it must never be required for appearance, layout, semantics or basic
+   interaction, and must not replace native controls.
 2. **No build pipeline complexity.** The build is deterministic concatenation + validation in
    `packages/oseras/scripts/build.mjs`. Do not add PostCSS/Sass/LightningCSS transforms to the
    output; lightningcss is used only to parse/validate.
@@ -245,8 +251,9 @@ used).
   Tactile.
 - State lives in vanilla TypeScript (`src/scripts/playground.ts`). URL parameters:
   `theme`, `fidelity` (`faithful|modernized|contemporary|custom`), `enh` (comma list, only with
-  custom), `depth`, `variant` (Windows XP: `blue|silver|olive|media-center`), `surface`, `accent`,
-  `edge`, `shadow`, `radius` (tokens only when Modern Tactile is active; hex colors without `#` or encoded `#` both parse because URLSearchParams
+  custom), `depth`, `variant` (Windows XP: `blue|silver|olive|media-center`), `scripted` (`0`
+  disables the optional fidelity script; on by default), `surface`, `accent`, `edge`, `shadow`,
+  `radius` (tokens only when Modern Tactile is active; hex colors without `#` or encoded `#` both parse because URLSearchParams
   decodes).
 - Token sliders create CSS variable overrides using `color-mix`-like hex mixing helpers in TS
   (pure JS) and apply inline custom properties on `#pg-stage` only for Modern Tactile. Clear
@@ -256,11 +263,14 @@ used).
 - Demo markup in `index.astro` must use real library classes only (no fake/screenshot-only
   controls). The visual fixture page is `/fixture/` and reads its theme/preset/enhancement/variant
   from the query string in an inline script. The modal dialog demo uses a real `<dialog>` inside
-  the stage; JS calls `showModal()` / `close()`, handles backdrop clicks, and — on faithful
-  Windows 3.1 — moves the title-bar box to the left as a system menu (single click opens
-  `.os-dialog__menu`, double click closes) while syncing `aria-label`/`aria-haspopup`/`aria-expanded`.
-  `modern-controls` (included in `contemporary`) swaps it to a top-right X close button. Keep
-  the CSS and JS modes in sync via `dialogUsesWin31SystemBox()`.
+  the stage; JS calls `showModal()` / `close()` and handles backdrop clicks. The optional
+  fidelity script (`src/optional/fidelity.js`, imported by `playground.ts`) owns draggable
+  dialogs, Enter default-button activation, range fill and faithful Windows 3.1 system-menu
+  behavior (single click opens `.os-dialog__menu`, double click closes, ARIA synchronized).
+  `modern-controls` (included in `contemporary`) swaps it to a top-right X close button and the
+  script disables the system menu for that configuration. The sidebar **Optional JavaScript**
+  checkbox (`#pg-scripted`, URL `scripted=0`) calls `initFidelity()`/`destroyFidelity()` so the
+  user can compare with the CSS-only baseline; keep this toggle, script and CSS modes in sync.
 - Playground CSS uses `.pg-*` classes and `--pg-*` variables. Never put playground-only styles
   in the library, and never style `.os-*` from playground.css except through documented
   tokens/states.
@@ -292,16 +302,21 @@ used).
   Title-bar gradients, switches, dialogs and badges inherit the variant's accent; green
   checks/radio dots/slider thumbs stay green across variants (Luna common-control convention),
   and shapes/layout do not change.
-- Modal dialogs use the native `<dialog>` element. The library ships dialog CSS only; `showModal()`
-  and `close()` wiring is optional application JavaScript. Dialog `::backdrop` is a dark scrim,
-  not a historical screenshot/pattern. Do not replace native `<dialog>` with a div-based modal
-  without a complete accessible interaction model.
+- Modal dialogs use the native `<dialog>` element. The library ships dialog CSS plus the optional
+  dependency-free fidelity script; `showModal()` and `close()` wiring remains application
+  JavaScript. Dialog `::backdrop` is a dark scrim, not a historical screenshot/pattern. Do not
+  replace native `<dialog>` with a div-based modal without a complete accessible interaction
+  model.
 - Faithful Windows 3.1 dialogs use the period **top-left system-menu box** (beveled square with
   a horizontal white bar): single click opens the window menu, double click closes the dialog.
   Do not put a top-right X on faithful Win3.1 dialogs. The `modern-controls` enhancement
   (contemporary preset) swaps the same `.os-dialog__close` element to a top-right × close button
   and hides `.os-dialog__menu`; `modernized` keeps the faithful system box. Keep the button's
-  accessible name as "Window menu" in system-box mode and "Close dialog" in close mode.
+  accessible name as "Window menu" in system-box mode and "Close dialog" in close mode. The
+  optional fidelity script provides the faithful single-click menu/double-click close behavior.
+- Slider fill left of the thumb is provided by the optional fidelity script through
+  `--os-range-progress`; CSS-only rendering keeps the documented plain groove. Keep this
+  optional behavior and its toggle out of the required CSS baseline.
 - Windows 98 controls use a three-pixel default-button bevel, 75px button minimum, pressed
   text-shadow shift instead of padding shift, 21px fields, navy-on-focus selects with a white
   inner focus frame, embossed disabled fields, compact check marks, a thin dark slider track,

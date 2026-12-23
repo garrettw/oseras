@@ -284,3 +284,29 @@ test("modern-controls moves the Windows 3.1 dialog control to a top-right X clos
   await expect(dialog).not.toHaveAttribute("open", "");
   await expect(dialog.locator(".os-dialog__menu")).toHaveCount(0);
 });
+
+test("optional fidelity script toggles scripted behaviors in the playground", async ({ page }) => {
+  await page.goto("/?theme=windows-3.1&fidelity=faithful", { waitUntil: "networkidle" });
+  const dialog = page.locator("#demo-dialog");
+  const close = dialog.locator(".os-dialog__close");
+  const toggle = page.locator("#pg-scripted");
+
+  await expect(toggle).toBeChecked();
+  await expect(close).toHaveAttribute("aria-label", "Window menu");
+  await toggle.uncheck();
+  await expect(close).toHaveAttribute("aria-label", "Close dialog");
+  await expect(page.locator("#demo-dialog .os-dialog__menu")).toHaveCount(0);
+
+  await toggle.check();
+  await expect(close).toHaveAttribute("aria-label", "Window menu");
+
+  await page.goto("/?theme=windows-7&fidelity=faithful", { waitUntil: "networkidle" });
+  const range = page.locator("#demo-volume");
+  await expect
+    .poll(async () => range.evaluate((el) => el.style.getPropertyValue("--os-range-progress")))
+    .toBe("60.00%");
+  await page.locator("#pg-scripted").uncheck();
+  await expect
+    .poll(async () => range.evaluate((el) => el.style.getPropertyValue("--os-range-progress")))
+    .toBe("");
+});

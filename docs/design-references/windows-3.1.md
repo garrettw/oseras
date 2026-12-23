@@ -144,7 +144,7 @@ pressed shift; the filename text uses 13px system type.
 - Client area: **white** body and footer outlined in black inside the gray frame — matching
   Win3.1 dialog client windows. Body padding is 18px; actions are centered with a 14px gap and
   8px/15px/15px padding, with no separator line, and use standard 78px push buttons.
-- Behavior wiring is optional application JavaScript: native `<dialog>` provides the top layer,
+- Behavior wiring is provided by the optional `@oseras/css/optional/fidelity.js` script: native `<dialog>` provides the top layer,
   backdrop, focus containment and focus return. In faithful mode the demo adds `aria-haspopup`
   and `aria-expanded`/`aria-controls`, focuses the menu, and switches to ordinary close behavior
   when `modern-controls` is active.
@@ -182,7 +182,7 @@ transitions. Optional enhancements keep the Win3.1 identity:
    windows; message-box gray client areas and title-bar icons are not separately implemented.
 8. **Faithful system-menu behavior.** The top-left box, its horizontal-bar glyph and the
    `.os-dialog__menu` styling are CSS; single-click menu, double-click close, Escape ordering and
-   ARIA state synchronization are demo/application JavaScript. Keep the button's accessible name
+   ARIA state synchronization are provided by the optional fidelity JavaScript. Keep the button's accessible name
    as "Window menu" in faithful mode (the demo updates it dynamically from its default
    "Close dialog" label); in `modern-controls`/contemporary mode it becomes a normal close
    button again.

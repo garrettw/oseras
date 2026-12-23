@@ -104,8 +104,9 @@ checked track in Yosemite's flat vocabulary. Documented as an extension, not a h
 
 - Track: 4px `#d0d0d0` pill with a subtle inset shade.
 - Thumb: 18px white/light-gray circular thumb with a 1px `#b9b9b9` border and soft shadow.
-  Disabled fades to 55%. The left-of-thumb blue fill is not drawn; native CSS range inputs do
-  not expose a standard cross-browser fill pseudo-element. Documented simplification.
+  Disabled fades to 55%. The left-of-thumb blue fill is drawn by the optional fidelity script
+  via `--os-range-progress`; without JS the track stays plain (native CSS range inputs expose no
+  standard cross-browser fill pseudo-element). Documented simplification.
 
 ### File
 

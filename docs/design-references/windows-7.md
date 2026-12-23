@@ -122,8 +122,8 @@ Documented as an extension stylized in Aero vocabulary.
 - Thumb: 10×18px vertical glassy blue-gray rectangle with a centered 1px grip line, `#6d8ba3`
   border, inner white top highlight and small drop shadow. Hover turns the face and grip blue;
   pressed uses a deeper blue inset face. Disabled fades to 55% opacity.
-- Left-of-thumb fill is not drawn; native range inputs lack a standard cross-browser fill
-  pseudo-element. Documented simplification.
+- Left-of-thumb fill is drawn when the optional fidelity script sets `--os-range-progress`;
+  without JS the track renders as the plain groove. Documented simplification.
 
 ### File
 

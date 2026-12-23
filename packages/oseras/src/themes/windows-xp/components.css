@@ -496,7 +496,11 @@
 [data-os-theme="windows-xp"] .os-range::-moz-range-track {
   box-sizing: border-box;
   height: 4px;
-  background: #f0ede0;
+  background: linear-gradient(
+    90deg,
+    var(--os-color-accent) 0 var(--os-range-progress, 0%),
+    #f0ede0 var(--os-range-progress, 0%) 100%
+  );
   border: 1px solid #fff;
   border-top-color: #9d9c99;
   border-left-color: #9d9c99;

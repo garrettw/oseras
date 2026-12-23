@@ -356,6 +356,26 @@ const primitiveCode = `
       </section>
 
       <section class="pg-panel">
+        <h2 class="pg-panel__title">Optional JavaScript</h2>
+        <p class="pg-panel__hint">
+          Progressive fidelity helpers from <code>optional/fidelity.js</code>. Uncheck to compare
+          with the CSS-only baseline.
+        </p>
+        <div class="pg-checks">
+          <label class="pg-check">
+            <input type="checkbox" id="pg-scripted" checked />
+            <span class="pg-check__text">
+              <span class="pg-check__label">Scripted fidelity</span>
+              <span class="pg-check__desc">
+                Drag dialogs by title bar, Enter triggers the default button, slider fill tracks
+                the thumb, and faithful Windows 3.1 system-menu behavior.
+              </span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="pg-panel">
         <h2 class="pg-panel__title">Enhancements</h2>
         <p class="pg-panel__hint">Independent of identity and fidelity. Toggle any combination.</p>
         <div class="pg-checks">

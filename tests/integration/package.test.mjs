@@ -43,8 +43,26 @@ const read = (rel) => readFileSync(join(dist, rel), "utf8");
 test("package has no runtime JavaScript dependencies", () => {
   assert.equal(pkg.dependencies, undefined, "library must not declare runtime dependencies");
   assert.equal(pkg.peerDependencies, undefined, "library must not declare peer dependencies");
-  assert.equal(pkg.main, undefined, "library must be CSS-first, with no JS entry point");
+  assert.equal(pkg.main, undefined, "library core remains CSS-first, with no JS entry point");
   assert.ok(pkg.exports["./package.json"], "package.json export is required for tooling");
+});
+
+test("optional fidelity script is shipped separately and dependency-free", () => {
+  const script = read("optional/fidelity.js");
+  assert.ok(script.includes("export function initFidelity"));
+  assert.ok(script.includes("export function destroyFidelity"));
+  assert.ok(script.includes("export function refreshFidelity"));
+  assert.ok(!/^\s*import\s/m.test(script), "optional script must not import dependencies");
+  assert.ok(
+    !/^\s*(?:const|let|var)\s+\w+\s*=\s*require\(|^\s*require\(/m.test(script),
+    "optional script must not require dependencies",
+  );
+  assert.ok(!/https?:\/\//.test(script), "optional script must not load remote resources");
+});
+
+test("optional fidelity script is exposed as an optional export", () => {
+  assert.ok(existsSync(join(dist, "optional", "fidelity.js")));
+  assert.equal(pkg.exports["./optional/*"], "./dist/optional/*");
 });
 
 test("all declared export targets exist after build", () => {

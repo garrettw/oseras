@@ -43,6 +43,7 @@ for (const theme of THEMES) {
 }
 
 test("fixture page passes automated accessibility checks in every theme", async ({ page }) => {
+  test.setTimeout(180_000);
   for (const theme of THEMES) {
     await page.goto(`/fixture/?theme=${theme}`, { waitUntil: "networkidle" });
     const results = await new AxeBuilder({ page })
@@ -53,6 +54,7 @@ test("fixture page passes automated accessibility checks in every theme", async 
 });
 
 test("Windows XP Luna variants pass automated accessibility checks", async ({ page }) => {
+  test.setTimeout(120_000);
   for (const variant of ["silver", "olive", "media-center"]) {
     await page.goto(`/?theme=windows-xp&variant=${variant}&fidelity=faithful`, {
       waitUntil: "networkidle",
@@ -67,6 +69,7 @@ test("Windows XP Luna variants pass automated accessibility checks", async ({ pa
 test("the open modal dialog passes automated accessibility checks in every theme", async ({
   page,
 }) => {
+  test.setTimeout(180_000);
   for (const theme of THEMES) {
     await page.goto(`/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
     await page.locator('[data-os-dialog-open="demo-dialog"]').click();

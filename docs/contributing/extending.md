@@ -67,6 +67,16 @@ pnpm exec playwright install chromium
 - Do not rely on a CSS-only state class for semantics when a native attribute exists
   (`disabled`, `readonly`, `checked`, `aria-invalid`, `aria-pressed`).
 
+## Optional JavaScript fidelity
+
+The CSS package is complete without JS. Optional period behaviors for native controls live in
+`packages/oseras/src/optional/fidelity.js`, are copied to `dist/optional/fidelity.js`, and are
+exported as `@oseras/css/optional/fidelity.js`. Keep that module dependency-free, progressive
+and safe to destroy: features must restore CSS-only behavior, avoid replacing native controls,
+and work per subtree (`root`) without global side effects. When adding a new JS-assisted
+behavior, document its benefit and scope in `docs/optional-javascript.md` and update the
+playground **Optional JavaScript** toggle if it affects the demo.
+
 ## Adding a theme
 
 1. Create `packages/oseras/src/themes/<id>/tokens.css` with a header comment identifying the

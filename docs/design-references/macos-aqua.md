@@ -103,9 +103,10 @@ the knob right. Treated as an extension in Aqua's visual vocabulary.
 ### Range
 
 Aqua sliders used a narrow blue-filled groove and a round glossy knob. The recreation uses a
-6px blue-gray pill track with inset shadow and a 16px glossy white/silver circular knob. As with
-Platinum, the left-of-thumb fill is not drawn because a native range input has no standard fill
-pseudo-element; this is documented rather than adding JavaScript.
+6px blue-gray pill track with inset shadow and a 16px glossy white/silver circular knob. The
+left-of-thumb fill is drawn when the optional fidelity script sets `--os-range-progress`;
+without JS the track renders as the plain groove because native range inputs have no standard
+CSS fill pseudo-element.
 
 ### File
 
@@ -156,7 +157,7 @@ Optional enhancements:
    changing metrics slightly on non-macOS systems.
 4. **Select popup, date picker, color/other native widgets** follow browser/OS rendering. Closed
    select is styled as an Aqua popup capsule; open list is native.
-5. **Range fill** omitted (documented simplification).
+5. **Range fill** is provided by the optional fidelity script (CSS-only fallback omits it).
 6. **Danger button** is a library extension in Aqua's glossy style; early Aqua dialogs used
    standard blue/push buttons with caution icons rather than a red capsule, though red glossy
    controls appeared in later 10.x applications.

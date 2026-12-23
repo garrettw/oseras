@@ -93,8 +93,9 @@ Disabled fades to 55% opacity. This models the light appearance.
 
 - Track: 4px `#d2d2d2` pill with subtle inset shade.
 - Thumb: 20px white/light-gray circular thumb with 1px `#bcbcbc` border and soft shadow.
-  Disabled fades to 55%. The left-of-thumb blue fill is not drawn; native range inputs lack a
-  standard cross-browser fill pseudo-element. Documented simplification.
+  Disabled fades to 55%. The left-of-thumb blue fill is drawn by the optional fidelity script
+  via `--os-range-progress`; without JS the track stays plain (native range inputs lack a
+  standard cross-browser CSS fill). Documented simplification.
 
 ### File
 
@@ -135,8 +136,8 @@ visible.
    faithful mode.
 3. **Invalid state and danger** are modern library additions; Big Sur had no native red
    validation field or destructive push button style.
-4. **Range fill** is omitted; native CSS range inputs do not expose a standard fill
-   pseudo-element. The switch is modeled from Big Sur's compact native pill.
+4. **Range fill** is supplied by the optional fidelity script; CSS-only fallback leaves the
+   groove plain. The switch is modeled from Big Sur's compact native pill.
 5. **Translucency is simulated with light gradients**, not real backdrop blur; no Apple
    screenshots, fonts, icons or other assets are bundled. The close glyph is hidden in favor
    of the flat red traffic-light circle while `aria-label="Close dialog"` remains.

@@ -649,7 +649,11 @@
 
 [data-os-theme="windows-7"] .os-range::-webkit-slider-runnable-track {
   height: 3px;
-  background: var(--os-color-surface);
+  background: linear-gradient(
+    90deg,
+    var(--os-color-accent) 0 var(--os-range-progress, 0%),
+    var(--os-color-surface) var(--os-range-progress, 0%) 100%
+  );
   border: 0;
   border-radius: 2px;
   box-shadow:
@@ -660,7 +664,11 @@
 
 [data-os-theme="windows-7"] .os-range::-moz-range-track {
   height: 3px;
-  background: var(--os-color-surface);
+  background: linear-gradient(
+    90deg,
+    var(--os-color-accent) 0 var(--os-range-progress, 0%),
+    var(--os-color-surface) var(--os-range-progress, 0%) 100%
+  );
   border: 0;
   border-radius: 2px;
   box-shadow:

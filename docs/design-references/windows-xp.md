@@ -136,8 +136,9 @@ gradient and the knob slides right. Explicitly an extension styled in Luna vocab
   bottom. Hover turns the bands orange `#f9b435`; pressing turns them dark green `#229512`.
   Silver swaps the thumb body to a white→lavender-gray gradient; other variants use the pale
   base body.
-- The filled left-of-thumb track segment is not drawn (native range inputs lack a standard
-  cross-browser fill pseudo-element); documented simplification.
+- The filled left-of-thumb track segment is drawn only when the optional fidelity script is
+  included (it sets `--os-range-progress`; CSS supplies per-theme track layers and a fallback
+  groove without JS). This is the documented CSS-only simplification.
 - Disabled slider fades to 55% opacity.
 
 ### File
@@ -193,7 +194,8 @@ Because XP had useful native hover feedback, that feedback lives in `os.theme` a
    that skin specified it.
 6. **Select drop-down arrow** is CSS-drawn layered backgrounds, not a real button; native popup
    lists, date-picker panels and file dialogs are controlled by the browser/OS.
-7. **Range fill** omitted; slider thumb is an interpretation of the Luna themed thumb.
+7. **Range fill** is supplied by the optional fidelity script; CSS-only rendering omits it. The
+   slider thumb is an interpretation of the Luna themed thumb.
 8. **Danger button** is a library extension in XP gradient style; not a standard period control.
 9. **Fonts not bundled**; Tahoma falls back to system sans fonts, slightly changing metrics.
 10. **No Luna taskbar, menus, tabs, scrollbars, app icons or Start button** in the initial

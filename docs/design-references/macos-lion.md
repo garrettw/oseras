@@ -111,7 +111,8 @@ library extension, flatter than Leopard's counterpart.
 ### Range
 
 5px silver-gray track groove with inset shadow and a 15px white/silver circular thumb. The
-filled left portion is omitted (native range input limitation), documented.
+filled left portion is drawn by the optional fidelity script (`--os-range-progress`); CSS-only
+falls back to the plain groove.
 
 ### File
 
@@ -159,7 +160,7 @@ rings, no optional hover and no transitions. Optional modules:
    visible regardless of the optional `focus` enhancement.
 3. **Invalid state** is modern (pale red fill + red border/shadow), not a Lion-era control
    state.
-4. **Switch and range fill** are documented extensions/omissions.
+4. **Switch** is documented as an extension; **range fill** is supplied by the optional fidelity script.
 5. **Lion vs. Leopard structure** is documented above; treat the squared push-button
    geometry and flatter gradients as the defining Lion identity in this scope. Exact control
    heights and gradient stops are informed approximations from period screenshots; no Apple

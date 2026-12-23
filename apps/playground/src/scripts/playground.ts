@@ -5,6 +5,8 @@
  * URL query string (for sharing), and into the generated CSS snippet.
  */
 
+import { destroyFidelity, initFidelity, refreshFidelity } from "@oseras/css/optional/fidelity.js";
+
 type Fidelity = "faithful" | "modernized" | "contemporary" | "custom";
 type Depth = "subtle" | "balanced" | "pronounced";
 type XpVariant = "blue" | "silver" | "olive" | "media-center";
@@ -23,6 +25,7 @@ interface State {
   enhancements: string[];
   depth: Depth;
   variant: XpVariant;
+  scripted: boolean;
   tokens: TokenOverrides;
 }
 
@@ -95,123 +98,9 @@ const state: State = {
   enhancements: [],
   depth: "balanced",
   variant: "blue",
+  scripted: true,
   tokens: { surface: null, accent: null, edge: null, shadow: null, radius: null },
 };
-
-/* Windows 3.1 faithful system-menu box ------------------------------------ */
-
-interface SystemMenuItem {
-  label?: string;
-  mnemonic?: string;
-  disabled?: boolean;
-  action?: "close";
-  separator?: boolean;
-}
-
-const SYSTEM_MENU_ITEMS: SystemMenuItem[] = [
-  { label: "Restore", mnemonic: "R", disabled: true },
-  { label: "Move", mnemonic: "M", disabled: true },
-  { label: "Size", mnemonic: "S", disabled: true },
-  { label: "Minimize", mnemonic: "N", disabled: true },
-  { label: "Maximize", mnemonic: "X", disabled: true },
-  { separator: true },
-  { label: "Close", mnemonic: "C", action: "close" },
-];
-
-function dialogUsesWin31SystemBox(): boolean {
-  if (state.theme !== "windows-3.1") return false;
-  const modernControls =
-    state.fidelity === "contemporary" ||
-    (state.fidelity === "custom" && state.enhancements.includes("modern-controls"));
-  return !modernControls;
-}
-
-function removeDialogMenu(dialog: HTMLDialogElement, returnFocus = false) {
-  const menu = dialog.querySelector<HTMLElement>(".os-dialog__menu");
-  const button = dialog.querySelector<HTMLButtonElement>(".os-dialog__close");
-  menu?.remove();
-  if (button) {
-    button.setAttribute("aria-expanded", "false");
-    button.removeAttribute("aria-controls");
-    if (returnFocus) button.focus();
-  }
-}
-
-function buildSystemMenuItem(item: SystemMenuItem): HTMLElement {
-  if (item.separator) {
-    const separator = document.createElement("div");
-    separator.className = "os-dialog__menu-separator";
-    separator.setAttribute("role", "separator");
-    return separator;
-  }
-
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "os-dialog__menu-item";
-  button.setAttribute("role", "menuitem");
-  if (item.disabled) {
-    button.disabled = true;
-    button.setAttribute("aria-disabled", "true");
-  }
-  if (item.action === "close") {
-    button.dataset.systemMenuClose = "";
-  }
-
-  const label = item.label ?? "";
-  const mnemonic = item.mnemonic ?? "";
-  const index = mnemonic ? label.toLowerCase().indexOf(mnemonic.toLowerCase()) : -1;
-  if (index >= 0) {
-    const underline = document.createElement("u");
-    underline.textContent = label[index];
-    button.append(label.slice(0, index), underline, label.slice(index + 1));
-  } else {
-    button.textContent = label;
-  }
-  return button;
-}
-
-function openDialogMenu(dialog: HTMLDialogElement) {
-  const button = dialog.querySelector<HTMLButtonElement>(".os-dialog__close");
-  if (!button) return;
-
-  removeDialogMenu(dialog);
-  const menu = document.createElement("div");
-  menu.className = "os-dialog__menu";
-  menu.id = `${dialog.id || "os-dialog"}-system-menu`;
-  menu.setAttribute("role", "menu");
-  menu.setAttribute("aria-label", "Window menu");
-  for (const item of SYSTEM_MENU_ITEMS) {
-    menu.append(buildSystemMenuItem(item));
-  }
-  const rect = button.getBoundingClientRect();
-  menu.style.left = `${Math.round(rect.left)}px`;
-  menu.style.top = `${Math.round(rect.bottom + 2)}px`;
-  dialog.append(menu);
-  button.setAttribute("aria-expanded", "true");
-  button.setAttribute("aria-controls", menu.id);
-  menu
-    .querySelector<HTMLButtonElement>(".os-dialog__menu-item:not(:disabled)")
-    ?.focus({ preventScroll: true });
-}
-
-function syncDialogDemo() {
-  const dialog = document.getElementById("demo-dialog");
-  if (!(dialog instanceof HTMLDialogElement)) return;
-  const button = dialog.querySelector<HTMLButtonElement>(".os-dialog__close");
-  if (!button) return;
-
-  if (dialogUsesWin31SystemBox()) {
-    button.setAttribute("aria-label", "Window menu");
-    button.setAttribute("aria-haspopup", "menu");
-    button.setAttribute("aria-expanded", String(Boolean(dialog.querySelector(".os-dialog__menu"))));
-  } else {
-    removeDialogMenu(dialog);
-    button.setAttribute("aria-label", "Close dialog");
-    button.removeAttribute("aria-haspopup");
-    button.removeAttribute("aria-expanded");
-    button.removeAttribute("aria-controls");
-  }
-}
 
 /* Color helpers ----------------------------------------------------------- */
 
@@ -315,6 +204,24 @@ function applyTokenStyles() {
   }
 }
 
+/* Optional JavaScript fidelity ------------------------------------------- */
+
+let fidelityActive = false;
+
+function syncFidelityScript() {
+  if (state.scripted) {
+    if (!fidelityActive) {
+      initFidelity();
+      fidelityActive = true;
+    } else {
+      refreshFidelity();
+    }
+  } else if (fidelityActive) {
+    destroyFidelity();
+    fidelityActive = false;
+  }
+}
+
 /* Stage application -------------------------------------------------------- */
 
 function applyStage() {
@@ -340,8 +247,8 @@ function applyStage() {
   }
 
   applyTokenStyles();
+  syncFidelityScript();
   syncUI();
-  syncDialogDemo();
   updateGeneratedCss();
   updateComputedTokens();
   syncUrl();
@@ -364,6 +271,14 @@ function syncUI() {
 
   document.querySelectorAll<HTMLInputElement>("[data-enhancement]").forEach((input) => {
     input.checked = state.enhancements.includes(input.dataset.enhancement ?? "");
+  });
+
+  const scriptedInput = document.getElementById("pg-scripted") as HTMLInputElement | null;
+  if (scriptedInput) scriptedInput.checked = state.scripted;
+
+  document.getElementById("pg-scripted")?.addEventListener("change", (event) => {
+    state.scripted = (event.currentTarget as HTMLInputElement).checked;
+    applyStage();
   });
 
   document.querySelectorAll<HTMLButtonElement>("[data-depth]").forEach((btn) => {
@@ -541,6 +456,7 @@ function syncUrl() {
     params.set("enh", state.enhancements.join(","));
   }
   if (state.depth !== "balanced") params.set("depth", state.depth);
+  if (!state.scripted) params.set("scripted", "0");
   if (state.theme === "windows-xp" && state.variant !== "blue") {
     params.set("variant", state.variant);
   }
@@ -567,6 +483,8 @@ function parseUrl() {
   if (variant && XP_VARIANTS.includes(variant as XpVariant)) {
     state.variant = variant as XpVariant;
   }
+
+  if (params.get("scripted") === "0") state.scripted = false;
 
   const fidelity = params.get("fidelity");
   const enh = params.get("enh");
@@ -694,6 +612,7 @@ document.getElementById("pg-reset-config")?.addEventListener("click", () => {
   state.enhancements = [];
   state.depth = "balanced";
   state.variant = "blue";
+  state.scripted = true;
   resetTokens();
   showToast("Configuration reset");
 });
@@ -736,27 +655,6 @@ async function copyText(text: string, okMessage: string) {
 document.addEventListener("click", (event) => {
   const origin = event.target as HTMLElement;
 
-  const systemMenuClose = origin.closest<HTMLElement>("[data-system-menu-close]");
-  if (systemMenuClose) {
-    const dialog = systemMenuClose.closest("dialog");
-    if (dialog instanceof HTMLDialogElement) {
-      removeDialogMenu(dialog);
-      dialog.close();
-    }
-    return;
-  }
-
-  // Clicking elsewhere inside/outside the dialog dismisses an open system menu.
-  const openMenu = document.querySelector<HTMLElement>(".os-dialog__menu");
-  if (
-    openMenu &&
-    !openMenu.contains(origin) &&
-    !origin.closest(".os-dialog__close") &&
-    openMenu.closest("dialog")
-  ) {
-    removeDialogMenu(openMenu.closest("dialog") as HTMLDialogElement);
-  }
-
   const opener = origin.closest<HTMLElement>("[data-os-dialog-open]");
   if (opener) {
     const dialog = document.getElementById(opener.dataset.osDialogOpen ?? "");
@@ -769,27 +667,12 @@ document.addEventListener("click", (event) => {
   const closer = origin.closest<HTMLElement>("[data-os-dialog-close]");
   if (closer) {
     const dialog = closer.closest("dialog");
-    if (
-      dialog instanceof HTMLDialogElement &&
-      closer.classList.contains("os-dialog__close") &&
-      dialogUsesWin31SystemBox()
-    ) {
-      const now = Date.now();
-      const previous = Number(closer.dataset.lastClick ?? "0");
-      const menuOpen = Boolean(dialog.querySelector(".os-dialog__menu"));
-      closer.dataset.lastClick = String(now);
-      const isDoubleClick = event.detail >= 2 || (menuOpen && previous > 0 && now - previous < 350);
-      if (isDoubleClick) {
-        closer.dataset.lastClick = "0";
-        removeDialogMenu(dialog);
-        dialog.close();
-      } else if (menuOpen) {
-        removeDialogMenu(dialog, true);
-      } else {
-        openDialogMenu(dialog);
+    if (dialog instanceof HTMLDialogElement) {
+      // The optional fidelity script owns system-menu single/double-click behavior.
+      if (closer.classList.contains("os-dialog__close") && closer.dataset.osSystemMenu === "true") {
+        return;
       }
-    } else {
-      dialog?.close();
+      dialog.close();
     }
     return;
   }
@@ -826,17 +709,6 @@ document.getElementById("pg-share")?.addEventListener("click", () => {
 
 document.querySelectorAll<HTMLInputElement>("[data-indeterminate]").forEach((el) => {
   el.indeterminate = true;
-});
-
-// Win3.1 faithful system-menu keyboard/close behavior.
-document.querySelectorAll<HTMLDialogElement>("dialog.os-dialog").forEach((dialog) => {
-  dialog.addEventListener("cancel", (event) => {
-    if (dialog.querySelector(".os-dialog__menu")) {
-      event.preventDefault();
-      removeDialogMenu(dialog, true);
-    }
-  });
-  dialog.addEventListener("close", () => removeDialogMenu(dialog));
 });
 
 parseUrl();

@@ -15,7 +15,9 @@ The repository contains two complementary things:
    environments, from Windows 3.1 through Windows XP and Mac OS 9 Platinum through Mac OS X
    Aqua, Leopard and Lion.
 
-Both ship from a single CSS package; neither requires JavaScript at runtime.
+Both ship from a single CSS package; neither requires JavaScript at runtime. A small,
+dependency-free optional script adds a few period interactive behaviors where CSS cannot
+(see [`docs/optional-javascript.md`](docs/optional-javascript.md)).
 
 ---
 
@@ -169,7 +171,10 @@ Or link the workspace package in a local project:
 }
 ```
 
-There is no JavaScript entry point and no runtime dependency.
+The CSS package has no JavaScript entry point and no runtime dependency. An optional
+progressive-enhancement ES module is exported separately as
+`@oseras/css/optional/fidelity.js` for period behaviors that CSS cannot express; it is never
+required for styling or native control operation.
 
 ---
 
@@ -204,6 +209,7 @@ Subpath exports:
 - `@oseras/css/themes/modern-tactile`, `/windows-3.1`, `/windows-95`, `/windows-98`, `/windows-2000`, `/windows-xp`, `/windows-7`, `/macos-system-6`, `/macos-system-7`, `/macos-8`, `/macos-9`, `/macos-aqua`, `/macos-leopard`, `/macos-lion`, `/macos-yosemite`, `/macos-big-sur`
 - `@oseras/css/enhancements/hover`, `/focus`, `/transitions`, `/modern-spacing`, `/modern-colors`, `/modern-geometry`, `/modern-controls`
 - `@oseras/css/utilities/pinstripe`, `/preview-states`
+- `@oseras/css/optional/fidelity.js` — optional, dependency-free JS fidelity helpers (not required by CSS)
 
 The built files live in `packages/oseras/dist/` and can also be linked directly with `<link>`
 tags from any static host.
@@ -301,7 +307,8 @@ ring; in Aqua it is the glossy blue capsule; in Platinum it carries the double o
 
 Built on the native `<dialog>` element, so the browser provides the top layer, backdrop,
 focus containment, Escape-to-close and focus return. CSS only styles it; open/close wiring is a
-few lines of optional JavaScript.
+few lines of application JavaScript. The optional fidelity script can additionally make
+dialogs draggable by header and make Enter activate `.os-button--primary`.
 
 - `.os-dialog` — dialog window (`.os-dialog[open]` is displayed as a column)
 - `.os-dialog__header` / `.os-dialog__title` — title bar and heading
@@ -340,12 +347,13 @@ brushed pinstripe bar and red close button, and a restrained Modern Tactile pane
 
 In **faithful Windows 3.1**, `.os-dialog__close` is styled as the period **system-menu box at
 the left** of the title bar (beveled square with a horizontal white bar). Period behavior:
-single click opens the window menu, double click closes the dialog. Give the button
-`aria-label="Window menu"` and `aria-haspopup="menu"` in that mode, and wire the menu and
-double-click in JavaScript. With the `modern-controls` enhancement (included in the
-`contemporary` preset), the same element moves to the **top-right as an × close button** and
-behaves as an ordinary close button. The library ships the CSS for the box, the top-right
-swap and the `.os-dialog__menu` system menu; behavior wiring is optional application JS.
+single click opens the window menu, double click closes the dialog. Include
+`@oseras/css/optional/fidelity.js` to get this behavior, including `aria-label="Window menu"`,
+`aria-haspopup="menu"`, `aria-expanded` and `aria-controls` synchronization; without the script
+the box renders as an ordinary close button. With the `modern-controls` enhancement (included
+in the `contemporary` preset), the same element moves to the **top-right as an × close button**
+and behaves as an ordinary close button. The library ships the CSS for the box, the top-right
+swap and the `.os-dialog__menu` system menu; behavior wiring is optional JS.
 
 **Supporting elements**
 
@@ -360,6 +368,32 @@ Default, hover (optional enhancement), active/pressed, focus-visible, disabled, 
 checked/indeterminate/selected, invalid/error. Not every historical design had every state;
 the theme documents explain each difference.
 
+## Optional JavaScript fidelity
+
+Styles, states and accessibility work without JavaScript. For extra fidelity that CSS cannot
+provide on native controls, include the optional dependency-free module:
+
+```js
+import { initFidelity } from "@oseras/css/optional/fidelity.js";
+initFidelity();
+```
+
+It adds, per theme where applicable:
+
+- Draggable modal dialogs by their title-bar header (all themes).
+- Enter activates a dialog's `.os-button--primary` (all themes).
+- Slider fill from the track start to the thumb via `--os-range-progress` (Windows XP,
+  Windows 7, Mac OS 8/9, Aqua, Leopard, Lion, Yosemite, Big Sur).
+- Faithful Windows 3.1 system-menu single-click menu, double-click close and Escape ordering
+  (when `modern-controls` / `contemporary` is not active).
+
+See [`docs/optional-javascript.md`](docs/optional-javascript.md) for setup, options
+(`dragDialogs`, `defaultButton`, `rangeFill`, `win31SystemMenu`), `destroyFidelity()` /
+`refreshFidelity()`, and exact behavior. The playground includes it with a toggle in the
+sidebar; add `scripted=0` to the URL to disable it.
+
+---
+
 ### Native control limitations
 
 Some native controls render browser- or OS-owned UI that CSS cannot fully reproduce:
@@ -369,14 +403,16 @@ Some native controls render browser- or OS-owned UI that CSS cannot fully reprod
 - `<input type="file">` exposes limited pseudo-element styling (`::file-selector-button` is
   supported in current browsers).
 - `<input type="range">` styling uses `-webkit-slider-*` and `-moz-range-*` pseudo-elements;
-  small browser differences remain.
+  small browser differences remain. The filled left-of-thumb segment requires the optional
+  fidelity script (CSS supplies the track layer and `--os-range-progress` hook).
 - A `<select>` cannot contain a real beveled button; historical themes simplify or suggest the
   period arrow treatment in CSS and document the discrepancy.
 - Date order and calendar presentation follow the browser locale, not the theme.
 
 These controls are kept native rather than replaced with custom widgets so keyboard behavior,
 screen-reader semantics and platform conventions continue to work without a JavaScript
-runtime. See [`docs/architecture/browser-support.md`](docs/architecture/browser-support.md).
+runtime; the optional script only enhances states CSS cannot draw. See
+[`docs/architecture/browser-support.md`](docs/architecture/browser-support.md).
 
 ---
 
@@ -516,7 +552,8 @@ Full details: [`docs/architecture/css-architecture.md`](docs/architecture/css-ar
   conflict.
 
 Automated checks run with axe-core across all sixteen themes (plus the XP color variants) and both fidelity presets, plus
-keyboard operability, focus visibility, reduced-motion and forced-colors tests.
+keyboard operability, focus visibility, reduced-motion and forced-colors tests, plus the
+optional fidelity script, its export and its playground toggle.
 
 ---
 

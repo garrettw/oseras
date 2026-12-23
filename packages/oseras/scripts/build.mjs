@@ -214,6 +214,7 @@ function build() {
   mkdirSync(join(DIST, "themes"), { recursive: true });
   mkdirSync(join(DIST, "enhancements"), { recursive: true });
   mkdirSync(join(DIST, "utilities"), { recursive: true });
+  mkdirSync(join(DIST, "optional"), { recursive: true });
 
   const files = new Map();
   files.set(
@@ -253,6 +254,17 @@ function build() {
     const path = join(DIST, file);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, content);
+  }
+
+  // Optional progressive-enhancement script (not loaded by any CSS).
+  const optionalScriptPath = join(SRC, "optional", "fidelity.js");
+  if (existsSync(optionalScriptPath)) {
+    const optionalScript = readFileSync(optionalScriptPath, "utf8");
+    files.set(
+      "optional/fidelity.js",
+      `/*! Oseras CSS optional fidelity script | MIT License */\n${optionalScript}`,
+    );
+    writeFileSync(join(DIST, "optional", "fidelity.js"), files.get("optional/fidelity.js"));
   }
 
   const list = [...files.keys()]

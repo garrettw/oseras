@@ -2,7 +2,8 @@
 
 ## Goals
 
-- Framework-independent, CSS-first, zero runtime JavaScript for `@oseras/css`.
+- Framework-independent, CSS-first; core CSS requires zero runtime JavaScript. An optional
+  separately exported fidelity script provides non-essential progressive enhancements.
 - One publishable package with subpath exports for core, themes, enhancements and utilities.
 - Predictable cascade: a theme cannot accidentally restyle unrelated components, and consumers
   can override the library without specificity wars.
@@ -112,12 +113,15 @@ lightningcss. Build is deterministic; `--watch` re-runs on source changes.
   "./themes/*": "./dist/themes/*.css",
   "./enhancements/*": "./dist/enhancements/*.css",
   "./utilities/*": "./dist/utilities/*.css",
+  "./optional/*": "./dist/optional/*",
   "./src/*": "./src/*",
   "./package.json": "./package.json"
 }
 ```
 
-No JavaScript entry point exists; `sideEffects` lists CSS files so bundlers retain CSS imports.
+No JavaScript entry point exists for the CSS package; `sideEffects` lists CSS files so bundlers
+retain CSS imports. The optional `dist/optional/fidelity.js` module is shipped separately and
+is never loaded by CSS. It has no dependencies and can be omitted entirely.
 
 ## Data attributes
 
@@ -174,7 +178,9 @@ A test ensures every `var(--os-*)` without a fallback is declared somewhere in `
 (flex column when `[open]`, header/body/footer layout, close button reset, `::backdrop` default
 and forced-colors fallback). Each theme styles the window chrome in its own `components.css`.
 Native `showModal()` provides top-layer stacking, inert background, focus containment, Escape
-dismissal, `::backdrop` and focus return; the library ships no JavaScript. Top-layer dialogs
+dismissal, `::backdrop` and focus return; the CSS package ships no required JavaScript (the
+optional fidelity module adds dragging, Enter-default activation and Windows 3.1 system-menu
+behavior). Top-layer dialogs
 remain DOM descendants of their theme scope, so `[data-os-theme] .os-dialog` selectors and
 inherited custom properties continue to apply. Ctrl/Cmd-click/backdrop dismissal is the
 application's choice; the playground demo wires open/close and backdrop click in a few lines.

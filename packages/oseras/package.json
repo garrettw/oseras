@@ -15,6 +15,7 @@
     "./themes/*": "./dist/themes/*.css",
     "./enhancements/*": "./dist/enhancements/*.css",
     "./utilities/*": "./dist/utilities/*.css",
+    "./optional/*": "./dist/optional/*",
     "./src/*": "./src/*",
     "./package.json": "./package.json"
   },
