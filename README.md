@@ -63,6 +63,7 @@ Each historical theme is its own component implementation, not a recolored Moder
 | **Windows 98**            | Windows 98 / 98 SE (1998–1999), Windows Standard    | Three-pixel default-button bevel, 75px buttons, checkerboard latched toggles, 21px fields, navy focus selects, embossed disabled fields, thin dark slider track, 20×18 caption buttons                    |
 | **Windows 2000 / Me**     | Windows 2000 Windows Standard and Windows Me (2000) | Warm `#d4d0c8` stone face, softer `#404040` bevels, Tahoma 11px text, deep navy marks and selection; documented hybrid reference                                                                          |
 | **Windows XP**            | Windows XP (2001–2006), Luna color schemes          | Skin-framed dialog chrome, gradient buttons, native hover/focus glows, 23px blue-bordered fields, green checks/radios, green-banded slider thumbs; Blue, Silver, Olive Green and Media Center Energy Blue |
+| **Windows 7**             | Windows 7 (2009–2011), Aero visual style            | Blue glass dialog frames, Segoe UI 12px text, glossy gray buttons with Aero blue hover/pressed gradients, 23px airy fields, blue focus glow, dual-layer selects, blue check/radio marks                   |
 | **Mac System 6**          | Apple System 6 (1988), monochrome 1-bit             | 2px black rounded button outlines, square white fields, striped title bars, black checks/radios, inverted presses, monochrome danger emphasis                                                             |
 | **Mac System 7**          | Apple System 7 (1991–1997), colour-capable          | Thinner 1px classic outlines, 4px control corners, square fields, striped titles, blue highlight for selection and focus, red danger/invalid accent                                                       |
 | **Mac OS 8**              | Apple Mac OS 8.0–8.1 (1997–1998), early Platinum    | Darker gray `#d4d4d4` surfaces, compact 4px-radius 3D buttons, 2px field corners, dual-chevron select buttons, black-center radios, 2px blue focus halo                                                   |
@@ -192,7 +193,7 @@ Subpath exports:
 
 - `@oseras/css` → full bundle
 - `@oseras/css/core` → reset, base, Modern Tactile
-- `@oseras/css/themes/modern-tactile`, `/windows-3.1`, `/windows-95`, `/windows-98`, `/windows-2000`, `/windows-xp`, `/macos-system-6`, `/macos-system-7`, `/macos-8`, `/macos-9`, `/macos-platinum`, `/macos-aqua`, `/macos-snow-leopard`, `/macos-lion`
+- `@oseras/css/themes/modern-tactile`, `/windows-3.1`, `/windows-95`, `/windows-98`, `/windows-2000`, `/windows-xp`, `/windows-7`, `/macos-system-6`, `/macos-system-7`, `/macos-8`, `/macos-9`, `/macos-platinum`, `/macos-aqua`, `/macos-snow-leopard`, `/macos-lion`
 - `@oseras/css/enhancements/hover`, `/focus`, `/transitions`, `/modern-spacing`, `/modern-colors`, `/modern-geometry`, `/modern-controls`
 - `@oseras/css/utilities/pinstripe`, `/preview-states`
 
@@ -505,7 +506,7 @@ Full details: [`docs/architecture/css-architecture.md`](docs/architecture/css-ar
 - Historical themes document any place where historical fidelity and accessibility requirements
   conflict.
 
-Automated checks run with axe-core across all fourteen themes (plus the XP color variants) and both fidelity presets, plus
+Automated checks run with axe-core across all fifteen themes (plus the XP color variants) and both fidelity presets, plus
 keyboard operability, focus visibility, reduced-motion and forced-colors tests.
 
 ---
@@ -517,7 +518,7 @@ keyboard operability, focus visibility, reduced-motion and forced-colors tests.
 - **Accessibility** (`tests/accessibility`): axe-core WCAG 2 A/AA scans for every theme and
   preset; keyboard focus and operability; URL configuration round-trip; reduced motion; forced
   colors.
-- **Visual** (`tests/visual`): one identical HTML fixture captured across all fourteen themes in
+- **Visual** (`tests/visual`): one identical HTML fixture captured across all fifteen themes in
   faithful and contemporary configurations, plus Modern Tactile depth levels.
 
 ---

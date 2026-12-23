@@ -71,6 +71,7 @@ const THEMES = [
   "windows-98",
   "windows-2000",
   "windows-xp",
+  "windows-7",
   "macos-system-6",
   "macos-system-7",
   "macos-8",

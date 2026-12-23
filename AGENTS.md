@@ -21,6 +21,7 @@ packages/oseras/                 @oseras/css — the only publishable package
       windows-98/{tokens,components}.css
       windows-2000/{tokens,components}.css      Windows 2000 / Me shared late-classic theme
       windows-xp/{tokens,components}.css
+      windows-7/{tokens,components}.css
       macos-system-6/{tokens,components}.css
       macos-system-7/{tokens,components}.css
       macos-8/{tokens,components}.css
@@ -53,8 +54,9 @@ tests/
 docs/
   architecture/                  css-architecture.md, enhancements.md, browser-support.md
   design-references/             modern-tactile.md, windows-3.1.md, windows-95.md, windows-98.md,
-                                 windows-2000.md, windows-xp.md, macos-system-6.md,
-                                 macos-system-7.md, macos-8.md, macos-9.md, macos-platinum.md,
+                                 windows-2000.md, windows-xp.md, windows-7.md,
+                                 macos-system-6.md, macos-system-7.md, macos-8.md, macos-9.md,
+                                 macos-platinum.md,
                                  macos-aqua.md, macos-snow-leopard.md, macos-lion.md
   contributing/extending.md      procedures for components/themes/enhancements
 ```
@@ -149,7 +151,7 @@ used).
   `.os-button`, `.os-button--primary`, `.os-button__icon`, `.os-choice__text`.
 - State/utility hooks: `.os-is-active`, `.os-is-hover`, `.os-is-focus`. Use `:is()`/`:where()`
   rather than adding new state class names.
-- Private/theme-local variables: `--win-*`, `--win31-*`, `--win98-*`, `--win2k-*`, `--xp-*`, `--mac-*`,
+- Private/theme-local variables: `--win-*`, `--win7-*`, `--win31-*`, `--win98-*`, `--win2k-*`, `--xp-*`, `--mac-*`,
   `--aqua-*`, `--sl-*`, `--lion-*`. Shared design tokens:
   `--os-*`, defined in a theme's `tokens.css` (never in `components.css`).
 - Token groups in every theme: typography (`--os-font-*`), surfaces (`--os-color-canvas`,
@@ -322,6 +324,10 @@ used).
   no visible focus ring on text fields. Oseras keeps the dotted button treatment and adds a
   minimal 1px visible outline on fields/selects to satisfy accessibility; this is a documented
   intentional deviation.
+- Windows 7 (`windows-7`) simulates Aero with CSS gradients only: translucent blue glass
+  dialog frame, Segoe UI 12px text, glossy gray buttons with native blue hover/pressed
+  gradients, airy white fields and blue focus accents. Danger is a library extension in
+  Aero red; selects keep dual-layer arrow/face backgrounds in disabled and invalid states.
 - Mac System 6 is strictly monochrome: danger/invalid states map to black, grey and extra
   outlines rather than colour. System 7 keeps 1-bit chrome but uses a blue highlight for
   selection/focus and a muted red for modern danger/invalid states. Both use inline CSS/SVG

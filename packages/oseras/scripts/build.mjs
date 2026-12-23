@@ -78,6 +78,13 @@ const THEMES = [
     ],
   },
   {
+    name: "windows-7",
+    fragments: [
+      src("themes/windows-7/tokens.css", "os.tokens"),
+      src("themes/windows-7/components.css", "os.theme"),
+    ],
+  },
+  {
     name: "macos-system-6",
     fragments: [
       src("themes/macos-system-6/tokens.css", "os.tokens"),
