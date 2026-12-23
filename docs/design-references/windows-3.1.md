@@ -30,10 +30,11 @@ bevel model. They are visibly squarer and heavier than Windows 95's:
 ## Typography and metrics
 
 - The UI used the bitmap **System** font. At 96 DPI it reads as a dense **13px** face rather
-  than the 11px MS Sans Serif used by Windows 95. Oseras uses a `System, MS Sans Serif, Tahoma,
+  than the 11px MS Sans Serif used by Windows 95. Oseras uses a `System, MS Sans Serif, Tahoma, Arimo,
 Geneva, Verdana, sans-serif` stack at 13px; labels, input text and buttons are regular
-  weight, while group legends, dialog captions and error copy are bold. No Microsoft font files
-  are bundled.
+  weight, while group legends, dialog captions and error copy are bold. Monospace/fixed
+  content uses the period `Fixedsys` bitmap stack (`Fixedsys, IBM Plex Mono, Courier New, Courier, monospace`).
+  No Microsoft font files are bundled.
 - Push button: 28px minimum height, **78px minimum width**, 3×13px padding, 1px black border,
   and a two-step inset highlight.
 - Text field/select: 25px minimum height, 3×5px padding, white interior, black border, 1px

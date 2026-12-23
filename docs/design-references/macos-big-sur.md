@@ -2,7 +2,7 @@
 
 **Theme id:** `macos-big-sur`
 **Reference:** Apple macOS 11 Big Sur (2020), the largest Mac UI overhaul since Aqua: San
-Francisco 13px UI text, rounded 10px light windows, compact flat traffic-light controls,
+Francisco (SF Pro) 13px UI text, rounded 10px light windows, compact flat traffic-light controls,
 white rounded buttons with a blue default button, blue-segment pop-up controls, blue accent
 checks and radios, compact native-style switch and a lighter, softer chrome hierarchy.
 **Implementation:** `packages/oseras/src/themes/macos-big-sur/{tokens,components}.css`
@@ -13,29 +13,31 @@ Aqua's glossy capsules (`macos-aqua`), dark mode, or macOS Ventura's System Sett
 
 Big Sur unified and rounded the Mac interface: windows gained larger corner radii and lighter
 surfaces, toolbars and sidebars became more translucent-feeling, controls became slightly
-taller and rounder, and typography moved fully to San Francisco. The theme models the light
-appearance at 96 DPI with CSS gradients, borders and inline SVG glyphs — no bitmaps, blur
-filters requiring GPU support, or bundled Apple assets.
+taller and rounder, and Apple's San Francisco typography (introduced in OS X El Capitan 10.11
+and refined as SF Pro) remained the system face. The theme models the light appearance at
+96 DPI with CSS gradients, borders and inline SVG glyphs — no bitmaps, blur filters requiring
+GPU support, or bundled Apple assets.
 
-| Element                  | Value used                                        | Notes                                          |
-| ------------------------ | ------------------------------------------------- | ---------------------------------------------- |
-| Window/content surface   | `#f2f2f2`                                         | Light Big Sur window gray                      |
-| Raised button face       | `#ffffff → #f2f2f2`                               | White rounded push button                      |
-| Button border            | `#c4c4c4`                                         | Soft 1px hairline                              |
-| Default button           | `#3fa3ff → #0a7af0`                               | Solid blue rounded button, white text          |
-| Field surface            | `#ffffff`                                         | 24px high, 5px radius, `#c8c8c8` border        |
-| Select face              | white with `#1e85f5` right chevron segment        | Blue segment with white chevrons               |
-| Selection / accent       | `#0f6fd6` / `#ffffff`                             | Deepened system blue for AA text contrast      |
-| Checkbox / radio checked | `#3fa3ff → #0a7af0`                               | White check / white center dot                 |
-| Switch                   | 34×20px pill, `#e3e3e3` off / blue gradient on    | Native Big Sur-style compact switch            |
-| Danger                   | `#c9302c` / `#fbe9e7` soft                        | Library extension, not a native AppKit control |
-| Title bar                | `#f7f7f7 → #ececec` with soft bottom border       | 10px rounded window frame, centered title      |
-| Disabled fill / text     | `#ebebeb` / `#666`                                | Muted, contrast-safe disabled treatment        |
-| Font stack               | -apple-system, SF Pro Text, Helvetica Neue, Arial | Fonts are never bundled                        |
+| Element                  | Value used                                                | Notes                                                        |
+| ------------------------ | --------------------------------------------------------- | ------------------------------------------------------------ |
+| Window/content surface   | `#f2f2f2`                                                 | Light Big Sur window gray                                    |
+| Raised button face       | `#ffffff → #f2f2f2`                                       | White rounded push button                                    |
+| Button border            | `#c4c4c4`                                                 | Soft 1px hairline                                            |
+| Default button           | `#3fa3ff → #0a7af0`                                       | Solid blue rounded button, white text                        |
+| Field surface            | `#ffffff`                                                 | 24px high, 5px radius, `#c8c8c8` border                      |
+| Select face              | white with `#1e85f5` right chevron segment                | Blue segment with white chevrons                             |
+| Selection / accent       | `#0f6fd6` / `#ffffff`                                     | Deepened system blue for AA text contrast                    |
+| Checkbox / radio checked | `#3fa3ff → #0a7af0`                                       | White check / white center dot                               |
+| Switch                   | 34×20px pill, `#e3e3e3` off / blue gradient on            | Native Big Sur-style compact switch                          |
+| Danger                   | `#c9302c` / `#fbe9e7` soft                                | Library extension, not a native AppKit control               |
+| Title bar                | `#f7f7f7 → #ececec` with soft bottom border               | 10px rounded window frame, centered title                    |
+| Disabled fill / text     | `#ebebeb` / `#666`                                        | Muted, contrast-safe disabled treatment                      |
+| Font stack               | -apple-system, SF Pro Text, SF Pro, Inter, Helvetica Neue | System face (San Francisco); playground loads Inter fallback |
 
 ## Typography and metrics
 
-- San Francisco system stack at 13px; 11px small/help text.
+- San Francisco system stack at 13px with Inter fallback loaded by the playground; 11px
+  small/help text; IBM Plex Mono follows SF Mono/Menlo/Monaco for monospace.
 - Push button: 24px high, 3×14px padding, 6px corner radius, 13px label.
 - Text field: 24px high, 3×8px padding, 5px radius, 1px border, subtle inset top shade.
 - Select: 24px high, 5px radius, 30px end padding for the blue chevron segment.

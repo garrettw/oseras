@@ -59,6 +59,7 @@ docs/
                                  macos-system-6.md, macos-system-7.md, macos-8.md, macos-9.md,
                                  macos-aqua.md, macos-leopard.md, macos-lion.md,
                                  macos-yosemite.md, macos-big-sur.md
+  fonts.md                       user-facing font stacks, vendor links and substitutes
   contributing/extending.md      procedures for components/themes/enhancements
 ```
 

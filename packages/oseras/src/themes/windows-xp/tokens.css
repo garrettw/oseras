@@ -16,8 +16,8 @@
 [data-os-theme="windows-xp"] {
   color-scheme: light;
 
-  --os-font-family: Tahoma, "Trebuchet MS", Geneva, Verdana, sans-serif;
-  --os-font-mono: "Lucida Console", "Courier New", monospace;
+  --os-font-family: Tahoma, "Trebuchet MS", Arimo, Geneva, Verdana, sans-serif;
+  --os-font-mono: "Lucida Console", "IBM Plex Mono", "Courier New", monospace;
   --os-font-size: 11px;
   --os-font-size-small: 11px;
   --os-line-height: 1.4;

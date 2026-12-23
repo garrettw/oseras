@@ -12,8 +12,8 @@
 [data-os-theme="macos-yosemite"] {
   color-scheme: light;
 
-  --os-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --os-font-mono: Menlo, Monaco, "Courier New", monospace;
+  --os-font-family: "Helvetica Neue", Inter, Helvetica, Arial, sans-serif;
+  --os-font-mono: Menlo, Monaco, "IBM Plex Mono", "Courier New", monospace;
   --os-font-size: 13px;
   --os-font-size-small: 11px;
   --os-line-height: 1.35;

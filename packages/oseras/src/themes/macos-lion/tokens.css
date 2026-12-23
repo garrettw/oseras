@@ -13,8 +13,8 @@
 [data-os-theme="macos-lion"] {
   color-scheme: light;
 
-  --os-font-family: "Lucida Grande", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --os-font-mono: Menlo, Monaco, "Courier New", monospace;
+  --os-font-family: "Lucida Grande", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --os-font-mono: Menlo, Monaco, "IBM Plex Mono", "Courier New", monospace;
   --os-font-size: 13px;
   --os-font-size-small: 11px;
   --os-line-height: 1.4;

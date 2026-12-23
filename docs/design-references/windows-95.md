@@ -31,7 +31,8 @@ and 1px bevel drawing primitives, with 2px bevels on larger controls.
 ## Typography and metrics
 
 - System UI font: **MS Sans Serif** at 11px (bitmap font at 96 DPI), fallback `Microsoft Sans
-Serif, Tahoma, Geneva, Verdana, sans-serif`. (No font files are bundled.)
+Serif, Tahoma, Arimo, Geneva, Verdana, sans-serif`. Monospace uses `Fixedsys, IBM Plex Mono,
+Courier New, Courier, monospace`. (No font files are bundled.)
 - Label weight regular (400); group/legend labels bold.
 - Standard push button: 23px high, minimum ~75px wide, 4px/12px padding, 11px text.
 - Text field: 23px high, 3px/4px padding, 1px inner margin around the sunken border.

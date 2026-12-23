@@ -18,20 +18,20 @@ stronger focus indication and generous 22px controls.
 The Oseras implementation keeps the recognizable Aqua identity while rendering every surface
 with CSS gradients and shadows — no images, no exported artwork, no bundled fonts.
 
-| Element                | Value used                                                           | Notes                                                                  |
-| ---------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Window/content gray    | `#ececec`                                                            | Aqua dialog background                                                 |
-| Canvas                 | `#8fa8c8`                                                            | Desktop-like blue-gray backdrop                                        |
-| Control text           | `#1a1a1a`                                                            | Lucida Grande-era near-black                                           |
-| Accent (text-safe)     | `#1b6ad0`                                                            | Slightly deeper than raw Aqua glow to keep white-on-accent AA contrast |
-| Accent strong          | `#134f9e`                                                            | Pressed blue                                                           |
-| Blue capsule gradient  | `#74c2fa → #4299ed 48%, #1c72d8 50%, #2a8cec` + white sheen layers   | The Aqua "lickable" blue                                               |
-| White capsule gradient | `#ffffff → #f8f8f8 48%, #dcdcdc 50%, #f2f2f2`                        | Regular push/popup buttons                                             |
-| Field surface          | `#ffffff`                                                            | White with inset shadow                                                |
-| Focus halo             | `rgb(64 156 255 / 75%)`, 3px, 1px offset                             | Aqua focus glow                                                        |
-| Danger                 | `#c02a20`                                                            | Library addition in Aqua's glossy red                                  |
-| Pinstripes             | alternating `#f5f5f5` / `#e9e9e9` 1px lines                          | Representation of Aqua pinstripe windows/toolbars                      |
-| System font stack      | Lucida Grande, Lucida Sans Unicode, Helvetica Neue, Helvetica, Arial | No Apple fonts bundled                                                 |
+| Element                | Value used                                                                  | Notes                                                                  |
+| ---------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Window/content gray    | `#ececec`                                                                   | Aqua dialog background                                                 |
+| Canvas                 | `#8fa8c8`                                                                   | Desktop-like blue-gray backdrop                                        |
+| Control text           | `#1a1a1a`                                                                   | Lucida Grande-era near-black                                           |
+| Accent (text-safe)     | `#1b6ad0`                                                                   | Slightly deeper than raw Aqua glow to keep white-on-accent AA contrast |
+| Accent strong          | `#134f9e`                                                                   | Pressed blue                                                           |
+| Blue capsule gradient  | `#74c2fa → #4299ed 48%, #1c72d8 50%, #2a8cec` + white sheen layers          | The Aqua "lickable" blue                                               |
+| White capsule gradient | `#ffffff → #f8f8f8 48%, #dcdcdc 50%, #f2f2f2`                               | Regular push/popup buttons                                             |
+| Field surface          | `#ffffff`                                                                   | White with inset shadow                                                |
+| Focus halo             | `rgb(64 156 255 / 75%)`, 3px, 1px offset                                    | Aqua focus glow                                                        |
+| Danger                 | `#c02a20`                                                                   | Library addition in Aqua's glossy red                                  |
+| Pinstripes             | alternating `#f5f5f5` / `#e9e9e9` 1px lines                                 | Representation of Aqua pinstripe windows/toolbars                      |
+| System font stack      | Lucida Grande, Lucida Sans Unicode, Inter, Helvetica Neue, Helvetica, Arial | No Apple fonts bundled; playground loads Inter fallback                |
 
 ## Typography and metrics
 

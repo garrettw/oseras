@@ -23,7 +23,7 @@ control and window vocabulary relevant to Oseras' form/button/dialog set.
 
 Key differences from `macos-leopard`:
 
-| Aspect                 | Leopard                                  | Lion                                           |
+| Aspect                 | Leopard                                       | Lion                                           |
 | ---------------------- | --------------------------------------------- | ---------------------------------------------- |
 | Push button silhouette | Full capsule (999px radius)                   | Rounded rectangle (5px radius)                 |
 | Blue default button    | Two-layer glass with hard white shine break   | Simpler blue gradient + inner top highlight    |
@@ -53,7 +53,8 @@ Key differences from `macos-leopard`:
 
 ## Typography and metrics
 
-- `Lucida Grande, Helvetica Neue, Helvetica, Arial, sans-serif` at 13px (11px small/help).
+- `Lucida Grande, Inter, Helvetica Neue, Helvetica, Arial, sans-serif` at 13px (11px small/help);
+  Menlo with IBM Plex Mono fallback for monospace.
   No Apple fonts are bundled.
 - Push button: 22px high, 2×14px padding, **5px corner radius**, 13px medium label.
 - Text field: 22px high, 2×7px padding, 3px radius, 1px `#a0a0a0` border.
@@ -163,7 +164,7 @@ rings, no optional hover and no transitions. Optional modules:
    geometry and flatter gradients as the defining Lion identity in this scope. Exact control
    heights and gradient stops are informed approximations from period screenshots; no Apple
    assets/fonts/icons are bundled or redistributed.
-6. **Helvetica Neue fallback** is included in the font stack after Lucida Grande; Lion still
+6. **Inter / Helvetica Neue fallbacks** follow Lucida Grande in the font stack; Lion still
    used Lucida Grande as the primary UI face in this reference.
 
 ## Basis

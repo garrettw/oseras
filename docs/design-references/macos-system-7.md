@@ -30,7 +30,9 @@ button ring while keeping chrome monochrome.
 
 ## Typography and metrics
 
-- 12px Chicago-first system text, regular 400 labels and buttons.
+- 12px Chicago system UI text for menus, buttons, labels, fields, window titles and dialog
+  controls; regular 400 labels and buttons. Geneva is only a compatibility fallback, not the
+  System 7 UI face.
 - Buttons: minimum width 59px, 20px height, 1px black border, 4px radius. Default buttons add
   a 1px white gap and an outer 1px black ring (margin 2px).
 - Fields: 20px height, 2×4px padding, square 1px black border, no shadow.

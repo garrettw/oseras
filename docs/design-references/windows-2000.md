@@ -39,7 +39,8 @@ inactive.
 
 ## Typography and metrics
 
-- Tahoma 8pt → 11px at 96 DPI, with `MS Sans Serif, Geneva, Verdana, sans-serif` fallbacks.
+- Tahoma 8pt → 11px at 96 DPI, with `MS Sans Serif, Arimo, Geneva, Verdana, sans-serif` fallbacks;
+  monospace uses `Lucida Console`, then IBM Plex Mono.
   Tahoma was designed for screen legibility and gives this theme a subtly different texture from
   Win98. No Microsoft fonts are bundled.
 - Labels regular weight; group legends bold.

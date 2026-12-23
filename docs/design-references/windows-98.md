@@ -29,8 +29,9 @@ form-control scope covered by Oseras, the observable traits are:
 
 ## Typography and metrics
 
-- MS Sans Serif 11px fallback stack; labels and group legends regular weight (group legends are
-  bold), matching Win98 dialogs.
+- MS Sans Serif 11px fallback stack (`MS Sans Serif, Microsoft Sans Serif, Tahoma, Arimo,
+Geneva, Verdana, sans-serif`); monospace uses `Fixedsys` then IBM Plex Mono. Labels and
+  group legends regular weight (group legends are bold), matching Win98 dialogs.
 - Push button: 23px high, 75px minimum width, 0×12px padding with centered 11px label,
   square corners, 2px bevel.
 - Text field: 21px high (22px for number inputs with spinner), white, 2px sunken bevel,

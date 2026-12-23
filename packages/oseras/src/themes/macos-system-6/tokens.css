@@ -10,8 +10,9 @@
 [data-os-theme="macos-system-6"] {
   color-scheme: light;
 
-  --os-font-family: Chicago, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --os-font-mono: Monaco, "Courier New", monospace;
+  --os-font-family:
+    Chicago, "ChicagoFLF", "ChiKareGo2", Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --os-font-mono: Monaco, "IBM Plex Mono", "Courier New", monospace;
   --os-font-size: 12px;
   --os-font-size-small: 11px;
   --os-line-height: 1.3;

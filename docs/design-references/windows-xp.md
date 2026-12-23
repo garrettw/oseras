@@ -33,7 +33,7 @@ unlike Aqua's 13px Lucida Grande.
 | Accent (badges/selection) | `#1c5bbf` / `#316ac5`                                             | Deepened from raw Luna blue for text contrast                   |
 | Danger                    | `#b52a20` gradient button                                         | Library extension in XP's gradient vocabulary                   |
 | Disabled text             | `#9a968c`                                                         | Low-contrast by design                                          |
-| Font stack                | Tahoma, Trebuchet MS, Geneva, Verdana, sans-serif                 | No fonts bundled                                                |
+| Font stack                | Tahoma, Trebuchet MS, Arimo, Geneva, Verdana, sans-serif          | No fonts bundled; IBM Plex Mono fallback for monospace          |
 
 ## Typography and metrics
 

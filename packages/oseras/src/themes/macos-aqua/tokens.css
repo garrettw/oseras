@@ -11,8 +11,8 @@
   color-scheme: light;
 
   --os-font-family:
-    "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --os-font-mono: Monaco, "Courier New", monospace;
+    "Lucida Grande", "Lucida Sans Unicode", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --os-font-mono: Monaco, "IBM Plex Mono", "Courier New", monospace;
   --os-font-size: 13px;
   --os-font-size-small: 11px;
   --os-line-height: 1.4;

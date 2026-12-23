@@ -14,8 +14,10 @@
   color-scheme: light;
 
   --os-font-family:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --os-font-mono: "SF Mono", SFMono-Regular, Menlo, Monaco, "Courier New", monospace;
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", Inter, "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  --os-font-mono:
+    "SF Mono", SFMono-Regular, Menlo, Monaco, "IBM Plex Mono", "Courier New", monospace;
   --os-font-size: 13px;
   --os-font-size-small: 11px;
   --os-line-height: 1.35;

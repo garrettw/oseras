@@ -12,8 +12,9 @@
 [data-os-theme="windows-98"] {
   color-scheme: light;
 
-  --os-font-family: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, Geneva, Verdana, sans-serif;
-  --os-font-mono: "Courier New", Courier, monospace;
+  --os-font-family:
+    "MS Sans Serif", "Microsoft Sans Serif", Tahoma, Arimo, Geneva, Verdana, sans-serif;
+  --os-font-mono: Fixedsys, "IBM Plex Mono", "Courier New", Courier, monospace;
   --os-font-size: 11px;
   --os-font-size-small: 11px;
   --os-line-height: 1.35;

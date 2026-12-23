@@ -64,8 +64,8 @@ Each historical theme is its own component implementation, not a recolored Moder
 | **Windows 2000 / Me** | Windows 2000 Windows Standard and Windows Me (2000) | Warm `#d4d0c8` stone face, softer `#404040` bevels, Tahoma 11px text, deep navy marks and selection; documented hybrid reference                                                                          |
 | **Windows XP**        | Windows XP (2001–2006), Luna color schemes          | Skin-framed dialog chrome, gradient buttons, native hover/focus glows, 23px blue-bordered fields, green checks/radios, green-banded slider thumbs; Blue, Silver, Olive Green and Media Center Energy Blue |
 | **Windows 7**         | Windows 7 (2009–2011), Aero visual style            | Blue glass dialog frames, Segoe UI 12px text, glossy gray buttons with Aero blue hover/pressed gradients, 23px airy fields, blue focus glow, dual-layer selects, blue check/radio marks                   |
-| **Mac System 6**      | Apple System 6 (1988), monochrome 1-bit             | 2px black rounded button outlines, square white fields, striped title bars, black checks/radios, inverted presses, monochrome danger emphasis                                                             |
-| **Mac System 7**      | Apple System 7 (1991–1997), colour-capable          | Thinner 1px classic outlines, 4px control corners, square fields, striped titles, blue highlight for selection and focus, red danger/invalid accent                                                       |
+| **Mac System 6**      | Apple System 6 (1988), monochrome 1-bit             | Chicago 12px system UI text, 2px black rounded button outlines, square white fields, striped title bars, black checks/radios, inverted presses, monochrome danger emphasis                                |
+| **Mac System 7**      | Apple System 7 (1991–1997), colour-capable          | Chicago 12px system UI text, thinner 1px classic outlines, 4px control corners, square fields, striped titles, blue highlight for selection and focus, red danger/invalid accent                          |
 | **Mac OS 8**          | Apple Mac OS 8.0–8.1 (1997–1998), early Platinum    | Darker gray `#d4d4d4` surfaces, compact 4px-radius 3D buttons, 2px field corners, dual-chevron select buttons, black-center radios, 2px blue focus halo                                                   |
 | **Mac OS 9**          | Apple Mac OS 8.5–9.2.2 Platinum, centered on 9.2.2  | Lighter `#dddddd` surfaces, 7px rounded gradient buttons, double-outlined default buttons, pinstripe chrome, blue-center ring radios, dual-chevron selects, 3px blue focus halo                           |
 | **Mac OS X Aqua**     | Mac OS X 10.1–10.4 Aqua                             | Glossy blue capsule default buttons, pill-shaped white buttons, blue focus glow, glossy blue checks/radios, popup chevrons, pinstripe-friendly chrome                                                     |
@@ -89,6 +89,13 @@ green checks, radio dots and slider thumbs stay green across all variants, match
 
 The design references, including what was simplified or approximated, are documented in
 [`docs/design-references/`](docs/design-references/).
+
+Font stacks for every theme, official vendor download/reference links, open substitutes and
+optional `<link>` hotlink examples are documented in [`docs/fonts.md`](docs/fonts.md). Oseras
+itself never bundles fonts or loads remote font URLs from its CSS; the playground pages load
+the documented open fonts (Inter, Arimo, IBM Plex Mono and Selawik) via `<link>` tags so
+previews on non-native systems can use the closest available substitutes where a theme stack
+includes them or a user overrides the font token.
 
 Oseras is independent and unaffiliated with Microsoft or Apple. Product names identify the
 historical designs being explored. No proprietary fonts, icons, screenshots or other operating
@@ -445,6 +452,7 @@ pnpm preview
 ├── docs/
 │   ├── architecture/         # CSS architecture, enhancements, browser support
 │   ├── design-references/    # Historical references and theme fidelity notes
+│   ├── fonts.md              # Per-theme font stacks, sources and substitution guidance
 │   └── contributing/         # How to add components, themes and enhancements
 ├── tests/
 │   ├── integration/          # Package, export and CSS-architecture tests (Node)

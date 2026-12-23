@@ -25,7 +25,8 @@ fills and translucent sidebars/toolbars. In the Oseras control set this means:
 - White pop-up buttons with a blue right-hand chevron segment.
 - Blue-filled checked checkboxes (white check) and blue radio buttons (white center dot).
 - Thin gray range tracks with a white circular thumb and soft shadows.
-- Helvetica Neue 13px UI typography; focus halos use the system blue.
+- Helvetica Neue 13px UI typography with the open Inter fallback loaded by the playground;
+  IBM Plex Mono follows Menlo/Monaco for monospace. Focus halos use the system blue.
 
 | Element                  | Value used                                     | Notes                                            |
 | ------------------------ | ---------------------------------------------- | ------------------------------------------------ |
@@ -41,7 +42,7 @@ fills and translucent sidebars/toolbars. In the Oseras control set this means:
 | Danger                   | `#c7362d` / `#fbe9e7` soft                     | Library extension, not a Yosemite system control |
 | Title bar                | `#ededed → #d9d9d9` with `#b5b5b5` bottom edge | Centered bold-ish title, flat traffic lights     |
 | Disabled fill / text     | `#ebebeb` / `#666`                             | Muted, contrast-safe disabled treatment          |
-| Font stack               | Helvetica Neue, Helvetica, Arial, sans-serif   | Fonts are never bundled                          |
+| Font stack               | Helvetica Neue, Inter, Helvetica, Arial        | Fonts never bundled; playground loads Inter      |
 
 ## Typography and metrics
 

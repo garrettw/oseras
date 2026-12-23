@@ -28,7 +28,9 @@ no colour except for the optional desktop grey approximated here as a flat mid-g
 
 ## Typography and metrics
 
-- 12px Chicago-first system text; regular 400 weight labels and buttons.
+- 12px Chicago system UI text for menus, buttons, labels, fields, window titles and dialog
+  controls; regular 400 weight labels and buttons. Geneva is only a compatibility fallback,
+  not the System 6 UI face.
 - Buttons: minimum width 59px, 20px height, 2px black border, 6px radius. Default buttons add
   a 1px white gap and a 3px outer black ring.
 - Fields: 20px height, 2×4px padding, square 1px black border, no shadow or radius.

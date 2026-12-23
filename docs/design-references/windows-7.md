@@ -17,25 +17,27 @@ blue on hover and brighter blue when pressed, white text fields with faint inset
 a red glass close button. The theme reproduces the control vocabulary with CSS gradients and
 inline SVG glyphs — no bitmaps, blur filters requiring GPU support, or bundled OS assets.
 
-| Element               | Value used                                                                    | Notes                                        |
-| --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------- |
-| Dialog/client surface | `#f0f0f0`                                                                     | Aero dialog gray                             |
-| Aero glass frame      | blue translucent gradient + radial top highlight                              | CSS approximation of blue glass              |
-| Glass frame border    | `#2e5672`                                                                     | Dark outer edge                              |
-| Title text            | `#0b2436` with pale glow                                                      | Dark Aero caption text                       |
-| Standard button face  | `linear-gradient(180deg, #f2f2f2 0%, #ebebeb 45%, #d6d6d6 46%, #cfcfcf 100%)` | Glossy gray push button                      |
-| Hover button face     | `#eaf6fd → #d9f0fc → #bee6fd → #a7d9f5` blue gradients                        | Native Aero hover in faithful mode           |
-| Pressed button face   | `#e5f4fc → #c4e5f6 → #98d1ef → #68b3db`                                       | Blue pressed gradient with dark inset edges  |
-| Field surface         | `#ffffff`                                                                     | Airy white field with subtle inset top shade |
-| Field border          | `#abadb3` with lighter bottom/right edges                                     | `#3c7fb1` focus border                       |
-| Selection / accent    | `#39f` / `#ffffff`                                                            | Windows 7 blue highlight                     |
-| Danger                | `#c42b1c` / `#fdecea` soft                                                    | Library extension in Aero red vocabulary     |
-| Disabled text         | `#6f6f6f`                                                                     | Muted gray, contrast-safe for labels         |
-| Font stack            | Segoe UI, Tahoma, Geneva, Verdana, sans-serif                                 | Fonts are never bundled                      |
+| Element               | Value used                                                                    | Notes                                           |
+| --------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------- |
+| Dialog/client surface | `#f0f0f0`                                                                     | Aero dialog gray                                |
+| Aero glass frame      | blue translucent gradient + radial top highlight                              | CSS approximation of blue glass                 |
+| Glass frame border    | `#2e5672`                                                                     | Dark outer edge                                 |
+| Title text            | `#0b2436` with pale glow                                                      | Dark Aero caption text                          |
+| Standard button face  | `linear-gradient(180deg, #f2f2f2 0%, #ebebeb 45%, #d6d6d6 46%, #cfcfcf 100%)` | Glossy gray push button                         |
+| Hover button face     | `#eaf6fd → #d9f0fc → #bee6fd → #a7d9f5` blue gradients                        | Native Aero hover in faithful mode              |
+| Pressed button face   | `#e5f4fc → #c4e5f6 → #98d1ef → #68b3db`                                       | Blue pressed gradient with dark inset edges     |
+| Field surface         | `#ffffff`                                                                     | Airy white field with subtle inset top shade    |
+| Field border          | `#abadb3` with lighter bottom/right edges                                     | `#3c7fb1` focus border                          |
+| Selection / accent    | `#39f` / `#ffffff`                                                            | Windows 7 blue highlight                        |
+| Danger                | `#c42b1c` / `#fdecea` soft                                                    | Library extension in Aero red vocabulary        |
+| Disabled text         | `#6f6f6f`                                                                     | Muted gray, contrast-safe for labels            |
+| Font stack            | Segoe UI, Tahoma, Geneva, Verdana, sans-serif                                 | Fonts never bundled; Selawik optional via token |
 
 ## Typography and metrics
 
-- Segoe UI 12px (9pt at 96 DPI); regular 400 labels and buttons, bold only for danger emphasis
+- Segoe UI 12px (9pt at 96 DPI) with Tahoma/Geneva/Verdana system fallbacks; regular 400
+  labels and buttons, bold only for danger emphasis. The playground links the open Selawik
+  substitute for optional overrides, but keeps the native fallback stack for visual quality.
   and group legends.
 - Push button: 23px high, 75px minimum width, 1–12–2px padding, 3px corner radius, 1px
   `#8e8f8f` outline, inner white highlight and subtle 1px drop shadow.

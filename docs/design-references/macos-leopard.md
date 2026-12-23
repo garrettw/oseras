@@ -48,8 +48,9 @@ chrome.
 
 ## Typography and metrics
 
-- `Lucida Grande, Lucida Sans Unicode, Helvetica Neue, Helvetica, Arial, sans-serif` at 13px
-  (11px small/help). No Apple fonts are bundled.
+- UI face: `Lucida Grande, Lucida Sans Unicode, Inter, Helvetica Neue, Helvetica, Arial, sans-serif`
+  at 13px (11px small/help). Monospace: Monaco on 10.5, with Menlo bundled from 10.6; the
+  stack `Menlo, Monaco, IBM Plex Mono, Courier New, monospace` covers both. No Apple fonts are bundled.
 - Push button: 22px high, 2×15px padding, **999px capsule radius**, 13px medium label.
 - Text field: 22px high, 2×7px padding, 4px radius, 1px `#939393` border.
 - Checkbox 14px (3px radius); radio 14px circle.
