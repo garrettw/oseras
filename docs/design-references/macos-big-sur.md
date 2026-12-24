@@ -123,8 +123,9 @@ top layer, focus trap and Escape.
 ## Fidelity versus enhancements
 
 Faithful mode uses Big Sur's light flat appearance; hover feedback and transitions are
-optional modules. `modern-spacing` enlarges controls/gaps, `modern-colors` maps accent/danger
-tokens, `modern-geometry` adjusts radii via tokens. Baseline focus rings always remain
+optional modules. `modernized` adds hover, amplified focus and transitions; `contemporary`
+adds `modern-spacing` (larger controls/gaps), `modern-colors` (accent/danger tokens) and
+`modern-geometry` (radius tokens). Baseline focus rings always remain
 visible.
 
 ## Accessibility deviations, assumptions and simplifications

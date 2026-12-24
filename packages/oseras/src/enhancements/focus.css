@@ -24,6 +24,6 @@
     .os-range,
     .os-file
   ):is(:focus-visible, .os-is-focus) {
-  outline: 3px solid var(--os-focus-ring-color);
+  outline: 4px solid var(--os-focus-ring-color);
   outline-offset: 2px;
 }

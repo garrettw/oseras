@@ -3,12 +3,54 @@
  *
  * Smooths state changes on interactive controls. The baseline
  * prefers-reduced-motion rule in os.base collapses these durations.
+ *
+ * Presets are theme-specific: the modernized preset enables transitions on
+ * modern systems and late-classic Windows/Aqua-era themes; early classic
+ * themes remain instant until contemporary adds transitions.
  */
 
 :is(
     [data-os-enhancements~="transitions"],
-    [data-os-fidelity="modernized"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]:is(
+      [data-os-theme="modern-tactile"],
+      [data-os-theme="windows-95"],
+      [data-os-theme="windows-98"],
+      [data-os-theme="windows-2000"],
+      [data-os-theme="windows-xp"],
+      [data-os-theme="windows-7"],
+      [data-os-theme="macos-aqua"],
+      [data-os-theme="macos-leopard"],
+      [data-os-theme="macos-lion"],
+      [data-os-theme="macos-yosemite"],
+      [data-os-theme="macos-big-sur"]
+    )
+  )
+  :is(
+    .os-button,
+    .os-input,
+    .os-textarea,
+    .os-select,
+    .os-checkbox,
+    .os-radio,
+    .os-switch,
+    .os-range,
+    .os-file,
+    .os-choice
+  ),
+:is([data-os-fidelity="modernized"])
+  :is(
+    [data-os-theme="modern-tactile"],
+    [data-os-theme="windows-95"],
+    [data-os-theme="windows-98"],
+    [data-os-theme="windows-2000"],
+    [data-os-theme="windows-xp"],
+    [data-os-theme="windows-7"],
+    [data-os-theme="macos-aqua"],
+    [data-os-theme="macos-leopard"],
+    [data-os-theme="macos-lion"],
+    [data-os-theme="macos-yosemite"],
+    [data-os-theme="macos-big-sur"]
   )
   :is(
     .os-button,
@@ -30,8 +72,35 @@
 
 :is(
     [data-os-enhancements~="transitions"],
-    [data-os-fidelity="modernized"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]:is(
+      [data-os-theme="modern-tactile"],
+      [data-os-theme="windows-95"],
+      [data-os-theme="windows-98"],
+      [data-os-theme="windows-2000"],
+      [data-os-theme="windows-xp"],
+      [data-os-theme="windows-7"],
+      [data-os-theme="macos-aqua"],
+      [data-os-theme="macos-leopard"],
+      [data-os-theme="macos-lion"],
+      [data-os-theme="macos-yosemite"],
+      [data-os-theme="macos-big-sur"]
+    )
+  )
+  :is(.os-switch, .os-range)::before,
+:is([data-os-fidelity="modernized"])
+  :is(
+    [data-os-theme="modern-tactile"],
+    [data-os-theme="windows-95"],
+    [data-os-theme="windows-98"],
+    [data-os-theme="windows-2000"],
+    [data-os-theme="windows-xp"],
+    [data-os-theme="windows-7"],
+    [data-os-theme="macos-aqua"],
+    [data-os-theme="macos-leopard"],
+    [data-os-theme="macos-lion"],
+    [data-os-theme="macos-yosemite"],
+    [data-os-theme="macos-big-sur"]
   )
   :is(.os-switch, .os-range)::before {
   transition:

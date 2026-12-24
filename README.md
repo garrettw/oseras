@@ -135,15 +135,17 @@ Or use a convenience preset:
 <html data-os-theme="macos-9" data-os-fidelity="modernized"></html>
 ```
 
-| Preset               | Enhancements enabled      |
-| -------------------- | ------------------------- |
-| `faithful` (default) | none                      |
-| `modernized`         | `hover focus transitions` |
-| `contemporary`       | all seven                 |
+| Preset               | Enhancements enabled                                                                                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `faithful` (default) | none added; period-native hover in themes that had it (Windows XP/7, Mac OS X) stays part of the theme itself                                                                             |
+| `modernized`         | `hover focus` on every theme, plus `transitions` on Modern Tactile, Windows 95–7 and Mac OS X themes, and `modern-geometry` on Windows 3.1–2000 and Mac OS 6–9 (Windows 95–2000 get both) |
+| `contemporary`       | every applicable enhancement: `hover focus transitions modern-spacing modern-colors modern-geometry`; Windows 3.1 additionally gets `modern-controls`                                     |
 
-`data-os-enhancements` accepts any combination, so you are never forced to take the whole
-bundle. Presets are sugar over the same selectors; individual modules stay independently
-importable.
+Preset membership is theme-specific — your theme determines which modules its `modernized`
+and `contemporary` slates include. `modern-controls` is applicable only to Windows 3.1 and is
+disabled in the playground elsewhere. `data-os-enhancements` accepts any combination, so you
+are never forced to take the whole bundle. Presets are sugar over the same selectors;
+individual modules stay independently importable.
 
 **Not optional:** semantic HTML, keyboard operability, visible focus indicators, reduced-motion
 respect, forced-colors support, disabled/read-only semantics and adequate base contrast. The

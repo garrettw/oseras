@@ -9,17 +9,7 @@
  *   .os-is-focus   visible focus indicator preview (this file)
  */
 
-:where(
-  .os-button,
-  .os-input,
-  .os-textarea,
-  .os-select,
-  .os-checkbox,
-  .os-radio,
-  .os-switch,
-  .os-range,
-  .os-file
-).os-is-focus {
-  outline: var(--os-focus-ring-width) solid var(--os-focus-ring-color);
-  outline-offset: var(--os-focus-ring-offset);
-}
+/*
+ * .os-is-focus baseline lives in base/components.css so the optional focus
+ * enhancement can override it in the later enhancements layer.
+ */

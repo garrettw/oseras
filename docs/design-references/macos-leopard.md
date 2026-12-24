@@ -138,15 +138,16 @@ the title. Backdrop is a neutral dark scrim (`rgb(0 0 0 / 36%)`), not a period s
 ## Fidelity versus enhancements
 
 Faithful default: 13px Lucida Grande metrics, glossy capsule controls, 3px focus halos, no
-optional hover feedback and no transitions. Optional modules:
+optional hover feedback and no transitions. `modernized` adds hover, amplified focus and
+transitions; `contemporary` adds spacing, colors and geometry. Optional modules:
 
 - `hover`: brightness lift on buttons/file button, `#f9fcff` field tint, underlined choice
   labels.
-- `focus`: amplifies focus to a wider/offset ring (3px solid with 2px offset) in the focus
+- `focus`: amplifies focus to a wider/offset ring (4px solid with 2px offset) in the focus
   color.
 - `transitions`: 120ms transitions; collapsed under reduced-motion.
 - `modern-spacing`: 2.4rem targets and larger gaps.
-- `modern-colors`: contemporary `#2c67ad` accent and `#a92a22` danger tokens.
+- `modern-colors`: contemporary `#1259b0` accent and `#a8201a` danger tokens.
 - `modern-geometry`: panel radius 8px, field radius 6px, checkbox radius 4px; capsule buttons
   remain capsules.
 

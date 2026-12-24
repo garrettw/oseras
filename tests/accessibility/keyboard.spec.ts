@@ -94,13 +94,40 @@ test("theme, fidelity and enhancement controls update the preview stage", async 
   await expect(stage).not.toHaveAttribute("data-os-fidelity", /.+/);
   await expect(stage).toHaveAttribute(
     "data-os-enhancements",
-    /hover focus transitions modern-spacing/,
+    /hover focus transitions modern-spacing modern-geometry/,
   );
 
   await page.locator('[data-fidelity="faithful"]').click();
   await expect(stage).toHaveAttribute("data-os-fidelity", "faithful");
   await expect(stage).not.toHaveAttribute("data-os-enhancements", /.+/);
   await expect(page.locator('[data-enhancement="hover"]')).not.toBeChecked();
+});
+
+test("preset slates vary by theme and unsupported enhancements are disabled", async ({ page }) => {
+  await page.goto("/?theme=windows-7&fidelity=modernized", { waitUntil: "networkidle" });
+  const stage = page.locator("#pg-stage");
+  await expect(page.locator('[data-enhancement="hover"]')).toBeChecked();
+  await expect(page.locator('[data-enhancement="focus"]')).toBeChecked();
+  await expect(page.locator('[data-enhancement="transitions"]')).toBeChecked();
+  await expect(page.locator('[data-enhancement="modern-geometry"]')).not.toBeChecked();
+  await expect(page.locator('[data-enhancement="modern-controls"]')).toBeDisabled();
+
+  await page.locator('[data-theme-id="windows-3.1"]').click();
+  await expect(stage).toHaveAttribute("data-os-theme", "windows-3.1");
+  await expect(page.locator('[data-enhancement="hover"]')).toBeChecked();
+  await expect(page.locator('[data-enhancement="modern-geometry"]')).toBeChecked();
+  await expect(page.locator('[data-enhancement="transitions"]')).not.toBeChecked();
+
+  await page.locator('[data-fidelity="contemporary"]').click();
+  await expect(page.locator('[data-enhancement="modern-controls"]')).toBeEnabled();
+  await expect(page.locator('[data-enhancement="modern-controls"]')).toBeChecked();
+  await expect(page.locator('[data-enhancement="transitions"]')).toBeChecked();
+
+  // Switching to another theme while contemporary recomputes the slate and drops unsupported modules.
+  await page.locator('[data-theme-id="windows-7"]').click();
+  await expect(page.locator('[data-enhancement="modern-controls"]')).toBeDisabled();
+  await expect(page.locator('[data-enhancement="modern-controls"]')).not.toBeChecked();
+  await expect(page.locator('[data-enhancement="modern-geometry"]')).toBeChecked();
 });
 
 test("token tuning applies inline CSS custom properties and updates generated CSS", async ({
@@ -139,7 +166,8 @@ test("configuration is reflected in the URL and restored on reload", async ({ pa
   await expect(stage).toHaveAttribute("data-os-fidelity", "modernized");
   await expect(stage).toHaveAttribute("data-os-depth", "pronounced");
   await expect(page.locator('[data-enhancement="hover"]')).toBeChecked();
-  await expect(page.locator('[data-enhancement="transitions"]')).toBeChecked();
+  await expect(page.locator('[data-enhancement="modern-geometry"]')).toBeChecked();
+  await expect(page.locator('[data-enhancement="transitions"]')).not.toBeChecked();
 
   await page.reload({ waitUntil: "networkidle" });
   await expect(stage).toHaveAttribute("data-os-theme", "macos-9");

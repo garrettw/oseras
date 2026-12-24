@@ -120,10 +120,10 @@ Optional enhancement behavior matches the shared modules:
 
 - `hover`: brightness lift on buttons/file button, `#eef4fc` field tint, underline on choice
   labels.
-- `focus`: 3px solid ring (amplified) in the focus color.
+- `focus`: 4px solid ring (amplified) in the focus color.
 - `transitions`: enables non-zero transitions, reduced-motion still wins.
 - `modern-spacing`: 2.4rem targets, wider gaps.
-- `modern-colors`: `#2c67ad` accent / `#a92a22` danger tokens.
+- `modern-colors`: `#1259b0` accent / `#a8201a` danger tokens.
 - `modern-geometry`: 4px control/surface corners, 3px checkbox, pill switch, 4px slider thumb.
 
 ## Accessibility deviations and assumptions

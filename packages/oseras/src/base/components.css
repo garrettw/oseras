@@ -272,6 +272,26 @@
   outline-offset: var(--os-focus-ring-offset);
 }
 
+/*
+ * Preview hook for docs/screenshots. Lives in the baseline layer so the
+ * optional focus enhancement (later layer) can amplify it just like real
+ * :focus-visible.
+ */
+:where(
+  .os-button,
+  .os-input,
+  .os-textarea,
+  .os-select,
+  .os-checkbox,
+  .os-radio,
+  .os-switch,
+  .os-range,
+  .os-file
+).os-is-focus {
+  outline: var(--os-focus-ring-width) solid var(--os-focus-ring-color);
+  outline-offset: var(--os-focus-ring-offset);
+}
+
 /* Reduced motion baseline ------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {

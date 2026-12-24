@@ -140,7 +140,8 @@ pressed shift; the filename text uses 13px system type.
   moves the same `.os-dialog__close` button to the **top-right** and renders a white outlined
   X glyph instead of the horizontal bar; the system menu is hidden and the button behaves as a
   single-click close control. The `modernized` preset keeps the faithful left system box, since
-  that preset only adds hover/focus/transitions.
+  it adds hover, amplified focus and modern geometry only; `contemporary` adds
+  `modern-controls` on top of all other applicable modules.
 - Client area: **white** body and footer outlined in black inside the gray frame — matching
   Win3.1 dialog client windows. Body padding is 18px; actions are centered with a 14px gap and
   8px/15px/15px padding, with no separator line, and use standard 78px push buttons.
@@ -152,14 +153,16 @@ pressed shift; the filename text uses 13px system type.
 ## Fidelity versus enhancements
 
 Faithful default has square corners, black outlines, 13px text, no hover feedback and no
-transitions. Optional enhancements keep the Win3.1 identity:
+transitions. `modernized` adds hover, amplified focus and modern geometry; `contemporary`
+adds all applicable modules including `modern-controls`. Optional enhancements keep the
+Win3.1 identity:
 
 - `hover`: subtle brightness lift on buttons/file button; pale blue tint on editable fields;
   underlined choice labels.
-- `focus`: 3px solid ring in `--os-focus-ring-color` (amplified from the 1px baseline).
+- `focus`: 4px solid ring in `--os-focus-ring-color` (amplified from the 1px baseline).
 - `transitions`: non-zero transitions subject to reduced-motion collapse.
 - `modern-spacing`: 2.4rem targets and wider gaps.
-- `modern-colors`: modern blue `#2c67ad` accent and `#a92a22` danger tokens.
+- `modern-colors`: modern blue `#1259b0` accent and `#a8201a` danger tokens.
 - `modern-geometry`: 3px corners on controls, surfaces and slider thumbs; 2px checkbox; pill
   switch with round knob.
 

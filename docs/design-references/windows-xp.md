@@ -160,15 +160,16 @@ the darker active gradient. Disabled uses the pale disabled face.
 ## Fidelity versus enhancements
 
 Because XP had useful native hover feedback, that feedback lives in `os.theme` and appears in
-`faithful`. Other enhancements remain independent:
+`faithful`. `modernized` adds the hover enhancement, amplified focus and transitions;
+`contemporary` adds all applicable modules. Other enhancements remain independent:
 
 - `hover`: adds a subtle `brightness(1.03)` filter on buttons/file button, a pale field tint
   (`#f7fbff`) and underlined choice labels; XP's native orange button glow stays visible.
-- `focus`: widens to a 3px solid ring in the focus color, amplifying the always-on baseline and
+- `focus`: widens to a 4px solid ring in the focus color, amplifying the always-on baseline and
   blue glows.
 - `transitions`: adds 100ms transitions; reduced-motion collapses them.
 - `modern-spacing`: 2.4rem controls, larger gaps.
-- `modern-colors`: contemporary `#2c67ad` accent / `#a92a22` danger tokens (gradient button
+- `modern-colors`: contemporary `#1259b0` accent / `#a8201a` danger tokens (gradient button
   faces and blue/orange glows remain XP identity because they are drawn with private XP
   gradients, not accent tokens).
 - `modern-geometry`: 5px control/field corners, 6px elevated panels, 3px checkbox; switches

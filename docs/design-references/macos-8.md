@@ -74,7 +74,8 @@ controls show a dual-chevron glyph on a gray face.
 Native hover/transitions are off in faithful mode except the period-plausible button shading;
 the shared hover/transitions modules add interaction polish when enabled. Modern spacing
 enlarges control targets, modern colors remaps accent/danger tokens, and modern geometry
-rounds corners further. Baseline focus rings remain visible.
+rounds corners further. `modernized` includes hover, amplified focus and modern geometry;
+`contemporary` adds transitions, spacing and colors. Baseline focus rings remain visible.
 
 ## Accessibility deviations and assumptions
 

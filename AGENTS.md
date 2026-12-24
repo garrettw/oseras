@@ -129,10 +129,12 @@ used).
    bevels with `box-shadow`, use fixed pixel heights, override fonts, use component-specific
    gradients, etc. Only names/token interfaces need to stay consistent.
 7. **Enhancements only live in `os.enhancements`.** Each enhancement module is opt-in through
-   selectors combining `[data-os-enhancements~="<name>"]` and the preset attributes
-   (`[data-os-fidelity="modernized"]` / `[data-os-fidelity="contemporary"]`). Enhancements
-   must not restyle resting appearance, must not require each other, and must not change
-   markup. Presets are defined by selectors, not by JavaScript.
+   selectors combining `[data-os-enhancements~="<name>"]` and theme-scoped preset attributes
+   (`[data-os-fidelity="modernized"]` / `[data-os-fidelity="contemporary"]`). Preset slates
+   are theme-specific: see `THEME_PRESETS` in `apps/playground/src/scripts/playground.ts` and
+   the matching selectors in `src/enhancements/*.css`. Enhancements must not restyle resting
+   appearance, must not require each other, and must not change markup. Presets are defined by
+   CSS selectors, not by JavaScript.
 8. **Accessibility baseline is not an enhancement.** Keyboard operation, semantic native
    controls, visible focus in every theme, `prefers-reduced-motion: reduce` collapse and
    `forced-colors: active` handling belong in `os.base` and/or themes. Never move them into an
@@ -236,8 +238,9 @@ used).
    `:is([data-os-enhancements~="<name>"], [data-os-fidelity="modernized"], [data-os-fidelity="contemporary"])`
    as appropriate for its preset membership.
 2. Register the file in `build.mjs` `ENHANCEMENTS`; add the token to the playground checkbox
-   list (`enhancements` array), preset arrays in `apps/playground/src/scripts/playground.ts`
-   (`PRESETS`, `PRESET_NOTES` if preset membership changes), README table and AGENTS.
+   list (`enhancements` array), mirror preset membership in
+   `apps/playground/src/scripts/playground.ts` (`ENHANCEMENT_IDS`, `THEME_PRESETS`,
+   `isEnhancementSupported`, `PRESET_NOTES` if behavior changes), README table and AGENTS.
 3. Keep it compatible with all themes; if a theme needs adjustment, add a scoped rule inside
    the enhancement file (still in `os.enhancements`) rather than editing the theme's resting
    rules. Never move essential accessibility into it.
@@ -249,6 +252,11 @@ used).
   `data-os-fidelity`/`data-os-enhancements`, `data-os-depth` and (for Windows XP)
   `data-os-variant`. Do not put theme attributes on the playground chrome; chrome stays Modern
   Tactile.
+- Presets are resolved per theme through `THEME_PRESETS` in `playground.ts`; the CSS selectors
+  in `src/enhancements/*.css` must agree with that table (e.g. early Mac `modernized` includes
+  `modern-geometry` but not `transitions`; `modern-controls` is Windows 3.1 only). When
+  switching themes with a preset active, recompute the theme's slate; in custom mode drop
+  unsupported modules.
 - State lives in vanilla TypeScript (`src/scripts/playground.ts`). URL parameters:
   `theme`, `fidelity` (`faithful|modernized|contemporary|custom`), `enh` (comma list, only with
   custom), `depth`, `variant` (Windows XP: `blue|silver|olive|media-center`), `scripted` (`0`

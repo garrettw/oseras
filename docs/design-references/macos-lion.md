@@ -139,14 +139,15 @@ scrim (`rgb(0 0 0 / 36%)`).
 ## Fidelity versus enhancements
 
 Faithful default uses 13px Lucida Grande metrics, 5px rounded-rectangle controls, 2px focus
-rings, no optional hover and no transitions. Optional modules:
+rings, no optional hover and no transitions. `modernized` adds hover, amplified focus and
+transitions; `contemporary` adds spacing, colors and geometry. Optional modules:
 
 - `hover`: brightness lift on buttons/file button, `#f7fbff` field tint, underline on choice
   labels.
-- `focus`: amplifies focus to a 3px solid ring offset 2px.
+- `focus`: amplifies focus to a 4px solid ring offset 2px.
 - `transitions`: 110ms transitions, collapsed under reduced-motion.
 - `modern-spacing`: 2.4rem controls and wider gaps.
-- `modern-colors`: contemporary `#2c67ad` accent / `#a92a22` danger tokens.
+- `modern-colors`: contemporary `#1259b0` accent / `#a8201a` danger tokens.
 - `modern-geometry`: panel radius 8px, field radius 5px, control radius 8px, checkbox 4px —
   still rounded rectangles, never capsules.
 

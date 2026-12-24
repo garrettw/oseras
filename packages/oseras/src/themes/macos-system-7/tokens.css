@@ -24,7 +24,7 @@
   --os-color-raised-hover: #fff;
   --os-color-recessed: #e6e6e6;
   --os-color-field: #fff;
-  --os-color-field-hover: #fff;
+  --os-color-field-hover: #e8f0fa;
   --os-color-field-readonly: #f0f0f0;
   --os-color-field-disabled: #e0e0e0;
 
@@ -42,7 +42,7 @@
   --os-color-selection-bg: #2f62b8;
   --os-color-selection-text: #fff;
 
-  --os-hover-filter: brightness(0.97);
+  --os-hover-filter: brightness(0.92);
 
   --mac-surface: #fff;
   --mac-ink: #000;
@@ -83,5 +83,5 @@
   --os-focus-ring-color: #2f62b8;
   --os-focus-ring-offset: 2px;
 
-  --os-transition-duration: 0ms;
+  --os-transition-duration: 120ms;
 }

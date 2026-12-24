@@ -110,10 +110,12 @@ playground **Optional JavaScript** toggle if it affects the demo.
    Selectors must opt in through `[data-os-enhancements~="<name>"]` and whichever presets
    include it.
 2. Register in `scripts/build.mjs` `ENHANCEMENTS`, in the playground's `enhancements` array in
-   `index.astro`, and in `PRESETS`/`PRESET_NOTES` in `playground.ts` if a preset includes it.
+   `index.astro`, and in `ENHANCEMENT_IDS` / `THEME_PRESETS` / `PRESET_NOTES` in
+   `playground.ts` if preset membership changes.
 3. Update README and `docs/architecture/enhancements.md`.
-4. Check every theme in both presets and individual mode; update snapshots for `contemporary`
-   if applicable.
+4. Check every theme in faithful, modernized, contemporary and individual modes. Each module
+   should visibly change every applicable theme where possible; update snapshots for
+   `faithful`, `modernized` and `contemporary`.
 5. If the module only exposes token hooks, prefer using variables themes already define and
    supply fallbacks (`var(--os-…, fallback)`).
 
@@ -132,9 +134,10 @@ playground **Optional JavaScript** toggle if it affects the demo.
   valid. The accessibility tests run axe over the whole page.
 - Markup snippets are plain template literals in `index.astro` frontmatter and are rendered via
   `<Example code={...}>`. Keep them copy-pasteable and consistent with the rendered demo.
-- State matrix uses preview hooks: `.os-is-hover` (styled only when hover enhancement is
-  active), `.os-is-focus` (baseline outline preview), and `.os-is-active` on buttons (theme
-  rules treat it like `:active`).
+- State matrix uses preview hooks: `.os-is-hover` (styled by native theme hover where present
+  and/or the hover enhancement), `.os-is-focus` (baseline outline preview in `os.base`,
+  amplified by the focus enhancement), and `.os-is-active` on buttons (theme rules treat it
+  like `:active`).
 - If you add a token control to the tuning panel, update state, `applyTokenStyles()`,
   `buildTokenCss()`, URL serialization, reset logic, and `syncUI()` together. Prefer reusing the
   `mix()` helper.
@@ -144,8 +147,8 @@ playground **Optional JavaScript** toggle if it affects the demo.
 
 ## Reviewing visual snapshots
 
-`tests/visual/*.spec.ts` captures `#fixture` for each theme under `faithful` and `contemporary`
-plus Modern Tactile depth levels. When updating:
+`tests/visual/*.spec.ts` captures `#fixture` for each theme under `faithful`, `modernized` and
+`contemporary`, plus Modern Tactile depth levels and dialogs. When updating:
 
 ```bash
 pnpm build

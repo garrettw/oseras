@@ -1144,3 +1144,7 @@
     outline: 2px solid Highlight;
   }
 }
+
+.pg-check.is-unsupported {
+  opacity: 0.5;
+}

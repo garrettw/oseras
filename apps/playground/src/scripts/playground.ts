@@ -43,27 +43,133 @@ const XP_VARIANT_NOTES: Record<XpVariant, string> = {
   "media-center": "Media Center Edition (Energy Blue): pale blue chrome with teal-blue glows.",
 };
 
-const PRESETS: Record<string, string[]> = {
-  faithful: [],
-  modernized: ["hover", "focus", "transitions"],
-  contemporary: [
-    "hover",
-    "focus",
-    "transitions",
-    "modern-spacing",
-    "modern-colors",
-    "modern-geometry",
-    "modern-controls",
-  ],
+const ENHANCEMENT_IDS = [
+  "hover",
+  "focus",
+  "transitions",
+  "modern-spacing",
+  "modern-colors",
+  "modern-geometry",
+  "modern-controls",
+] as const;
+
+const CONTEMPORARY_BASE = [
+  "hover",
+  "focus",
+  "transitions",
+  "modern-spacing",
+  "modern-colors",
+  "modern-geometry",
+] as const;
+
+const CLASSIC_GEOMETRY_MODERNIZED = ["hover", "focus", "transitions", "modern-geometry"] as const;
+
+const INSTANT_GEOMETRY_MODERNIZED = ["hover", "focus", "modern-geometry"] as const;
+const STANDARD_MODERNIZED = ["hover", "focus", "transitions"] as const;
+
+const THEME_PRESETS: Record<
+  string,
+  Record<"faithful" | "modernized" | "contemporary", string[]>
+> = {
+  "modern-tactile": {
+    faithful: [],
+    modernized: [...STANDARD_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "windows-3.1": {
+    faithful: [],
+    modernized: [...INSTANT_GEOMETRY_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE, "modern-controls"],
+  },
+  "windows-95": {
+    faithful: [],
+    modernized: [...CLASSIC_GEOMETRY_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "windows-98": {
+    faithful: [],
+    modernized: [...CLASSIC_GEOMETRY_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "windows-2000": {
+    faithful: [],
+    modernized: [...CLASSIC_GEOMETRY_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "windows-xp": {
+    faithful: [],
+    modernized: [...STANDARD_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "windows-7": {
+    faithful: [],
+    modernized: [...STANDARD_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "macos-system-6": {
+    faithful: [],
+    modernized: [...INSTANT_GEOMETRY_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "macos-system-7": {
+    faithful: [],
+    modernized: [...INSTANT_GEOMETRY_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "macos-8": {
+    faithful: [],
+    modernized: [...INSTANT_GEOMETRY_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "macos-9": {
+    faithful: [],
+    modernized: [...INSTANT_GEOMETRY_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "macos-aqua": {
+    faithful: [],
+    modernized: [...STANDARD_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "macos-leopard": {
+    faithful: [],
+    modernized: [...STANDARD_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "macos-lion": {
+    faithful: [],
+    modernized: [...STANDARD_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "macos-yosemite": {
+    faithful: [],
+    modernized: [...STANDARD_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
+  "macos-big-sur": {
+    faithful: [],
+    modernized: [...STANDARD_MODERNIZED],
+    contemporary: [...CONTEMPORARY_BASE],
+  },
 };
+
+function presetEnhancements(theme: string, fidelity: string): string[] {
+  const presets = THEME_PRESETS[theme] ?? THEME_PRESETS["modern-tactile"];
+  if (fidelity === "modernized") return [...presets.modernized];
+  if (fidelity === "contemporary") return [...presets.contemporary];
+  return [...presets.faithful];
+}
+
+function isEnhancementSupported(theme: string, id: string): boolean {
+  return id !== "modern-controls" || theme === "windows-3.1";
+}
 
 const PRESET_NOTES: Record<string, string> = {
   faithful:
     "Faithful: historical appearance and interaction conventions. Accessibility focus remains.",
   modernized:
-    "Modernized: hover, amplified focus and transitions added on top of the historical identity.",
-  contemporary:
-    "Contemporary: every enhancement enabled — interaction, spacing, colors, geometry and controls.",
+    "Modernized: theme-specific slate — hover and amplified focus, plus transitions or geometry where appropriate.",
+  contemporary: "Contemporary: every enhancement applicable to the current theme is enabled.",
   custom: "Custom: an explicit combination of independently enabled enhancements.",
 };
 
@@ -270,7 +376,11 @@ function syncUI() {
   setText("pg-fidelity-note", PRESET_NOTES[state.fidelity]);
 
   document.querySelectorAll<HTMLInputElement>("[data-enhancement]").forEach((input) => {
-    input.checked = state.enhancements.includes(input.dataset.enhancement ?? "");
+    const id = input.dataset.enhancement ?? "";
+    const supported = isEnhancementSupported(state.theme, id);
+    input.disabled = !supported;
+    input.checked = supported && state.enhancements.includes(id);
+    input.closest(".pg-check")?.classList.toggle("is-unsupported", !supported);
   });
 
   const scriptedInput = document.getElementById("pg-scripted") as HTMLInputElement | null;
@@ -488,17 +598,19 @@ function parseUrl() {
 
   const fidelity = params.get("fidelity");
   const enh = params.get("enh");
-  const knownEnh = Object.values(PRESETS).flat();
+  const knownEnh: readonly string[] = ENHANCEMENT_IDS;
 
   if (fidelity && ["faithful", "modernized", "contemporary"].includes(fidelity)) {
     state.fidelity = fidelity as Fidelity;
-    state.enhancements = [...PRESETS[fidelity]];
+    state.enhancements = presetEnhancements(state.theme, fidelity);
   } else if (fidelity === "custom" || enh !== null) {
     state.fidelity = "custom";
     const list = (enh ?? "")
       .split(",")
       .map((s) => s.trim())
-      .filter((s) => s && s !== "none" && knownEnh.includes(s));
+      .filter(
+        (s) => s && s !== "none" && knownEnh.includes(s) && isEnhancementSupported(state.theme, s),
+      );
     state.enhancements = [...new Set(list)];
   }
 
@@ -525,13 +637,20 @@ function parseUrl() {
 
 function setFidelity(fidelity: Fidelity) {
   state.fidelity = fidelity;
-  if (fidelity !== "custom") state.enhancements = [...(PRESETS[fidelity] ?? [])];
+  if (fidelity !== "custom") state.enhancements = presetEnhancements(state.theme, fidelity);
   applyStage();
 }
 
 document.querySelectorAll<HTMLButtonElement>("[data-theme-id]").forEach((btn) => {
   btn.addEventListener("click", () => {
     state.theme = btn.dataset.themeId ?? "modern-tactile";
+    if (state.fidelity !== "custom") {
+      state.enhancements = presetEnhancements(state.theme, state.fidelity);
+    } else {
+      state.enhancements = state.enhancements.filter((id) =>
+        isEnhancementSupported(state.theme, id),
+      );
+    }
     applyStage();
   });
 });
@@ -546,7 +665,9 @@ document.querySelectorAll<HTMLInputElement>("[data-enhancement]").forEach((input
   input.addEventListener("change", () => {
     const checked = Array.from(
       document.querySelectorAll<HTMLInputElement>("[data-enhancement]:checked"),
-    ).map((el) => el.dataset.enhancement ?? "");
+    )
+      .map((el) => el.dataset.enhancement ?? "")
+      .filter((id) => isEnhancementSupported(state.theme, id));
     state.fidelity = "custom";
     state.enhancements = checked;
     applyStage();
@@ -609,7 +730,7 @@ document.getElementById("pg-reset-tokens")?.addEventListener("click", resetToken
 document.getElementById("pg-reset-config")?.addEventListener("click", () => {
   state.theme = "modern-tactile";
   state.fidelity = "faithful";
-  state.enhancements = [];
+  state.enhancements = presetEnhancements(state.theme, "faithful");
   state.depth = "balanced";
   state.variant = "blue";
   state.scripted = true;

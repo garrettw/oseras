@@ -117,14 +117,16 @@ Win95 push button with pressed shift, and the filename text uses 11px system typ
 ## Historical behavior vs. modernization
 
 Faithful default: no hover feedback, no transitions, square geometry, 11px bitmap-sized type,
-dense spacing. All optional enhancements work without changing the Win95 identity:
+dense spacing. `modernized` adds hover, amplified focus, transitions and modern geometry;
+`contemporary` adds all applicable modules. All optional enhancements work without changing
+the Win95 identity:
 
 - `hover`: brightness lift on buttons/file button; light blue tint on editable fields
   (`#f0f5fc`); underline on choice labels.
-- `focus`: 3px solid ring in the focus color replaces the dotted inset rectangle (amplified).
+- `focus`: 4px solid ring in the focus color replaces the dotted inset rectangle (amplified).
 - `transitions`: transitions become non-zero; reduced-motion still collapses them.
 - `modern-spacing`: 2.4rem minimum target height, more padding, larger gaps.
-- `modern-colors`: accent becomes `#2c67ad`, danger `#a92a22`, selection matches.
+- `modern-colors`: accent becomes `#1259b0`, danger `#a8201a`, selection matches.
 - `modern-geometry`: buttons/fields/surfaces/checkbox/thumb get 3–4px rounded corners; switch
   becomes pill-shaped.
 

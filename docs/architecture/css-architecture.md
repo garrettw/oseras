@@ -18,15 +18,15 @@ Every built file begins with:
 @layer os.reset, os.tokens, os.base, os.theme, os.enhancements, os.utilities, os.overrides;
 ```
 
-| Layer             | Owns                                                                                                               | Examples                                |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
-| `os.reset`        | Opt-in box-sizing and base typography under `.os-scope`                                                            | `reset.css`                             |
-| `os.tokens`       | Custom property declarations for Modern Tactile and every theme                                                    | `themes/*/tokens.css`                   |
-| `os.base`         | Structural/accessibility scaffolding shared by all themes, primitives, baseline focus/reduced-motion/forced-colors | `base/*.css`, `primitives/surfaces.css` |
-| `os.theme`        | Component skinning: Modern Tactile defaults + historical overrides                                                 | `themes/*/components.css`               |
-| `os.enhancements` | Optional hover/focus/transitions/spacing/colors/geometry modules                                                   | `enhancements/*.css`                    |
-| `os.utilities`    | Decorative/opt-in helpers                                                                                          | `utilities/pinstripe.css`               |
-| `os.overrides`    | Preview state hooks (`os-is-focus`) for docs/tests                                                                 | `utilities/preview-states.css`          |
+| Layer             | Owns                                                                                                                           | Examples                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| `os.reset`        | Opt-in box-sizing and base typography under `.os-scope`                                                                        | `reset.css`                             |
+| `os.tokens`       | Custom property declarations for Modern Tactile and every theme                                                                | `themes/*/tokens.css`                   |
+| `os.base`         | Structural/accessibility scaffolding shared by all themes, primitives, baseline focus/reduced-motion/forced-colors             | `base/*.css`, `primitives/surfaces.css` |
+| `os.theme`        | Component skinning: Modern Tactile defaults + historical overrides                                                             | `themes/*/components.css`               |
+| `os.enhancements` | Optional hover/focus/transitions/spacing/colors/geometry modules                                                               | `enhancements/*.css`                    |
+| `os.utilities`    | Decorative/opt-in helpers                                                                                                      | `utilities/pinstripe.css`               |
+| `os.overrides`    | Reserved utility/preview-state layer (baseline `.os-is-focus` hook lives in `os.base` so the focus enhancement can amplify it) | `utilities/preview-states.css`          |
 
 Rules inside a source fragment are not wrapped in `@layer` manually. `scripts/build.mjs` wraps
 each fragment with its declared layer, and validates both fragments and outputs using
@@ -65,6 +65,10 @@ Enhancement modules live in `os.enhancements`, which comes after `os.tokens`, `o
 Because the layer is later, an enhancement can adjust token values or a component's visual
 state even for historical themes without touching their resting rules. Presets are pure CSS
 selector lists; the playground only mirrors them in JavaScript for UI state and URL sharing.
+
+Preset membership is theme-specific: selectors such as
+`:is([data-os-fidelity="modernized"]) :is([data-os-theme="windows-95"])` are scoped per
+theme, matching `THEME_PRESETS` in the playground.
 
 The configuration element and the theme element should normally be the same element
 (typically `<html>`). If you put `data-os-theme` on an inner container while the enhancement
@@ -128,7 +132,7 @@ is never loaded by CSS. It has no dependencies and can be omitted entirely.
 | Attribute              | Values                                                                                                                                                            | Meaning                                                                                                        |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `data-os-theme`        | `modern-tactile` (default when absent); `windows-3.1`/`95`/`98`/`2000`/`xp`/`7`; `macos-system-6`/`system-7`/`8`/`9`/`aqua`/`leopard`/`lion`/`yosemite`/`big-sur` | Visual identity                                                                                                |
-| `data-os-fidelity`     | `faithful` (default), `modernized`, `contemporary`                                                                                                                | Enhancement preset                                                                                             |
+| `data-os-fidelity`     | `faithful` (default), `modernized`, `contemporary`                                                                                                                | Theme-specific enhancement preset (see `docs/architecture/enhancements.md`)                                    |
 | `data-os-enhancements` | space-separated: `hover focus transitions modern-spacing modern-colors modern-geometry modern-controls` (or `none`)                                               | Individual enhancements; overrides preset behavior only when `data-os-fidelity` is absent                      |
 | `data-os-depth`        | `subtle`, `balanced` (default), `pronounced`                                                                                                                      | Modern Tactile intensity only                                                                                  |
 | `data-os-variant`      | `blue` (default), `silver`, `olive`, `media-center`                                                                                                               | Windows XP Luna color scheme; ignored by other themes. Put on the same element as `data-os-theme="windows-xp"` |

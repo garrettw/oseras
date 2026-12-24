@@ -145,7 +145,9 @@ disabled uses the flat disabled button face.
 ## Fidelity versus enhancements
 
 Aero's native hover feedback lives in `os.theme` and appears in `faithful`; pressed states and
-the default-button glow are also native. Other enhancements are independent:
+the default-button glow are also native. `modernized` adds the hover enhancement, amplified
+focus and transitions; `contemporary` adds all applicable modules. Other enhancements are
+independent:
 
 - `hover`: adds a subtle `brightness(1.03)` filter on buttons/file button (Aero blue hover
   remains).

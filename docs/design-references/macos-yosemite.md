@@ -133,9 +133,10 @@ scrim (`rgb(0 0 0 / 28%)`). Native `<dialog>` supplies top layer, focus trap and
 ## Fidelity versus enhancements
 
 Faithful mode uses Yosemite's flat appearance; hover feedback and transitions are optional
-enhancement modules. `modern-spacing` enlarges controls/gaps, `modern-colors` maps accent and
-danger tokens, `modern-geometry` softens corners via radius tokens. Baseline focus rings are
-always visible independent of the focus enhancement.
+enhancement modules. `modernized` adds hover, amplified focus and transitions;
+`contemporary` adds `modern-spacing` (larger controls/gaps), `modern-colors` (accent/danger
+tokens) and `modern-geometry` (corner radius tokens). Baseline focus rings are always visible
+independent of the focus enhancement.
 
 ## Accessibility deviations, assumptions and simplifications
 

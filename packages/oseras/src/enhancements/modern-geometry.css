@@ -15,7 +15,8 @@
 
 :is(
     [data-os-enhancements~="modern-geometry"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
   )[data-os-theme="windows-95"]
   :is(
     .os-button,
@@ -27,7 +28,11 @@
     .os-well,
     .os-elevated
   ),
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="windows-95"]
   :is(
     .os-button,
@@ -44,10 +49,15 @@
 
 :is(
     [data-os-enhancements~="modern-geometry"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
   )[data-os-theme="windows-95"]
   :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate),
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="windows-95"]
   :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
   border-radius: 3px;
@@ -55,10 +65,15 @@
 
 :is(
     [data-os-enhancements~="modern-geometry"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
   )[data-os-theme="windows-95"]
   :is(.os-switch, .os-switch::before),
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="windows-95"]
   :is(.os-switch, .os-switch::before) {
   border-radius: 999px;
@@ -66,10 +81,15 @@
 
 :is(
     [data-os-enhancements~="modern-geometry"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
   )[data-os-theme="windows-95"]
   .os-range::-webkit-slider-thumb,
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="windows-95"]
   .os-range::-webkit-slider-thumb {
   border-radius: 4px;
@@ -77,10 +97,15 @@
 
 :is(
     [data-os-enhancements~="modern-geometry"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
   )[data-os-theme="windows-95"]
   .os-range::-moz-range-thumb,
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="windows-95"]
   .os-range::-moz-range-thumb {
   border-radius: 4px;
@@ -90,18 +115,28 @@
 
 :is(
     [data-os-enhancements~="modern-geometry"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
   )[data-os-theme="macos-system-6"]
   :is(.os-input, .os-textarea, .os-select, .os-raised, .os-recessed, .os-well, .os-elevated),
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="macos-system-6"]
   :is(.os-input, .os-textarea, .os-select, .os-raised, .os-recessed, .os-well, .os-elevated),
 :is(
     [data-os-enhancements~="modern-geometry"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
   )[data-os-theme="macos-system-7"]
   :is(.os-input, .os-textarea, .os-select, .os-raised, .os-recessed, .os-well, .os-elevated),
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="macos-system-7"]
   :is(.os-input, .os-textarea, .os-select, .os-raised, .os-recessed, .os-well, .os-elevated) {
   border-radius: 4px;
@@ -109,18 +144,28 @@
 
 :is(
     [data-os-enhancements~="modern-geometry"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
   )[data-os-theme="macos-system-6"]
   :is(.os-switch, .os-switch::before),
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="macos-system-6"]
   :is(.os-switch, .os-switch::before),
 :is(
     [data-os-enhancements~="modern-geometry"],
-    [data-os-fidelity="contemporary"]
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
   )[data-os-theme="macos-system-7"]
   :is(.os-switch, .os-switch::before),
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="macos-system-7"]
   :is(.os-switch, .os-switch::before) {
   border-radius: 999px;
@@ -130,9 +175,14 @@
 
 :is(
   [data-os-enhancements~="modern-geometry"],
-  [data-os-fidelity="contemporary"]
+  [data-os-fidelity="contemporary"],
+  [data-os-fidelity="modernized"]
 )[data-os-theme="macos-9"],
-:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]
+  )
   [data-os-theme="macos-9"] {
   --os-radius-control: 9px;
   --os-radius: 6px;
@@ -156,9 +206,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-3.1"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-3.1"]
   )
   :is(
@@ -178,9 +233,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-3.1"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-3.1"]
   )
   :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
@@ -190,9 +250,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-3.1"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-3.1"]
   )
   .os-switch {
@@ -202,9 +267,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-3.1"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-3.1"]
   )
   .os-switch::before {
@@ -214,9 +284,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-3.1"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-3.1"]
   )
   .os-range::-webkit-slider-thumb {
@@ -226,9 +301,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-3.1"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-3.1"]
   )
   .os-range::-moz-range-thumb {
@@ -240,9 +320,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-98"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-98"]
   )
   :is(
@@ -262,9 +347,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-98"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-98"]
   )
   :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
@@ -274,9 +364,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-98"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-98"]
   )
   .os-switch {
@@ -286,9 +381,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-98"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-98"]
   )
   .os-switch::before {
@@ -298,9 +398,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-98"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-98"]
   )
   .os-range::-webkit-slider-thumb {
@@ -310,9 +415,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-98"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-98"]
   )
   .os-range::-moz-range-thumb {
@@ -324,9 +434,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-2000"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-2000"]
   )
   :is(
@@ -346,9 +461,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-2000"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-2000"]
   )
   :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
@@ -358,9 +478,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-2000"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-2000"]
   )
   .os-switch {
@@ -370,9 +495,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-2000"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-2000"]
   )
   .os-switch::before {
@@ -382,9 +512,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-2000"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-2000"]
   )
   .os-range::-webkit-slider-thumb {
@@ -394,9 +529,14 @@
 :is(
     :is(
       [data-os-enhancements~="modern-geometry"],
-      [data-os-fidelity="contemporary"]
+      [data-os-fidelity="contemporary"],
+      [data-os-fidelity="modernized"]
     )[data-os-theme="windows-2000"],
-    :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+    :is(
+        [data-os-enhancements~="modern-geometry"],
+        [data-os-fidelity="contemporary"],
+        [data-os-fidelity="modernized"]
+      )
       [data-os-theme="windows-2000"]
   )
   .os-range::-moz-range-thumb {
@@ -540,4 +680,72 @@
   )
   :is(.os-checkbox, .os-checkbox:checked, .os-checkbox:indeterminate) {
   border-radius: 4px;
+}
+
+/* Contemporary/explicit geometry additions for themes without bespoke rules */
+
+:is(
+  [data-os-enhancements~="modern-geometry"],
+  [data-os-fidelity="contemporary"]
+)[data-os-theme="modern-tactile"],
+:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+  [data-os-theme="modern-tactile"] {
+  --os-radius: 8px;
+  --os-radius-small: 5px;
+  --os-radius-field: 6px;
+  --os-radius-control: 6px;
+}
+
+:is(
+  [data-os-enhancements~="modern-geometry"],
+  [data-os-fidelity="contemporary"]
+)[data-os-theme="windows-7"],
+:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+  [data-os-theme="windows-7"] {
+  --os-radius: 6px;
+  --os-radius-small: 3px;
+  --os-radius-field: 4px;
+  --os-radius-control: 5px;
+}
+
+:is(
+  [data-os-enhancements~="modern-geometry"],
+  [data-os-fidelity="contemporary"],
+  [data-os-fidelity="modernized"]:is([data-os-theme="macos-8"])
+)[data-os-theme="macos-8"],
+:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+  [data-os-theme="macos-8"],
+:is(
+    [data-os-enhancements~="modern-geometry"],
+    [data-os-fidelity="contemporary"],
+    [data-os-fidelity="modernized"]:is([data-os-theme="macos-8"])
+  )
+  [data-os-theme="macos-8"],
+:is([data-os-fidelity="modernized"]) [data-os-theme="macos-8"] {
+  --os-radius: 6px;
+  --os-radius-small: 4px;
+  --os-radius-field: 4px;
+  --os-radius-control: 6px;
+}
+
+:is(
+  [data-os-enhancements~="modern-geometry"],
+  [data-os-fidelity="contemporary"]
+)[data-os-theme="macos-yosemite"],
+:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+  [data-os-theme="macos-yosemite"] {
+  --os-radius: 8px;
+  --os-radius-field: 5px;
+  --os-radius-control: 8px;
+}
+
+:is(
+  [data-os-enhancements~="modern-geometry"],
+  [data-os-fidelity="contemporary"]
+)[data-os-theme="macos-big-sur"],
+:is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
+  [data-os-theme="macos-big-sur"] {
+  --os-radius: 11px;
+  --os-radius-field: 8px;
+  --os-radius-control: 10px;
 }

@@ -75,8 +75,9 @@ Platinum expression remains the separate `macos-8` theme.
 
 Faithful mode keeps the static Platinum appearance with native button shading. Hover and
 transitions are optional modules, modern spacing enlarges targets, modern colors remaps
-accent/danger tokens, and modern geometry rounds controls further. Baseline focus remains
-visible regardless of preset.
+accent/danger tokens, and modern geometry rounds controls further. `modernized` includes
+hover, amplified focus and modern geometry; `contemporary` adds transitions, spacing and
+colors. Baseline focus remains visible regardless of preset.
 
 ## Accessibility deviations and assumptions
 

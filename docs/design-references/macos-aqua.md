@@ -133,10 +133,10 @@ Optional enhancements:
 
 - `hover`: brightness lift on buttons/file picker; near-white field tint; underlined choice
   labels.
-- `focus`: wider 3px solid ring (on top of the already visible 3px translucent halo).
+- `focus`: wider 4px solid ring (on top of the already visible 3px translucent halo).
 - `transitions`: 120ms duration active (Aqua itself animated popup/button presses lightly).
 - `modern-spacing`: 2.4rem controls and larger gaps.
-- `modern-colors`: modern blue accent `#2c67ad`; note this is less saturated than Aqua's own
+- `modern-colors`: modern blue accent `#1259b0`; note this is less saturated than Aqua's own
   capsule gradient, which stays unchanged because it is part of the identity. For a more
   authentic Aqua accent without the enhancement, leave `modern-colors` off.
 - `modern-geometry`: softens field radius to 7px; button capsules stay capsules.

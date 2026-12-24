@@ -55,4 +55,5 @@
   .os-choice:not(:has(:disabled)):is(:hover, .os-is-hover)
   :is(.os-checkbox, .os-radio, .os-switch) {
   border-color: var(--os-edge-strong, var(--os-edge-dark));
+  filter: var(--os-hover-filter, brightness(1.04));
 }

@@ -106,13 +106,14 @@ the stone face without a separator line; native focus rings and embossed disable
 ## Fidelity versus enhancements
 
 Faithful default has no hover feedback, no transitions, square geometry and dense spacing.
-Optional modules:
+`modernized` adds hover, amplified focus, transitions and modern geometry; `contemporary`
+adds all applicable modules. Optional modules:
 
 - `hover`: brightness lift on buttons/file button, pale field tint, underlined choice labels.
-- `focus`: 3px solid ring in the focus color (amplified; navy in faithful tokens).
+- `focus`: 4px solid ring in the focus color (amplified; navy in faithful tokens).
 - `transitions`: enabled transitions, collapsed by reduced-motion baseline.
 - `modern-spacing`: 2.4rem controls and larger gaps.
-- `modern-colors`: contemporary blue accent `#2c67ad` and danger `#a92a22` tokens.
+- `modern-colors`: contemporary blue accent `#1259b0` and danger `#a8201a` tokens.
 - `modern-geometry`: 4px corners on controls/surfaces, 3px checkbox, pill switch, 4px thumb.
 
 ## Accessibility deviations, assumptions and simplifications

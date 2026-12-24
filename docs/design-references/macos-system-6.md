@@ -65,9 +65,11 @@ no colour except for the optional desktop grey approximated here as a flat mid-g
 ## Fidelity versus enhancements
 
 Faithful mode is intentionally static: no hover glow or transitions. The shared enhancements
-remain opt-in — hover/transitions add subtle brightness or timing, modern spacing enlarges
-targets, modern colors remap accent/danger tokens while retaining monochrome-shaped controls,
-and modern geometry rounds previously square fields. Focus visibility is always present at
+remain opt-in — hover darkens buttons/choice controls and tints editable fields light gray,
+transitions add 120ms timing, modern spacing enlarges targets, modern colors remap
+accent/danger tokens while retaining monochrome-shaped controls, and modern geometry rounds
+previously square fields. `modernized` includes hover, amplified focus and modern geometry;
+`contemporary` adds transitions, spacing and colors. Focus visibility is always present at
 baseline.
 
 ## Accessibility deviations and assumptions

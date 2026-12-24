@@ -21,13 +21,20 @@ const THEMES = [
 
 /*
  * Visual fixtures use the same static HTML board for every theme. Captures
- * cover the faithful appearance (no optional enhancements) and the fully
- * enhanced contemporary preset.
+ * cover the faithful appearance (no optional enhancements), the theme-specific
+ * modernized slate, and the fully enhanced contemporary preset.
  */
 for (const theme of THEMES) {
   test(`${theme}: faithful appearance`, async ({ page }) => {
     await page.goto(`/fixture/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
     await expect(page.locator("#fixture")).toHaveScreenshot(`${theme}-faithful.png`, {
+      animations: "disabled",
+    });
+  });
+
+  test(`${theme}: modernized enhancements`, async ({ page }) => {
+    await page.goto(`/fixture/?theme=${theme}&fidelity=modernized`, { waitUntil: "networkidle" });
+    await expect(page.locator("#fixture")).toHaveScreenshot(`${theme}-modernized.png`, {
       animations: "disabled",
     });
   });

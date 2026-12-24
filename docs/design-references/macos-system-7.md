@@ -66,9 +66,11 @@ button ring while keeping chrome monochrome.
 
 ## Fidelity versus enhancements
 
-Faithful mode keeps the static classic Mac appearance. Hover and transitions are optional,
-modern spacing enlarges targets, modern colors maps the accent/danger tokens, and modern
-geometry rounds formerly square fields. Keyboard focus remains visible at baseline.
+Faithful mode keeps the static classic Mac appearance. Hover (stronger darkening plus a pale
+blue field tint) and transitions (120ms) are optional; modern spacing enlarges targets, modern
+colors maps accent/danger tokens, and modern geometry rounds formerly square fields.
+`modernized` includes hover, amplified focus and modern geometry; `contemporary` adds
+transitions, spacing and colors. Keyboard focus remains visible at baseline.
 
 ## Accessibility deviations and assumptions
 
