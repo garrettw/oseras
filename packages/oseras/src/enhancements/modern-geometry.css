@@ -690,10 +690,10 @@
 )[data-os-theme="modern-tactile"],
 :is([data-os-enhancements~="modern-geometry"], [data-os-fidelity="contemporary"])
   [data-os-theme="modern-tactile"] {
-  --os-radius: 8px;
-  --os-radius-small: 5px;
-  --os-radius-field: 6px;
-  --os-radius-control: 6px;
+  --os-radius: 0.5rem;
+  --os-radius-small: 0.3125rem;
+  --os-radius-field: 0.375rem;
+  --os-radius-control: 0.375rem;
 }
 
 :is(

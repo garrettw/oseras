@@ -130,6 +130,35 @@ test("preset slates vary by theme and unsupported enhancements are disabled", as
   await expect(page.locator('[data-enhancement="modern-geometry"]')).toBeChecked();
 });
 
+test("playground layout follows measured header height and container width", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const header = page.locator(".pg-header");
+  const sidebar = page.locator(".pg-sidebar");
+  const stage = page.locator(".pg-stage");
+
+  await expect
+    .poll(async () => {
+      const height = await header.evaluate((el) => Math.ceil(el.getBoundingClientRect().height));
+      const variable = await page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue("--pg-header-h").trim(),
+      );
+      return variable === `${height}px`;
+    })
+    .toBe(true);
+
+  const headerHeight = await header.evaluate((el) => el.getBoundingClientRect().height);
+  const sidebarTop = await sidebar.evaluate((el) => parseFloat(getComputedStyle(el).top));
+  expect(sidebarTop).toBeGreaterThan(headerHeight);
+  await expect(stage).toHaveCSS("border-radius", "10px");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(stage).toHaveCSS("border-radius", "8px");
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(false);
+});
+
 test("token tuning applies inline CSS custom properties and updates generated CSS", async ({
   page,
 }) => {

@@ -173,6 +173,13 @@ used).
   enhancement hooks (`--os-hover-filter`, `--os-transition-duration`).
 - Any `var(--os-*)` reference without a fallback must be declared in `index.css`; a test
   enforces this. Prefer fallbacks for hook tokens that only enhancements use.
+- **Unit policy:** Modern Tactile tokens/components and playground chrome use `rem` for
+  spacing/control sizing and `clamp()` with `rem` bounds; historical themes keep period `px`
+  values where pixel fidelity matters. Playground layout tracks use `minmax()`/`clamp()` and
+  stage internals use container queries; sticky offsets derive from the measured
+  `--pg-header-h` variable. Borders/bevels keep integer `px` widths (normally `1px`); avoid
+  fractional, `rem`, or keyword (`thin`) borders. The fixture's fixed regression board and
+  theme-preview swatches intentionally stay in `px`.
 - Stylelint enforces class pattern `^(os|pg|is)-...` and custom property pattern
   `^(os|win|win7|win31|win98|win2k|mac|macos|aqua|xp|leopard|lion|yos|bigsur|pg)-...` (note: theme-local vars like
   `--win-face`, `--xp-hover-glow`, `--leopard-ink`, `--lion-blue-face`, `--mac-*`, `--aqua-*`, `--pg-*`

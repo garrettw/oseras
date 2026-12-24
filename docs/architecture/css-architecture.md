@@ -92,6 +92,23 @@ same element.
   in the `prefers-reduced-motion` baseline (documented `!important` to defeat arbitrary user
   animations).
 
+## Units, scaling and layout resilience
+
+- Modern Tactile tokens/components and the playground chrome express spacing, type,
+  control sizing and radii in `rem`, with fluid values using `clamp()` and `rem` bounds.
+- Historical themes retain period-faithful `px` values where pixel fidelity matters
+  (especially Windows 3.1/95/98 and early Mac scales). Existing flexible dialog dimensions
+  may use `rem`, but don't convert period metrics to `rem` merely to chase display scaling.
+- Layouts avoid brittle fixed offsets: the playground shell uses a clamped sidebar track
+  (`minmax()`/`clamp()`), stage internals respond with container queries, and the sticky
+  sidebar offset/max-height derive from a JS-measured `--pg-header-h` (with a rem fallback).
+- Borders and bevels use integer `px` widths, normally `1px`; avoid `0.5px`, `thin`, or
+  `rem` borders. Use CSS shadows, gradients and inline SVG for depth and detail. The fixed
+  visual-regression fixture and theme-preview swatches intentionally keep `px` dimensions.
+
+Fractional DPR/OS scaling cannot be cancelled reliably from CSS; these conventions make
+layouts resilient and avoid introducing extra blur rather than pretending to normalize DPR.
+
 ## Build and exports
 
 `scripts/build.mjs` defines the manifest:

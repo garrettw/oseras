@@ -76,7 +76,7 @@ are unchanged.
 
 ## Geometry and typography
 
-- Control radius: 5px (default), small 3px. Pills for switches (999px).
+- Control radius: 5px (0.3125rem default token), small 3px; radii use `rem` tokens so they scale with root type. Pills for switches (999px).
 - Default control height: 2rem; text inputs, selects and buttons share the same height and 0.35rem
   × 0.65rem padding so rows align.
 - Font: contemporary system sans stack (`ui-sans-serif, system-ui, …`); 0.875rem base, 0.8125rem

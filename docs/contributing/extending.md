@@ -119,6 +119,16 @@ playground **Optional JavaScript** toggle if it affects the demo.
 5. If the module only exposes token hooks, prefer using variables themes already define and
    supply fallbacks (`var(--os-…, fallback)`).
 
+## Units and layout
+
+- Use `rem` for spacing/control sizing and `clamp()` with `rem` bounds in Modern Tactile
+  and playground chrome. Keep period `px` metrics in historical themes.
+- Keep border/bevel widths as integer `px` values; do not add fractional, `rem`, or keyword
+  borders.
+- Prefer flexible tracks (`minmax()`, `clamp()`) and container queries over hardcoded
+  offsets. Sticky playground offsets use `--pg-header-h`, which is measured on resize.
+- The `/fixture/` board and theme swatches are intentionally fixed `px` reproductions.
+
 ## Adding a design token
 
 - Add it to every theme's `tokens.css` (each theme explicitly declares the full contract, no

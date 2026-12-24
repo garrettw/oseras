@@ -826,11 +826,35 @@ document.getElementById("pg-share")?.addEventListener("click", () => {
   void copyText(window.location.href, "Configuration link copied");
 });
 
+/* Header measurement ------------------------------------------------------- */
+
+function measureHeaderHeight() {
+  const header = document.querySelector<HTMLElement>(".pg-header");
+  if (!header) return;
+  const height = Math.ceil(header.getBoundingClientRect().height);
+  document.documentElement.style.setProperty("--pg-header-h", `${height}px`);
+}
+
+let headerObserver: ResizeObserver | null = null;
+
+function observeHeaderHeight() {
+  measureHeaderHeight();
+  const header = document.querySelector<HTMLElement>(".pg-header");
+  if (!header) return;
+  if ("ResizeObserver" in window) {
+    headerObserver = new ResizeObserver(measureHeaderHeight);
+    headerObserver.observe(header);
+  } else {
+    window.addEventListener("resize", measureHeaderHeight);
+  }
+}
+
 /* Boot ---------------------------------------------------------------------- */
 
 document.querySelectorAll<HTMLInputElement>("[data-indeterminate]").forEach((el) => {
   el.indeterminate = true;
 });
 
+observeHeaderHeight();
 parseUrl();
 applyStage();
