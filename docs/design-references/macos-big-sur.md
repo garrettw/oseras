@@ -155,3 +155,7 @@ visible.
 - Oseras' earlier flat Mac theme (`macos-yosemite`) used as structural baseline, reworked for
   Big Sur's San Francisco typography, 24px controls, 10px rounded windows, blue-segment
   selects and compact switch. No Apple assets are redistributed.
+
+## Extended components
+
+Big Sur carries the rounded light chrome further: rounded tab strip, slim blue progress fill, overlay scrollbar thumbs, rounded group boxes/lists/menus, blue selection and a 12px rounded borderless window with compact top-left traffic lights in **close, minimize, full screen** order (close mandatory; others optional; all brighten on hover). Add `.os-window--inactive` to show neutral gray traffic lights that reveal color when the control cluster is hovered or focused. Cross-checked against the GUIdebook Mac OS gallery (`https://guidebookgallery.org/screenshots`) and Big Sur HIG conventions.

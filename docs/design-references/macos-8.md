@@ -91,3 +91,7 @@ rounds corners further. `modernized` includes hover, amplified focus and modern 
 5. **Selects:** open lists are browser-rendered; the closed control uses an inline SVG glyph.
 6. **Fonts and assets:** Charcoal is not bundled; fallbacks are system sans-serif faces. All
    icons are inline SVG/CSS.
+
+## Extended components
+
+Early Platinum components use compact gray gradient tabs, blue gradient progress fill, beveled gray scrollbars with black arrow glyphs, etched separators/group boxes, blue `#2f62b8` list/table/menu selection, gradient table headers and a pinstriped gray window title bar with a left square close box and optional top-right gray roll-up box that stays gray but brightens on hover (`.os-window__control--wide` for elongated roll-up variants). Cross-checked against the GUIdebook Mac OS gallery (`https://guidebookgallery.org/screenshots`).

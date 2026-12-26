@@ -27,3 +27,27 @@
   outline: 4px solid var(--os-focus-ring-color);
   outline-offset: 2px;
 }
+
+:is(
+    [data-os-enhancements~="focus"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  .os-tab__input:focus-visible
+  + .os-tab,
+:is(
+    [data-os-enhancements~="focus"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  :is(
+    .os-window__control,
+    .os-menu__item,
+    .os-menubar__item,
+    button.os-list__item,
+    a.os-list__item,
+    .os-scroll
+  ):focus-visible {
+  outline: 4px solid var(--os-focus-ring-color);
+  outline-offset: 2px;
+}

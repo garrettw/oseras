@@ -86,3 +86,7 @@ baseline.
    arrows, check mark and radio dot are inline CSS/SVG drawings.
 6. **Selects** are native `<select>` controls with a CSS-drawn right-hand arrow/separator; the
    opened list is browser-drawn.
+
+## Extended components
+
+Extended components stay strictly 1-bit: square black-outlined tabs, a solid black progress fill in a white sunken trough, white scrollbars with black arrow boxes, 1px black separators, square group boxes, inverted black selection in lists/tables/menus/menu bars, and a 2px black window frame with a striped title bar, centered title, a single square close box at top-left and an optional top-right roll-up box (always gray on hover with no hover effect; add `.os-window__control--wide` for the elongated variant on versions/windows that used it). Cross-checked against the GUIdebook Mac OS gallery (`https://guidebookgallery.org/screenshots`).

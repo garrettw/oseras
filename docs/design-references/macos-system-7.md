@@ -86,3 +86,7 @@ transitions, spacing and colors. Keyboard focus remains visible at baseline.
    inline CSS/SVG drawings.
 6. **Selects:** native `<select>` controls with CSS-drawn arrow/separator; open lists are
    browser-rendered.
+
+## Extended components
+
+System 7 keeps 1px black chrome and adds the blue `#2f62b8` highlight to tabs, progress fill, list/table rows, menu selections and window controls; scrollbars remain white with black arrow boxes; window chrome keeps the striped title bar with a left square close box and optional top-right gray roll-up box (no hover effect, as in System 6/7; `.os-window__control--wide` gives the elongated variant) with a 2px hard shadow. Cross-checked against the GUIdebook Mac OS gallery (`https://guidebookgallery.org/screenshots`).

@@ -167,3 +167,7 @@ independent of the focus enhancement.
   surfaces, titlebar proportions and traffic-light placement.
 - Oseras' earlier Mac themes used as structural baseline for complete component coverage.
   No Apple assets, fonts, icons or screenshots are bundled or redistributed.
+
+## Extended components
+
+Yosemite components are flat and airy: borderless tab strip with a white active tab, slim blue rounded progress fill, overlay thin scrollbar thumbs, hairline separators/group boxes, white list/table surfaces with blue selection, translucent white menus and a borderless rounded window with centered title and top-left round traffic lights in **close, minimize, full screen** order (close mandatory; others optional; all brighten on hover). Cross-checked against the GUIdebook Mac OS gallery (`https://guidebookgallery.org/screenshots`) and Yosemite HIG conventions.

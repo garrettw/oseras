@@ -265,7 +265,7 @@ used).
   switching themes with a preset active, recompute the theme's slate; in custom mode drop
   unsupported modules.
 - State lives in vanilla TypeScript (`src/scripts/playground.ts`). URL parameters:
-  `theme`, `fidelity` (`faithful|modernized|contemporary|custom`), `enh` (comma list, only with
+  `theme`, `fidelity` (`default|faithful|modernized|contemporary|custom`), `enh` (comma list, only with
   custom), `depth`, `variant` (Windows XP: `blue|silver|olive|media-center`), `scripted` (`0`
   disables the optional fidelity script; on by default), `surface`, `accent`, `edge`, `shadow`,
   `radius` (tokens only when Modern Tactile is active; hex colors without `#` or encoded `#` both parse because URLSearchParams
@@ -382,6 +382,9 @@ used).
   in later macOS styling. The glossy blue is CSS gradients, not images.
 - Fonts are never bundled. Theme font stacks fall back gracefully; original system fonts
   (MS Sans Serif, Charcoal, Geneva, Lucida Grande) are not distributed.
+- Modern Tactile is an original identity, not a historical recreation, so it has no
+  `faithful` preset; its base state is `default` (`data-os-fidelity` omitted or `"default"`).
+  Historical themes use `faithful`.
 - Package name `@oseras/css` is provisional; nothing is published to npm. Do not assume
   ownership or publish without verifying.
 - When changing token values, remember `apps/playground/src/scripts/playground.ts` has default

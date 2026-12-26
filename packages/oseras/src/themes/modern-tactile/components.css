@@ -516,3 +516,261 @@
   border-top: 1px solid var(--os-edge-mid);
   border-radius: 0 0 calc(var(--os-radius) + 2px) calc(var(--os-radius) + 2px);
 }
+
+/* Tabs -------------------------------------------------------------------- */
+
+.os-tabs {
+  column-gap: 0.2rem;
+}
+
+.os-tab {
+  margin-bottom: -1px;
+  padding: 0.3rem 0.7rem;
+  border-bottom-color: transparent;
+  border-radius: var(--os-radius-control) var(--os-radius-control) 0 0;
+}
+
+.os-tab__input:checked + .os-tab {
+  color: var(--os-color-text);
+  background: var(--os-color-surface);
+  border-color: var(--os-edge-dark);
+  border-bottom-color: var(--os-color-surface);
+}
+
+.os-tab-panel {
+  padding: 0.9rem 1rem;
+  background: var(--os-color-surface);
+  border-color: var(--os-edge-mid);
+  border-radius: 0 var(--os-radius) var(--os-radius) var(--os-radius);
+  box-shadow: var(--os-shadow-recessed);
+}
+
+/* Progress ---------------------------------------------------------------- */
+
+.os-progress {
+  height: 0.9rem;
+  background: var(--os-color-recessed);
+  border-color: var(--os-edge-dark);
+  border-radius: var(--os-radius-pill);
+  box-shadow: var(--os-shadow-field);
+}
+
+.os-progress::-webkit-progress-bar {
+  background: var(--os-color-recessed);
+  border-radius: var(--os-radius-pill);
+}
+
+.os-progress::-webkit-progress-value {
+  background: var(--os-color-accent);
+  border-radius: var(--os-radius-pill);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%);
+}
+
+.os-progress::-moz-progress-bar {
+  background: var(--os-color-accent);
+  border-radius: var(--os-radius-pill);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%);
+}
+
+/* Scrollbars -------------------------------------------------------------- */
+
+.os-scroll {
+  padding: 0.15rem;
+  background: var(--os-color-field);
+  border-color: var(--os-edge-dark);
+}
+
+.os-scroll::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+.os-scroll::-webkit-scrollbar-track {
+  background: var(--os-color-recessed);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 2px var(--os-inner-shadow-tint);
+}
+
+.os-scroll::-webkit-scrollbar-thumb {
+  background: var(--os-color-raised);
+  border: 1px solid var(--os-edge-dark);
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px 0 var(--os-highlight),
+    0 1px 1px var(--os-shadow-tint);
+}
+
+.os-scroll::-webkit-scrollbar-corner {
+  background: var(--os-color-recessed);
+}
+
+.os-scroll::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Separators -------------------------------------------------------------- */
+
+.os-separator {
+  border-top-color: var(--os-edge-mid);
+  box-shadow: 0 1px 0 var(--os-edge-light);
+}
+
+.os-separator--vertical {
+  border-left-color: var(--os-edge-mid);
+  box-shadow: 1px 0 0 var(--os-edge-light);
+}
+
+/* Group boxes ------------------------------------------------------------- */
+
+.os-groupbox {
+  padding: 0.85rem 0.9rem 0.9rem;
+  background: var(--os-color-surface);
+  border-color: var(--os-edge-mid);
+  border-radius: var(--os-radius);
+  box-shadow: inset 0 1px 0 var(--os-highlight);
+}
+
+.os-groupbox__legend {
+  padding: 0 0.4rem;
+  font-weight: 600;
+  color: var(--os-color-accent);
+}
+
+/* Lists ------------------------------------------------------------------- */
+
+.os-list {
+  padding: 0.125rem;
+  background: var(--os-color-field);
+  border-color: var(--os-edge-dark);
+  border-radius: var(--os-radius-field);
+}
+
+.os-list__item {
+  border-radius: var(--os-radius-small);
+}
+
+.os-list__item:is([aria-selected="true"], [aria-current="true"], .os-is-selected) {
+  background: var(--os-color-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%);
+}
+
+/* Tables ------------------------------------------------------------------ */
+
+.os-table-wrap {
+  border-radius: var(--os-radius-field);
+}
+
+.os-table thead th {
+  color: var(--os-color-text);
+  background: var(--os-color-recessed);
+  border-bottom-color: var(--os-edge-dark);
+}
+
+/* Menus ------------------------------------------------------------------- */
+
+.os-menu {
+  padding: 0.2rem;
+  background: var(--os-color-raised);
+  border-color: var(--os-edge-dark);
+  border-radius: var(--os-radius);
+  box-shadow:
+    var(--os-shadow-overlay),
+    inset 0 1px 0 var(--os-highlight);
+}
+
+.os-menu__item {
+  border-radius: var(--os-radius-small);
+}
+
+.os-menu__item:not(:disabled):is(:hover, .os-is-hover) {
+  background: var(--os-color-accent);
+  color: var(--os-color-accent-text);
+}
+
+.os-menu__separator {
+  border-top-color: var(--os-edge-mid);
+  box-shadow: 0 1px 0 var(--os-edge-light);
+}
+
+.os-menubar {
+  background: var(--os-color-surface);
+  border-bottom-color: var(--os-edge-mid);
+  box-shadow: inset 0 1px 0 var(--os-highlight);
+}
+
+.os-menubar__item {
+  border-radius: var(--os-radius-small);
+}
+
+.os-menubar__item:is(:hover, [aria-current="true"], .os-is-active) {
+  background: var(--os-color-accent);
+  color: var(--os-color-accent-text);
+}
+
+/* Window chrome ----------------------------------------------------------- */
+
+.os-window {
+  background: var(--os-color-surface);
+  border-color: var(--os-edge-dark);
+  border-radius: calc(var(--os-radius) + 2px);
+  box-shadow:
+    var(--os-shadow-overlay),
+    inset 0 1px 0 var(--os-highlight);
+}
+
+.os-window__titlebar {
+  min-height: 2.2rem;
+  padding: 0.3rem 0.45rem;
+  background: var(--os-color-surface);
+  border-bottom-color: var(--os-edge-mid);
+  box-shadow: inset 0 1px 0 var(--os-highlight);
+}
+
+.os-window__icon {
+  background: var(--os-color-accent);
+  border-color: var(--os-color-accent-strong);
+  border-radius: var(--os-radius-small);
+}
+
+.os-window__title {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--os-color-text);
+}
+
+.os-window__control {
+  width: 1.45rem;
+  height: 1.35rem;
+  color: var(--os-color-text-muted);
+  background: var(--os-color-raised);
+  border-color: var(--os-edge-mid);
+  border-radius: var(--os-radius-small);
+  box-shadow:
+    0 1px 0 rgb(18 25 38 / 5%),
+    inset 0 1px 0 var(--os-highlight);
+}
+
+.os-window__control:hover {
+  color: var(--os-color-text);
+  background: var(--os-color-raised-hover);
+}
+
+.os-window__control--close:hover {
+  color: #fff;
+  background: var(--os-color-danger);
+  border-color: #851e17;
+}
+
+.os-window__control:active {
+  box-shadow: var(--os-shadow-control-active);
+}
+
+.os-window__body {
+  padding: 0.9rem 1rem;
+  background: var(--os-color-surface);
+}
+
+.os-window__statusbar {
+  background: var(--os-color-surface);
+  border-top-color: var(--os-edge-mid);
+}

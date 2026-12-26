@@ -118,6 +118,7 @@ const themes = [
 ];
 
 const presets = [
+  { id: "default", label: "Default", desc: "Modern Tactile's original appearance; no optional enhancements." },
   { id: "faithful", label: "Faithful", desc: "Historical appearance, no optional enhancements." },
   { id: "modernized", label: "Modernized", desc: "Hover, amplified focus and transitions added." },
   { id: "contemporary", label: "Contemporary", desc: "All enhancements: interaction, spacing, colors, geometry." },
@@ -261,6 +262,86 @@ const primitiveCode = `
 <hr class="os-divider">
 <div class="os-raised os-pinstripe">Pinstripe utility</div>
 `;
+
+const tabsCode = `
+<div class="os-tabs" role="group" aria-label="Settings views">
+  <div class="os-tab-item">
+    <input class="os-tab__input" type="radio" name="settings-view" id="tab-general" checked>
+    <label class="os-tab" for="tab-general">General</label>
+    <section class="os-tab-panel" aria-label="General settings">
+      <p>General preferences for this workspace.</p>
+    </section>
+  </div>
+  <div class="os-tab-item">
+    <input class="os-tab__input" type="radio" name="settings-view" id="tab-advanced">
+    <label class="os-tab" for="tab-advanced">Advanced</label>
+    <section class="os-tab-panel" aria-label="Advanced settings">
+      <p>Advanced options and diagnostics.</p>
+    </section>
+  </div>
+</div>
+`;
+
+const dataCode = `
+<fieldset class="os-groupbox">
+  <legend class="os-groupbox__legend">Sync preferences</legend>
+  <label class="os-choice" for="sync-enabled">
+    <input class="os-checkbox" id="sync-enabled" type="checkbox" checked>
+    <span class="os-choice__text">Keep projects in sync</span>
+  </label>
+</fieldset>
+
+<progress class="os-progress" value="62" max="100" aria-label="Upload progress">62%</progress>
+
+<ul class="os-list" aria-label="Project files">
+  <li class="os-list__item os-is-selected">Brief.md <span class="os-list__meta">now</span></li>
+  <li class="os-list__item">Budget.csv <span class="os-list__meta">2m</span></li>
+</ul>
+
+<div class="os-table-wrap">
+  <table class="os-table">
+    <thead>
+      <tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col" class="os-table__num">Seats</th></tr>
+    </thead>
+    <tbody>
+      <tr class="os-table__row--selected"><td>Ada Lovelace</td><td>Owner</td><td class="os-table__num">4</td></tr>
+    </tbody>
+  </table>
+</div>
+`;
+
+const menuCode = `
+<nav class="os-menubar" aria-label="Application menu">
+  <button class="os-menubar__item" type="button">File</button>
+  <button class="os-menubar__item" type="button" aria-current="true">Edit</button>
+  <button class="os-menubar__item" type="button">View</button>
+</nav>
+
+<ul class="os-menu" aria-label="File actions">
+  <li><button class="os-menu__item" type="button">New <span class="os-menu__shortcut">Ctrl+N</span></button></li>
+  <li><button class="os-menu__item" type="button">Open</button></li>
+  <li class="os-menu__separator" aria-hidden="true"></li>
+  <li><button class="os-menu__item" type="button" disabled>Rename</button></li>
+</ul>
+`;
+
+const windowCode = `
+<section class="os-window" aria-labelledby="window-title">
+  <header class="os-window__titlebar">
+    <span class="os-window__icon" aria-hidden="true"></span>
+    <h2 class="os-window__title" id="window-title">Project workspace</h2>
+    <div class="os-window__controls">
+      <button class="os-window__control os-window__control--menu" type="button" aria-label="Control menu">≡</button>
+      <button class="os-window__control os-window__control--rollup" type="button" aria-label="Roll up window">⌃</button>
+      <button class="os-window__control os-window__control--min" type="button" aria-label="Minimize window">−</button>
+      <button class="os-window__control os-window__control--max" type="button" aria-label="Maximize or full screen window">□</button>
+      <button class="os-window__control os-window__control--close" type="button" aria-label="Close window">×</button>
+    </div>
+  </header>
+  <div class="os-window__body">Window client area.</div>
+  <footer class="os-window__statusbar"><span>Ready</span><span>3 items</span></footer>
+</section>
+`;
 ---
 
 <Base>
@@ -281,6 +362,10 @@ const primitiveCode = `
       <a href="#states">States</a>
       <a href="#dialogs">Dialogs</a>
       <a href="#surfaces">Surfaces</a>
+      <a href="#tabs">Tabs</a>
+      <a href="#data">Data</a>
+      <a href="#menus">Menus</a>
+      <a href="#windows">Windows</a>
     </nav>
 
     <div class="pg-header__actions">
@@ -337,12 +422,13 @@ const primitiveCode = `
         <p class="pg-panel__hint">Convenience bundles tuned per theme — each theme defines its own enhancement slate.</p>
         <div class="pg-segmented" role="group" aria-label="Fidelity preset">
           {
-            presets.map((preset, index) => (
+            presets.map((preset) => (
               <button
                 type="button"
                 class="pg-segment"
                 data-fidelity={preset.id}
-                aria-pressed={index === 0 ? "true" : "false"}
+                aria-pressed={preset.id === "default" ? "true" : "false"}
+                hidden={preset.id === "faithful"}
                 title={preset.desc}
               >
                 {preset.label}
@@ -351,7 +437,7 @@ const primitiveCode = `
           }
         </div>
         <p class="pg-panel__note" id="pg-fidelity-note">
-          Faithful: historical appearance and interaction conventions. Accessibility focus remains.
+          Default: original Modern Tactile appearance; optional enhancements are off. This is not a historical recreation.
         </p>
       </section>
 
@@ -455,7 +541,6 @@ const primitiveCode = `
         class="pg-stage os-scope"
         id="pg-stage"
         data-os-theme="modern-tactile"
-        data-os-fidelity="faithful"
         data-os-depth="balanced"
       >
         <div class="pg-stage__bar">
@@ -468,7 +553,7 @@ const primitiveCode = `
           <div class="pg-stage__badges" aria-live="polite">
             <span class="pg-badge" id="pg-badge-theme">modern-tactile</span>
             <span class="pg-badge" id="pg-badge-variant" data-pg-only="windows-xp" hidden>Luna Blue</span>
-            <span class="pg-badge" id="pg-badge-fidelity">faithful</span>
+            <span class="pg-badge" id="pg-badge-fidelity">default</span>
             <span class="pg-badge" id="pg-badge-depth" data-pg-only="modern-tactile">depth: balanced</span>
           </div>
         </div>
@@ -854,6 +939,131 @@ const primitiveCode = `
               or background artwork are used to simulate bevels. The only embedded graphics are
               small SVG icons (check marks, arrows, search glyph) drawn in code.
             </p>
+          </Example>
+
+          <Example id="tabs" title="Tabs, progress &amp; separators" description="Radio-backed CSS tabs with native keyboard behavior, native progress bars, and horizontal/vertical separators." code={tabsCode}>
+            <div class="pg-cols">
+              <div>
+                <div class="os-tabs" role="group" aria-label="Demo settings views">
+                  <div class="os-tab-item">
+                    <input class="os-tab__input" type="radio" name="demo-settings-view" id="demo-tab-general" checked />
+                    <label class="os-tab" for="demo-tab-general">General</label>
+                    <section class="os-tab-panel" aria-label="General settings">
+                      <p class="pg-note">General preferences for this workspace.</p>
+                    </section>
+                  </div>
+                  <div class="os-tab-item">
+                    <input class="os-tab__input" type="radio" name="demo-settings-view" id="demo-tab-advanced" />
+                    <label class="os-tab" for="demo-tab-advanced">Advanced</label>
+                    <section class="os-tab-panel" aria-label="Advanced settings">
+                      <p class="pg-note">Advanced options and diagnostics.</p>
+                    </section>
+                  </div>
+                  <div class="os-tab-item">
+                    <input class="os-tab__input" type="radio" name="demo-settings-view" id="demo-tab-profiles" />
+                    <label class="os-tab" for="demo-tab-profiles">Profiles</label>
+                    <section class="os-tab-panel" aria-label="Profile settings">
+                      <p class="pg-note">Saved profiles and shortcuts.</p>
+                    </section>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <progress class="os-progress" value="62" max="100" aria-label="Upload progress">62%</progress>
+                <hr class="os-separator" />
+                <div class="pg-row">
+                  <span class="pg-note">Left item</span>
+                  <div class="os-separator os-separator--vertical" role="separator" aria-orientation="vertical"></div>
+                  <span class="pg-note">Right item</span>
+                </div>
+              </div>
+            </div>
+          </Example>
+
+          <Example id="data" title="Group boxes, lists, scrollbars &amp; tables" description="Fieldset group boxes, selectable list rows, theme-drawn scrollbars and data tables." code={dataCode}>
+            <div class="pg-cols">
+              <fieldset class="os-groupbox">
+                <legend class="os-groupbox__legend">Sync preferences</legend>
+                <label class="os-choice" for="demo-sync-enabled">
+                  <input class="os-checkbox" id="demo-sync-enabled" type="checkbox" checked />
+                  <span class="os-choice__text">Keep projects in sync</span>
+                </label>
+              </fieldset>
+              <ul class="os-list" aria-label="Demo project files">
+                <li class="os-list__item os-is-selected">Brief.md <span class="os-list__meta">now</span></li>
+                <li class="os-list__item">Budget.csv <span class="os-list__meta">2m</span></li>
+                <li class="os-list__item" aria-disabled="true">Archive.zip <span class="os-list__meta">1h</span></li>
+              </ul>
+            </div>
+            <div class="pg-grid" style="margin-top: 1rem">
+              <div class="os-scroll" tabindex="0" aria-label="Scrollable file list">
+                <ul class="os-list" aria-label="Scrollable files">
+                  {["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel"].map((name, index) => (
+                    <li class={`os-list__item ${index === 0 ? "os-is-selected" : ""}`}>{name}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="os-table-wrap">
+                <table class="os-table">
+                  <caption class="os-table__caption">Team seats</caption>
+                  <thead>
+                    <tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col" class="os-table__num">Seats</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="os-table__row--selected"><td>Ada Lovelace</td><td>Owner</td><td class="os-table__num">4</td></tr>
+                    <tr><td>Grace Hopper</td><td>Editor</td><td class="os-table__num">2</td></tr>
+                    <tr><td>Alan Turing</td><td>Viewer</td><td class="os-table__num">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </Example>
+
+          <Example id="menus" title="Menu bar &amp; menus" description="Horizontal application menu bars and vertical menu panels with shortcuts, separators and disabled items." code={menuCode}>
+            <nav class="os-menubar" aria-label="Demo application menu">
+              <button class="os-menubar__item" type="button">File</button>
+              <button class="os-menubar__item" type="button" aria-current="true">Edit</button>
+              <button class="os-menubar__item" type="button">View</button>
+              <button class="os-menubar__item" type="button">Help</button>
+            </nav>
+            <div class="pg-row" style="margin-top: 0.75rem; align-items: flex-start">
+              <ul class="os-menu" aria-label="Demo file actions">
+                <li><button class="os-menu__item" type="button">New <span class="os-menu__shortcut">Ctrl+N</span></button></li>
+                <li><button class="os-menu__item" type="button">Open <span class="os-menu__shortcut">Ctrl+O</span></button></li>
+                <li class="os-menu__separator" aria-hidden="true"></li>
+                <li><button class="os-menu__item" type="button" disabled>Rename</button></li>
+                <li><button class="os-menu__item" type="button">Delete <span class="os-menu__shortcut">Del</span></button></li>
+              </ul>
+              <ul class="os-menu" aria-label="Demo view options">
+                <li><button class="os-menu__item" type="button">Zoom in <span class="os-menu__shortcut">Ctrl++</span></button></li>
+                <li><button class="os-menu__item" type="button">Zoom out <span class="os-menu__shortcut">Ctrl+−</span></button></li>
+                <li class="os-menu__separator" aria-hidden="true"></li>
+                <li><button class="os-menu__item" type="button">Full screen <span class="os-menu__shortcut">F11</span></button></li>
+              </ul>
+            </div>
+          </Example>
+
+          <Example id="windows" title="Window chrome" description="Theme-specific title bars, ordered window controls (optional buttons may be omitted), client areas and status bars." code={windowCode}>
+            <section class="os-window" aria-labelledby="demo-window-title">
+              <header class="os-window__titlebar">
+                <span class="os-window__icon" aria-hidden="true"></span>
+                <h2 class="os-window__title" id="demo-window-title">Project workspace</h2>
+                <div class="os-window__controls">
+                  <button class="os-window__control os-window__control--menu" type="button" aria-label="Control menu"><span class="os-window__glyph" aria-hidden="true">≡</span></button>
+                  <button class="os-window__control os-window__control--rollup" type="button" aria-label="Roll up window"><span class="os-window__glyph" aria-hidden="true">⌃</span></button>
+                  <button class="os-window__control os-window__control--min" type="button" aria-label="Minimize window"><span class="os-window__glyph" aria-hidden="true">−</span></button>
+                  <button class="os-window__control os-window__control--max" type="button" aria-label="Maximize or full screen window"><span class="os-window__glyph" aria-hidden="true">□</span></button>
+                  <button class="os-window__control os-window__control--close" type="button" aria-label="Close window"><span class="os-window__glyph" aria-hidden="true">×</span></button>
+                </div>
+              </header>
+              <div class="os-window__body">
+                <p class="pg-note">Window client area with theme-owned typography and surface treatment.</p>
+              </div>
+              <footer class="os-window__statusbar">
+                <span>Ready</span>
+                <span>3 items</span>
+              </footer>
+            </section>
           </Example>
 
           <section class="pg-card" id="tokens-live" aria-labelledby="pg-tokens-title">

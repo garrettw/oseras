@@ -7,7 +7,7 @@
 
 import { destroyFidelity, initFidelity, refreshFidelity } from "@oseras/css/optional/fidelity.js";
 
-type Fidelity = "faithful" | "modernized" | "contemporary" | "custom";
+type Fidelity = "faithful" | "default" | "modernized" | "contemporary" | "custom";
 type Depth = "subtle" | "balanced" | "pronounced";
 type XpVariant = "blue" | "silver" | "olive" | "media-center";
 
@@ -67,97 +67,102 @@ const CLASSIC_GEOMETRY_MODERNIZED = ["hover", "focus", "transitions", "modern-ge
 const INSTANT_GEOMETRY_MODERNIZED = ["hover", "focus", "modern-geometry"] as const;
 const STANDARD_MODERNIZED = ["hover", "focus", "transitions"] as const;
 
-const THEME_PRESETS: Record<
-  string,
-  Record<"faithful" | "modernized" | "contemporary", string[]>
-> = {
+const THEME_PRESETS: Record<string, Record<"base" | "modernized" | "contemporary", string[]>> = {
   "modern-tactile": {
-    faithful: [],
+    base: [],
     modernized: [...STANDARD_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "windows-3.1": {
-    faithful: [],
+    base: [],
     modernized: [...INSTANT_GEOMETRY_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE, "modern-controls"],
   },
   "windows-95": {
-    faithful: [],
+    base: [],
     modernized: [...CLASSIC_GEOMETRY_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "windows-98": {
-    faithful: [],
+    base: [],
     modernized: [...CLASSIC_GEOMETRY_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "windows-2000": {
-    faithful: [],
+    base: [],
     modernized: [...CLASSIC_GEOMETRY_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "windows-xp": {
-    faithful: [],
+    base: [],
     modernized: [...STANDARD_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "windows-7": {
-    faithful: [],
+    base: [],
     modernized: [...STANDARD_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "macos-system-6": {
-    faithful: [],
+    base: [],
     modernized: [...INSTANT_GEOMETRY_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "macos-system-7": {
-    faithful: [],
+    base: [],
     modernized: [...INSTANT_GEOMETRY_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "macos-8": {
-    faithful: [],
+    base: [],
     modernized: [...INSTANT_GEOMETRY_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "macos-9": {
-    faithful: [],
+    base: [],
     modernized: [...INSTANT_GEOMETRY_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "macos-aqua": {
-    faithful: [],
+    base: [],
     modernized: [...STANDARD_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "macos-leopard": {
-    faithful: [],
+    base: [],
     modernized: [...STANDARD_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "macos-lion": {
-    faithful: [],
+    base: [],
     modernized: [...STANDARD_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "macos-yosemite": {
-    faithful: [],
+    base: [],
     modernized: [...STANDARD_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
   "macos-big-sur": {
-    faithful: [],
+    base: [],
     modernized: [...STANDARD_MODERNIZED],
     contemporary: [...CONTEMPORARY_BASE],
   },
 };
 
+function normalizeFidelity(theme: string, fidelity: Fidelity): Fidelity {
+  if (fidelity === "custom" || fidelity === "modernized" || fidelity === "contemporary") {
+    return fidelity;
+  }
+  if (theme === "modern-tactile") return "default";
+  return "faithful";
+}
+
 function presetEnhancements(theme: string, fidelity: string): string[] {
   const presets = THEME_PRESETS[theme] ?? THEME_PRESETS["modern-tactile"];
   if (fidelity === "modernized") return [...presets.modernized];
   if (fidelity === "contemporary") return [...presets.contemporary];
-  return [...presets.faithful];
+  return [...presets.base];
 }
 
 function isEnhancementSupported(theme: string, id: string): boolean {
@@ -165,6 +170,8 @@ function isEnhancementSupported(theme: string, id: string): boolean {
 }
 
 const PRESET_NOTES: Record<string, string> = {
+  default:
+    "Default: original Modern Tactile appearance; optional enhancements are off. This is not a historical recreation.",
   faithful:
     "Faithful: historical appearance and interaction conventions. Accessibility focus remains.",
   modernized:
@@ -200,7 +207,7 @@ const stage = document.getElementById("pg-stage") as HTMLElement;
 
 const state: State = {
   theme: "modern-tactile",
-  fidelity: "faithful",
+  fidelity: "default",
   enhancements: [],
   depth: "balanced",
   variant: "blue",
@@ -340,7 +347,7 @@ function applyStage() {
     delete stage.dataset.osVariant;
   }
 
-  if (state.fidelity === "custom") {
+  if (state.fidelity === "custom" || state.fidelity === "default") {
     delete stage.dataset.osFidelity;
     if (state.enhancements.length > 0) {
       stage.dataset.osEnhancements = state.enhancements.join(" ");
@@ -371,7 +378,12 @@ function syncUI() {
   });
 
   document.querySelectorAll<HTMLButtonElement>("[data-fidelity]").forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.fidelity === state.fidelity));
+    const preset = btn.dataset.fidelity ?? "";
+    const isBaseForTheme = preset === (state.theme === "modern-tactile" ? "default" : "faithful");
+    if (preset === "faithful" || preset === "default") {
+      btn.hidden = !isBaseForTheme;
+    }
+    btn.setAttribute("aria-pressed", String(preset === state.fidelity));
   });
   setText("pg-fidelity-note", PRESET_NOTES[state.fidelity]);
 
@@ -441,15 +453,19 @@ function setText(id: string, text: string) {
 function buildTokenCss(): string {
   const lines: string[] = [];
   lines.push("/* Oseras CSS — paste into your stylesheet */");
+  const fidelityPart =
+    state.fidelity === "custom"
+      ? state.enhancements.length
+        ? ` data-os-enhancements="${state.enhancements.join(" ")}"`
+        : ""
+      : state.fidelity === "default"
+        ? ""
+        : ` data-os-fidelity="${state.fidelity}"`;
   lines.push(
     `/* <html data-os-theme="${state.theme}"` +
       (state.theme === "windows-xp" ? ` data-os-variant="${state.variant}"` : "") +
       ` data-os-depth="${state.depth}"` +
-      (state.fidelity === "custom"
-        ? state.enhancements.length
-          ? ` data-os-enhancements="${state.enhancements.join(" ")}"`
-          : ""
-        : ` data-os-fidelity="${state.fidelity}"`) +
+      fidelityPart +
       "> */",
   );
   lines.push("");
@@ -561,7 +577,9 @@ function updateComputedTokens() {
 function syncUrl() {
   const params = new URLSearchParams();
   if (state.theme !== "modern-tactile") params.set("theme", state.theme);
-  if (state.fidelity !== "faithful") params.set("fidelity", state.fidelity);
+  if (state.fidelity !== "faithful" && state.fidelity !== "default") {
+    params.set("fidelity", state.fidelity);
+  }
   if (state.fidelity === "custom" && state.enhancements.length > 0) {
     params.set("enh", state.enhancements.join(","));
   }
@@ -585,6 +603,7 @@ function parseUrl() {
   const params = new URLSearchParams(window.location.search);
   const theme = params.get("theme");
   if (theme && THEMES.includes(theme)) state.theme = theme;
+  state.fidelity = normalizeFidelity(state.theme, state.fidelity);
 
   const depth = params.get("depth");
   if (depth && DEPTHS.includes(depth as Depth)) state.depth = depth as Depth;
@@ -600,9 +619,9 @@ function parseUrl() {
   const enh = params.get("enh");
   const knownEnh: readonly string[] = ENHANCEMENT_IDS;
 
-  if (fidelity && ["faithful", "modernized", "contemporary"].includes(fidelity)) {
-    state.fidelity = fidelity as Fidelity;
-    state.enhancements = presetEnhancements(state.theme, fidelity);
+  if (fidelity && ["faithful", "default", "modernized", "contemporary"].includes(fidelity)) {
+    state.fidelity = normalizeFidelity(state.theme, fidelity as Fidelity);
+    state.enhancements = presetEnhancements(state.theme, state.fidelity);
   } else if (fidelity === "custom" || enh !== null) {
     state.fidelity = "custom";
     const list = (enh ?? "")
@@ -636,8 +655,10 @@ function parseUrl() {
 /* Event wiring ------------------------------------------------------------- */
 
 function setFidelity(fidelity: Fidelity) {
-  state.fidelity = fidelity;
-  if (fidelity !== "custom") state.enhancements = presetEnhancements(state.theme, fidelity);
+  state.fidelity = normalizeFidelity(state.theme, fidelity);
+  if (state.fidelity !== "custom") {
+    state.enhancements = presetEnhancements(state.theme, state.fidelity);
+  }
   applyStage();
 }
 
@@ -645,6 +666,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-theme-id]").forEach((btn) =>
   btn.addEventListener("click", () => {
     state.theme = btn.dataset.themeId ?? "modern-tactile";
     if (state.fidelity !== "custom") {
+      state.fidelity = normalizeFidelity(state.theme, state.fidelity);
       state.enhancements = presetEnhancements(state.theme, state.fidelity);
     } else {
       state.enhancements = state.enhancements.filter((id) =>
@@ -656,9 +678,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-theme-id]").forEach((btn) =>
 });
 
 document.querySelectorAll<HTMLButtonElement>("[data-fidelity]").forEach((btn) => {
-  btn.addEventListener("click", () =>
-    setFidelity((btn.dataset.fidelity ?? "faithful") as Fidelity),
-  );
+  btn.addEventListener("click", () => setFidelity((btn.dataset.fidelity ?? "default") as Fidelity));
 });
 
 document.querySelectorAll<HTMLInputElement>("[data-enhancement]").forEach((input) => {
@@ -729,8 +749,8 @@ document.getElementById("pg-reset-tokens")?.addEventListener("click", resetToken
 
 document.getElementById("pg-reset-config")?.addEventListener("click", () => {
   state.theme = "modern-tactile";
-  state.fidelity = "faithful";
-  state.enhancements = presetEnhancements(state.theme, "faithful");
+  state.fidelity = "default";
+  state.enhancements = presetEnhancements(state.theme, "default");
   state.depth = "balanced";
   state.variant = "blue";
   state.scripted = true;

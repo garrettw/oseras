@@ -181,3 +181,7 @@ independent:
 8. **Dialog chrome** approximates the Aero frame with a 6px glass border, 30px caption area, a
    46px red glass close button with warm hover glow and beveled footer edge, plus an opaque
    content well. No taskbar, minimize/maximize controls or real backdrop blur are included.
+
+## Extended components
+
+Aero components keep the glossy blue-gray glass language: active tabs are white with a blue top accent, progress bars are glossy green segmented blocks in a light trough, scrollbars are pale blue-gray glass, group boxes are subtle rounded frames, lists/tables use the `#2673bb` selection, menus are white with blue hover highlights, and window chrome uses the translucent Aero glass frame, dark title text with white glow and glass min/max/close controls at top-right in **minimize, maximize, close** order; close is mandatory and min/max are optional. Cross-checked against the GUIdebook Windows gallery (`https://guidebookgallery.org/screenshots`) and Windows 7 Aero conventions.

@@ -157,6 +157,35 @@ test("theme sheets define tokens in os.tokens and skin in os.theme", () => {
   }
 });
 
+test("every theme implements the extended component families", () => {
+  const selectors = [
+    ".os-tabs",
+    ".os-tab__input",
+    ".os-tab-panel",
+    ".os-progress",
+    ".os-scroll",
+    ".os-separator",
+    ".os-groupbox",
+    ".os-list__item",
+    ".os-table",
+    ".os-menu__item",
+    ".os-menubar__item",
+    ".os-window__titlebar",
+    ".os-window__control",
+    ".os-window__statusbar",
+  ];
+  const core = read("core.css");
+  for (const selector of selectors) {
+    assert.ok(core.includes(selector), `core provides base scaffolding for ${selector}`);
+  }
+  for (const theme of THEMES) {
+    const css = read(`themes/${theme}.css`);
+    for (const selector of selectors) {
+      assert.ok(css.includes(selector), `${theme} implements ${selector}`);
+    }
+  }
+});
+
 test("enhancement modules live only in the enhancements layer", () => {
   for (const name of ENHANCEMENTS) {
     const css = read(`enhancements/${name}.css`);

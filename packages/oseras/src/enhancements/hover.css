@@ -57,3 +57,17 @@
   border-color: var(--os-edge-strong, var(--os-edge-dark));
   filter: var(--os-hover-filter, brightness(1.04));
 }
+
+:is(
+    [data-os-enhancements~="hover"],
+    [data-os-fidelity="modernized"],
+    [data-os-fidelity="contemporary"]
+  )
+  :is(
+    .os-tab,
+    .os-menu__item,
+    .os-menubar__item,
+    .os-window__control:not(.os-window__control--rollup)
+  ):not(:disabled, [aria-disabled="true"]):is(:hover, .os-is-hover) {
+  filter: var(--os-hover-filter, brightness(1.04));
+}

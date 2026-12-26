@@ -37,6 +37,12 @@ replacing controls with JavaScript widgets.
 | `<input type="password">`                               | Closed field, reveal button where engine provides one                                                          | Password manager icons/autofill overlays                                                                                                                  |
 | `<button>`                                              | Fully styled with `appearance: none` where needed                                                              | Default `:active` nuance on iOS Safari (`:active` requires touch handling; buttons still show focus/pressed semantics via aria/`:active` where available) |
 
+## Scrollbar styling
+
+`.os-scroll` themes the native scrollbars with `::-webkit-scrollbar-*` pseudo-elements for
+Chromium/WebKit and keeps native scrollbars elsewhere (including current Firefox). No custom
+scrollbar markup or JavaScript is required; content remains keyboard-scrollable at all times.
+
 ## Keyboard and screen readers
 
 - All controls are native HTML elements with native semantics. No ARIA widget re-implementations

@@ -177,3 +177,7 @@ transitions; `contemporary` adds spacing, colors and geometry. Optional modules:
   rounded-rectangle buttons and cooler, flatter chrome.
 - Oseras' own `macos-leopard` and `macos-aqua` implementations used as structural
   baselines, then re-themed independently for Lion geometry and palette.
+
+## Extended components
+
+Lion flattens the Aqua language: squared rounded-rectangle tabs with white active states, blue gradient progress fill, overlay-style thin gray scrollbars with no arrow buttons, light gray group boxes/menus, blue list/table selection and a compact gray window bar with top-left round traffic lights in **close, minimize, full screen** order (close mandatory; others optional; all brighten on hover). Cross-checked against the GUIdebook Mac OS gallery (`https://guidebookgallery.org/screenshots`) and Lion HIG notes.

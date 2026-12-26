@@ -176,3 +176,7 @@ Optional enhancements:
 - No Apple assets, Aqua capsule images, cursors, fonts or screenshots are bundled or
   redistributed. All effects are CSS gradients, borders and shadows; the only embedded graphics
   are small inline SVG icons for check marks, chevrons, search glyph and dropdown arrows.
+
+## Extended components
+
+Aqua extended components carry glossy capsule language: white/gray capsule tabs with a blue active tab, blue glossy capsule progress fill in a rounded trough, blue capsule scrollbar thumbs with arrow buttons, rounded translucent group boxes/menus, blue selection in lists/tables, and a rounded window with pinstriped/gloss title bar and three round traffic lights at top-left in **close, minimize, full screen** order (red, yellow, green; only close is mandatory; all brighten on hover). Cross-checked against the GUIdebook Mac OS gallery (`https://guidebookgallery.org/screenshots`).

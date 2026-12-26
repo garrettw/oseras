@@ -171,3 +171,7 @@ focus rectangle and accessible field outlines on top of it.
 - Menu/title bar chrome is not part of the initial component scope.
 - Fonts fall back to Tahoma/Verdana/system sans when MS Sans Serif is unavailable (e.g., Linux),
   which changes text width and button proportions slightly.
+
+## Extended components
+
+Tabs and panel borders follow the 3D gray bevel family; progress bars use segmented navy blocks; scrollbars use 16px beveled arrow buttons over a 2px checker track; separators are two-pixel etched lines; group boxes are etched borders around a bold legend; lists/tables use navy selection; menus and menu bars are face-gray with navy highlights; window chrome has a 3px beveled frame, navy title bar and 20×18 caption buttons at top-right in **minimize, maximize, close** order (only close is mandatory; optional buttons may be omitted). Cross-checked against [GUIdebook Windows 95 screenshots](https://guidebookgallery.org/screenshots/win95).

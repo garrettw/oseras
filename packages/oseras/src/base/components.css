@@ -248,6 +248,574 @@
   outline-offset: var(--os-focus-ring-offset);
 }
 
+/* Tabs -------------------------------------------------------------------- */
+
+/*
+ * CSS-only radio-backed tabs. Markup pattern:
+ *   <div class="os-tabs">
+ *     <div class="os-tab-item">
+ *       <input class="os-tab__input" type="radio" name="group" id="tab-1" checked>
+ *       <label class="os-tab" for="tab-1">Label</label>
+ *       <section class="os-tab-panel">...</section>
+ *     </div>
+ *   </div>
+ * Native radio-group keyboard behavior (arrows, Tab) is preserved.
+ */
+
+.os-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 0.2rem;
+  min-width: 0;
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  color: var(--os-color-text);
+}
+
+.os-tab-item {
+  display: contents;
+}
+
+.os-tab__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.os-tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  gap: 0.3rem;
+  align-items: center;
+  justify-content: center;
+  order: 1;
+  min-height: var(--os-control-height);
+  padding: var(--os-control-padding-y) var(--os-control-padding-x);
+  font: inherit;
+  font-size: var(--os-control-font-size);
+  line-height: 1.2;
+  color: var(--os-color-text);
+  cursor: pointer;
+  user-select: none;
+  background: var(--os-color-recessed);
+  border: var(--os-border-width) solid var(--os-edge-mid);
+  border-radius: var(--os-radius-control) var(--os-radius-control) 0 0;
+}
+
+.os-tab__input:checked + .os-tab {
+  color: var(--os-color-accent);
+  background: var(--os-color-raised);
+}
+
+.os-tab__input:disabled + .os-tab {
+  color: var(--os-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.os-tab-panel {
+  display: none;
+  flex: 1 0 100%;
+  order: 2;
+  min-width: 0;
+  padding: 0.85rem;
+  color: var(--os-color-text);
+  background: var(--os-color-surface);
+  border: var(--os-border-width) solid var(--os-edge-mid);
+  border-radius: var(--os-radius);
+}
+
+.os-tab__input:checked + .os-tab + .os-tab-panel {
+  display: block;
+}
+
+.os-tab-panel > :first-child {
+  margin-top: 0;
+}
+
+.os-tab-panel > :last-child {
+  margin-bottom: 0;
+}
+
+/* Progress ----------------------------------------------------------------- */
+
+.os-progress {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 1rem;
+  overflow: hidden;
+  color: var(--os-color-accent);
+  appearance: none;
+  background: var(--os-color-recessed);
+  border: var(--os-border-width) solid var(--os-edge-dark);
+  border-radius: var(--os-radius-small);
+}
+
+.os-progress::-webkit-progress-bar {
+  background: var(--os-color-recessed);
+}
+
+.os-progress::-webkit-progress-value {
+  background: var(--os-color-accent);
+}
+
+.os-progress::-moz-progress-bar {
+  background: var(--os-color-accent);
+}
+
+.os-progress::-webkit-progress-value,
+.os-progress::-moz-progress-bar {
+  border-radius: inherit;
+}
+
+/* Scrollbars --------------------------------------------------------------- */
+
+.os-scroll {
+  box-sizing: border-box;
+  min-width: 0;
+  max-height: 12rem;
+  padding: 0.15rem;
+  overflow: auto;
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  line-height: var(--os-line-height);
+  color: var(--os-color-text);
+  background: var(--os-color-field);
+  border: var(--os-border-width) solid var(--os-edge-dark);
+  border-radius: var(--os-radius-field);
+  scrollbar-gutter: stable;
+}
+
+.os-scroll--horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.os-scroll--vertical {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.os-scroll--both {
+  overflow: auto;
+}
+
+.os-scroll > :last-child {
+  margin-bottom: 0;
+}
+
+/* Separators --------------------------------------------------------------- */
+
+.os-separator {
+  height: 0;
+  margin-block: 0.75rem;
+  border: 0;
+  border-top: var(--os-border-width) solid var(--os-edge-mid);
+  box-shadow: 0 1px 0 var(--os-edge-light);
+}
+
+.os-separator--vertical {
+  display: inline-block;
+  width: 0;
+  height: 2rem;
+  margin: 0 0.75rem;
+  vertical-align: middle;
+  border-top: 0;
+  border-left: var(--os-border-width) solid var(--os-edge-mid);
+  box-shadow: 1px 0 0 var(--os-edge-light);
+}
+
+/* Group boxes -------------------------------------------------------------- */
+
+.os-groupbox {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0.85rem 0.9rem 0.9rem;
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  line-height: var(--os-line-height);
+  color: var(--os-color-text);
+  background: transparent;
+  border: var(--os-border-width) solid var(--os-edge-mid);
+  border-radius: var(--os-radius);
+}
+
+.os-groupbox__legend {
+  padding: 0 0.35rem;
+  font: inherit;
+  font-size: var(--os-font-size);
+  font-weight: var(--os-font-weight-label);
+  line-height: 1.2;
+  color: var(--os-color-text);
+}
+
+.os-groupbox__legend + * {
+  margin-top: 0.25rem;
+}
+
+/* Lists -------------------------------------------------------------------- */
+
+.os-list {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0.125rem;
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  line-height: 1.35;
+  color: var(--os-color-text);
+  list-style: none;
+  background: var(--os-color-field);
+  border: var(--os-border-width) solid var(--os-edge-dark);
+  border-radius: var(--os-radius-field);
+  box-shadow: var(--os-shadow-field);
+}
+
+.os-list__item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--os-control-height);
+  padding: var(--os-control-padding-y) var(--os-control-padding-x);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: default;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+button.os-list__item,
+a.os-list__item {
+  cursor: pointer;
+}
+
+.os-list__item:is([aria-selected="true"], [aria-current="true"], .os-is-selected) {
+  color: var(--os-color-selection-text);
+  background: var(--os-color-selection-bg);
+}
+
+.os-list__item:is(:disabled, [aria-disabled="true"]) {
+  color: var(--os-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.os-list__meta {
+  margin-left: auto;
+  font-size: var(--os-font-size-small);
+  color: var(--os-color-text-muted);
+}
+
+.os-list__item:is([aria-selected="true"], .os-is-selected) .os-list__meta {
+  color: inherit;
+}
+
+/* Tables ------------------------------------------------------------------- */
+
+.os-table-wrap {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--os-color-field);
+  border: var(--os-border-width) solid var(--os-edge-dark);
+  border-radius: var(--os-radius-field);
+  box-shadow: var(--os-shadow-field);
+}
+
+.os-table {
+  width: 100%;
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  line-height: 1.35;
+  color: var(--os-color-text);
+  text-align: left;
+  border-collapse: collapse;
+}
+
+.os-table__caption {
+  padding: 0.5rem 0.6rem;
+  font-weight: 600;
+  color: var(--os-color-text-muted);
+  text-align: left;
+}
+
+.os-table :is(th, td) {
+  padding: var(--os-control-padding-y) var(--os-control-padding-x);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: var(--os-border-width) solid var(--os-edge-mid);
+}
+
+.os-table thead th {
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--os-color-recessed);
+}
+
+.os-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.os-table__num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.os-table tr:is([aria-selected="true"], .os-table__row--selected) {
+  color: var(--os-color-selection-text);
+  background: var(--os-color-selection-bg);
+}
+
+/* Menus -------------------------------------------------------------------- */
+
+.os-menu {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 10rem;
+  max-width: 18rem;
+  margin: 0;
+  padding: 0.15rem;
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  line-height: 1.3;
+  color: var(--os-color-text);
+  list-style: none;
+  background: var(--os-color-raised);
+  border: var(--os-border-width) solid var(--os-edge-dark);
+  border-radius: var(--os-radius-small);
+  box-shadow: var(--os-shadow-overlay);
+}
+
+.os-menu--floating {
+  position: absolute;
+  z-index: 30;
+}
+
+.os-menu__item {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 1.5rem;
+  padding: 0.25rem 0.6rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.os-menu__item:not(:disabled):is(:hover, .os-is-hover) {
+  color: var(--os-color-selection-text);
+  background: var(--os-color-selection-bg);
+}
+
+.os-menu__item:is(:disabled, [aria-disabled="true"]) {
+  color: var(--os-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.os-menu__shortcut {
+  margin-left: auto;
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
+.os-menu__separator {
+  height: 0;
+  margin: 0.2rem 0.35rem;
+  border: 0;
+  border-top: var(--os-border-width) solid var(--os-edge-mid);
+}
+
+.os-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--os-control-height);
+  padding: 0 0.15rem;
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  line-height: 1.2;
+  color: var(--os-color-text);
+  background: var(--os-color-surface);
+  border-bottom: var(--os-border-width) solid var(--os-edge-mid);
+}
+
+.os-menubar__item {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--os-control-height);
+  padding: 0.15rem 0.55rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.os-menubar__item:is(:hover, [aria-current="true"], .os-is-active) {
+  color: var(--os-color-selection-text);
+  background: var(--os-color-selection-bg);
+}
+
+/* Window chrome ------------------------------------------------------------ */
+
+.os-window {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--os-font-family);
+  font-size: var(--os-font-size);
+  line-height: var(--os-line-height);
+  color: var(--os-color-text);
+  background: var(--os-color-surface);
+  border: var(--os-border-width) solid var(--os-edge-dark);
+  border-radius: var(--os-radius);
+  box-shadow: var(--os-shadow-overlay);
+}
+
+.os-window__titlebar {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 0.45rem;
+  align-items: center;
+  min-height: var(--os-control-height);
+  padding: 0.2rem 0.35rem;
+  user-select: none;
+  background: var(--os-color-recessed);
+  border-bottom: var(--os-border-width) solid var(--os-edge-mid);
+}
+
+.os-window__icon {
+  display: inline-block;
+  flex: none;
+  order: 0;
+  width: 1rem;
+  height: 1rem;
+  background: var(--os-color-accent);
+  border: 1px solid var(--os-edge-dark);
+  border-radius: var(--os-radius-small);
+}
+
+.os-window__title {
+  flex: 1 1 auto;
+  order: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.os-window__controls {
+  display: flex;
+  flex: none;
+  gap: 0.15rem;
+  align-items: center;
+  order: 3;
+  margin-left: auto;
+}
+
+.os-window__control {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 1.35rem;
+  height: 1.2rem;
+  padding: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: var(--os-border-width) solid transparent;
+  border-radius: 0;
+  appearance: none;
+}
+
+/*
+ * Control visibility defaults. Themes show only the controls their platform
+ * uses: Windows places minimize, maximize, close at the top right (close is
+ * mandatory; the others are optional); Windows 3.1 uses the top-left control
+ * menu and optional down/up arrow buttons; classic Mac OS uses a top-left
+ * close box and optional top-right roll-up box; modern macOS uses close,
+ * minimize, full screen at the top left in that order.
+ */
+.os-window__control--menu,
+.os-window__control--rollup {
+  display: none;
+  order: 0;
+}
+
+.os-window__control--min {
+  order: 1;
+}
+
+.os-window__control--max {
+  order: 2;
+}
+
+.os-window__control--close {
+  order: 3;
+}
+
+.os-window__glyph {
+  display: block;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.os-window__body {
+  flex: 1 1 auto;
+  min-height: 3rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--os-color-surface);
+}
+
+.os-window__statusbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+  min-height: var(--os-control-height);
+  padding: 0.15rem 0.55rem;
+  font-size: var(--os-font-size-small);
+  color: var(--os-color-text-muted);
+  background: var(--os-color-surface);
+  border-top: var(--os-border-width) solid var(--os-edge-mid);
+}
+
 /* Focus ------------------------------------------------------------------- */
 
 /*
@@ -267,6 +835,24 @@
   .os-switch,
   .os-range,
   .os-file
+):focus-visible {
+  outline: var(--os-focus-ring-width) solid var(--os-focus-ring-color);
+  outline-offset: var(--os-focus-ring-offset);
+}
+
+/* Baseline focus for new component controls ------------------------------- */
+
+.os-tab__input:focus-visible + .os-tab {
+  outline: var(--os-focus-ring-width) solid var(--os-focus-ring-color);
+  outline-offset: var(--os-focus-ring-offset);
+}
+
+:where(
+  .os-list__item,
+  .os-menu__item,
+  .os-menubar__item,
+  .os-window__control,
+  .os-scroll
 ):focus-visible {
   outline: var(--os-focus-ring-width) solid var(--os-focus-ring-color);
   outline-offset: var(--os-focus-ring-offset);
@@ -363,5 +949,44 @@
     color: ButtonText;
     background: ButtonFace;
     border: 1px solid ButtonText;
+  }
+
+  :where(.os-tab-panel, .os-groupbox, .os-list, .os-table-wrap, .os-menu, .os-window) {
+    color: CanvasText;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  :where(.os-tab, .os-window__control, .os-menubar__item, .os-menu__item) {
+    color: ButtonText;
+    background: ButtonFace;
+    border: 1px solid ButtonText;
+  }
+
+  :where(
+    .os-tab__input:checked + .os-tab,
+    .os-list__item:is([aria-selected="true"], .os-is-selected),
+    .os-table tr:is([aria-selected="true"], .os-table__row--selected),
+    .os-menu__item:not(:disabled):hover,
+    .os-menubar__item[aria-current="true"]
+  ) {
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  :where(.os-progress) {
+    color: Highlight;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  :where(.os-progress)::-webkit-progress-value,
+  :where(.os-progress)::-moz-progress-bar {
+    background: Highlight;
+  }
+
+  :where(.os-window__body, .os-window__statusbar, .os-window__titlebar) {
+    color: CanvasText;
+    background: Canvas;
   }
 }

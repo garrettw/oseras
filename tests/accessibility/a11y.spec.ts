@@ -21,10 +21,12 @@ const THEMES = [
 ] as const;
 
 for (const theme of THEMES) {
-  test(`playground has no automated accessibility violations: ${theme} (faithful)`, async ({
+  const baseLabel = theme === "modern-tactile" ? "default" : "faithful";
+  const baseFidelity = theme === "modern-tactile" ? "" : "&fidelity=faithful";
+  test(`playground has no automated accessibility violations: ${theme} (${baseLabel})`, async ({
     page,
   }) => {
-    await page.goto(`/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
+    await page.goto(`/?theme=${theme}${baseFidelity}`, { waitUntil: "networkidle" });
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
@@ -71,7 +73,8 @@ test("the open modal dialog passes automated accessibility checks in every theme
 }) => {
   test.setTimeout(180_000);
   for (const theme of THEMES) {
-    await page.goto(`/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
+    const fidelity = theme === "modern-tactile" ? "" : "&fidelity=faithful";
+    await page.goto(`/?theme=${theme}${fidelity}`, { waitUntil: "networkidle" });
     await page.locator('[data-os-dialog-open="demo-dialog"]').click();
     const dialog = page.locator("#demo-dialog");
     await expect(dialog).toHaveAttribute("open", "");

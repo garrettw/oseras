@@ -21,15 +21,19 @@ const THEMES = [
 
 /*
  * Visual fixtures use the same static HTML board for every theme. Captures
- * cover the faithful appearance (no optional enhancements), the theme-specific
- * modernized slate, and the fully enhanced contemporary preset.
+ * cover the base appearance (Default for Modern Tactile, Faithful for
+ * historical themes; no optional enhancements), the theme-specific modernized
+ * slate, and the fully enhanced contemporary preset.
  */
 for (const theme of THEMES) {
-  test(`${theme}: faithful appearance`, async ({ page }) => {
-    await page.goto(`/fixture/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
-    await expect(page.locator("#fixture")).toHaveScreenshot(`${theme}-faithful.png`, {
-      animations: "disabled",
-    });
+  const isModern = theme === "modern-tactile";
+  test(`${theme}: ${isModern ? "default" : "faithful"} appearance`, async ({ page }) => {
+    const fidelity = isModern ? "" : "&fidelity=faithful";
+    await page.goto(`/fixture/?theme=${theme}${fidelity}`, { waitUntil: "networkidle" });
+    await expect(page.locator("#fixture")).toHaveScreenshot(
+      `${theme}-${isModern ? "default" : "faithful"}.png`,
+      { animations: "disabled" },
+    );
   });
 
   test(`${theme}: modernized enhancements`, async ({ page }) => {
@@ -76,7 +80,8 @@ for (const variant of XP_VARIANTS) {
 /* Modal dialog chrome for every theme, opened through the playground demo. */
 for (const theme of THEMES) {
   test(`${theme}: modal dialog`, async ({ page }) => {
-    await page.goto(`/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
+    const fidelity = theme === "modern-tactile" ? "" : "&fidelity=faithful";
+    await page.goto(`/?theme=${theme}${fidelity}`, { waitUntil: "networkidle" });
     await page.locator('[data-os-dialog-open="demo-dialog"]').click();
     const dialog = page.locator("#demo-dialog");
     await expect(dialog).toHaveAttribute("open", "");

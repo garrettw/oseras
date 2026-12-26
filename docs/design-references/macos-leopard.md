@@ -178,3 +178,7 @@ transitions; `contemporary` adds spacing, colors and geometry. Optional modules:
 - Public Aqua design retrospectives and Leopard screenshots used as cross-checks. Exact
   gradient stops are informed approximations. No Apple assets, fonts, icons or screenshots
   are bundled or redistributed.
+
+## Extended components
+
+Leopard uses pinstripe-free gray gradient tabs, glossy blue progress/scrollbar fills, rounded gray menus and group boxes with blue selection, and unified gray window chrome with centered title and top-left round traffic lights in **close, minimize, full screen** order (close mandatory; other buttons optional; all brighten on hover). No pinstripes are reintroduced. Cross-checked against the GUIdebook Mac OS gallery (`https://guidebookgallery.org/screenshots`) and Apple HIG conventions.

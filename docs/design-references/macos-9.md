@@ -92,3 +92,7 @@ colors. Baseline focus remains visible regardless of preset.
    pop-up face and red-tinted fill.
 5. **Selects:** open lists are browser-rendered; the closed control draws chevrons as inline
    SVG. No OS assets, fonts or icons are bundled.
+
+## Extended components
+
+Mac OS 9 components use rounded gray gradient tabs and bevel buttons, blue Aqua-style progress fill, 15px beveled scrollbars, etched group boxes/separators, blue `#2f62b8` selection, gradient table headers and pinstriped window chrome with a left square close box and optional top-right gray roll-up box that stays gray but brightens on hover (`.os-window__control--wide` for elongated roll-up variants). Cross-checked against the GUIdebook Mac OS gallery (`https://guidebookgallery.org/screenshots`).

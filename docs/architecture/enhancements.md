@@ -13,10 +13,11 @@ force modules.
 
 ## Activation matrix
 
-Presets are **theme-specific slates**, not one global bundle. `faithful` adds no enhancement
-modules (period-native hover in Windows XP/7 and Mac OS X stays part of those themes' own
-rules). `modernized` always enables `hover` and `focus`, then adds the era-appropriate
-extras:
+Presets are **theme-specific slates**, not one global bundle. Historical themes use
+`faithful` for their base state; Modern Tactile is original rather than historical, so it has
+no `faithful` preset and uses `default` instead. Both base states add no enhancement modules
+(period-native hover in Windows XP/7 and Mac OS X stays part of those themes' own rules).
+`modernized` always enables `hover` and `focus`, then adds the era-appropriate extras:
 
 | Theme(s)                                            | `modernized` adds             | `contemporary` enables                                                                                         |
 | --------------------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -24,14 +25,15 @@ extras:
 | Windows 95/98/2000                                  | `transitions modern-geometry` | `hover focus transitions modern-spacing modern-colors modern-geometry`                                         |
 | Windows 3.1, Mac System 6/7, Mac OS 8/9             | `modern-geometry`             | `hover focus transitions modern-spacing modern-colors modern-geometry` (plus `modern-controls` on Windows 3.1) |
 
-| Mechanism  | Attribute                                            | Effect                                                    |
-| ---------- | ---------------------------------------------------- | --------------------------------------------------------- |
-| Preset     | `data-os-fidelity="faithful"`                        | Theme's faithful appearance; no enhancement modules added |
-| Preset     | `data-os-fidelity="modernized"`                      | Theme-specific modernized slate from the table above      |
-| Preset     | `data-os-fidelity="contemporary"`                    | Every applicable module for that theme (see table)        |
-| Individual | `data-os-enhancements="hover"`                       | hover only                                                |
-| Individual | `data-os-enhancements="transitions modern-geometry"` | those two only                                            |
-| Individual | `data-os-enhancements="none"`                        | none                                                      |
+| Mechanism  | Attribute                                                  | Effect                                                       |
+| ---------- | ---------------------------------------------------------- | ------------------------------------------------------------ |
+| Preset     | `data-os-fidelity="default"` (Modern Tactile; omitted)     | Original Modern Tactile base; no enhancement modules added   |
+| Preset     | `data-os-fidelity="faithful"` (historical themes; omitted) | Historical faithful appearance; no enhancement modules added |
+| Preset     | `data-os-fidelity="modernized"`                            | Theme-specific modernized slate from the table above         |
+| Preset     | `data-os-fidelity="contemporary"`                          | Every applicable module for that theme (see table)           |
+| Individual | `data-os-enhancements="hover"`                             | hover only                                                   |
+| Individual | `data-os-enhancements="transitions modern-geometry"`       | those two only                                               |
+| Individual | `data-os-enhancements="none"`                              | none                                                         |
 
 `data-os-fidelity` should be omitted when using individual enhancements so presets do not add
 unwanted modules. In CSS, `modernized` selectors that add extras are scoped with
@@ -169,5 +171,5 @@ interact with enhancement activation.
    `index.astro`, and docs/README tables.
 4. Add a checkbox description to the playground and ensure state sync handles it (the script
    reads `[data-enhancement]` dynamically, so only the markup array needs an entry).
-5. Test it on every theme in faithful/modernized/contemporary and individual mode; update
+5. Test it on every theme in base (default/faithful), modernized, contemporary and individual mode; update
    visual snapshots and ensure axe still passes.

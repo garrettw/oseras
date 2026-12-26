@@ -143,3 +143,7 @@ adds all applicable modules. Optional modules:
 - Comparison with public late-classic Windows CSS recreations and classic Windows UI references
   for bevel ordering and default-button ring behavior.
 - No Microsoft assets, fonts, icons or screenshots are bundled or redistributed.
+
+## Extended components
+
+Late-classic 2000/Me components keep warm `#d4d0c8` faces, softer `#404040` bevels, navy selection, segmented progress blocks, 16px beveled scrollbars, etched separators/group boxes and a navy title bar that darkens to the period `#a6caf0` gradient. Menus follow the same beveled gray language; window chrome uses the navy title bar with optional top-right minimize and maximize buttons followed by the mandatory close button. Cross-checked against the GUIdebook Windows gallery (`https://guidebookgallery.org/screenshots`).

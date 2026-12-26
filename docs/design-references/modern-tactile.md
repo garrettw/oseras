@@ -152,3 +152,12 @@ role="switch">`.
 Every value above is a `--os-*` custom property in the `os.tokens` layer and can be overridden
 by consumers. The playground exposes surface color, accent color, edge contrast, shadow
 intensity, corner radius and dimensionality interactively and generates the CSS override block.
+
+## Preset membership
+
+Modern Tactile has no `faithful` preset: it is an original design language rather than a
+historical recreation, so its base state is `default` (or omit `data-os-fidelity`), with
+optional enhancements off. `modernized` adds hover, amplified focus and transitions;
+`contemporary` adds hover, focus, transitions, modern spacing, modern colors and modern
+geometry. `modern-controls` is not applicable. The playground labels the base state
+**Default** for Modern Tactile and swaps in **Faithful** only for historical themes.

@@ -108,7 +108,9 @@ system assets are redistributed.
 ## Fidelity and modernization are separate controls
 
 A historical theme defaults to _faithful_ reproduction: a Windows 95 button looks like a
-Windows 95 button and does not gain modern hover feedback unless you ask for it.
+Windows 95 button and does not gain modern hover feedback unless you ask for it. Modern
+Tactile is an original identity rather than a historical recreation, so its base state is
+called **Default**, not Faithful.
 
 Enhancements are small, independent CSS modules that can be layered on top of any theme
 without changing its identity:
@@ -135,11 +137,12 @@ Or use a convenience preset:
 <html data-os-theme="macos-9" data-os-fidelity="modernized"></html>
 ```
 
-| Preset               | Enhancements enabled                                                                                                                                                                      |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `faithful` (default) | none added; period-native hover in themes that had it (Windows XP/7, Mac OS X) stays part of the theme itself                                                                             |
-| `modernized`         | `hover focus` on every theme, plus `transitions` on Modern Tactile, Windows 95–7 and Mac OS X themes, and `modern-geometry` on Windows 3.1–2000 and Mac OS 6–9 (Windows 95–2000 get both) |
-| `contemporary`       | every applicable enhancement: `hover focus transitions modern-spacing modern-colors modern-geometry`; Windows 3.1 additionally gets `modern-controls`                                     |
+| Preset                                  | Enhancements enabled                                                                                                                                                                      |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `default` (Modern Tactile base)         | none added; Modern Tactile is original, not a historical recreation, so it has no `faithful` preset                                                                                       |
+| `faithful` (historical themes, default) | none added; period-native hover in themes that had it (Windows XP/7, Mac OS X) stays part of the theme itself                                                                             |
+| `modernized`                            | `hover focus` on every theme, plus `transitions` on Modern Tactile, Windows 95–7 and Mac OS X themes, and `modern-geometry` on Windows 3.1–2000 and Mac OS 6–9 (Windows 95–2000 get both) |
+| `contemporary`                          | every applicable enhancement: `hover focus transitions modern-spacing modern-colors modern-geometry`; Windows 3.1 additionally gets `modern-controls`                                     |
 
 Preset membership is theme-specific — your theme determines which modules its `modernized`
 and `contemporary` slates include. `modern-controls` is applicable only to Windows 3.1 and is
@@ -540,7 +543,8 @@ Full details: [`docs/architecture/css-architecture.md`](docs/architecture/css-ar
 - Semantic native HTML controls are the default; no JavaScript is required for ordinary use.
 - Labels, help text and errors are associated with standard `for`/`id`,
   `aria-describedby` and `aria-invalid`.
-- A visible keyboard focus indicator exists in every theme in the default _faithful_ mode.
+- A visible keyboard focus indicator exists in every theme in the default mode (Default for
+  Modern Tactile, Faithful for historical themes).
   Where the historical UI had no visible focus treatment (notably Windows 95 text fields),
   Oseras adds a minimal 1px indicator and documents the compromise in the design reference.
 - Focus is never removed by an enhancement or preset.
@@ -567,7 +571,8 @@ optional fidelity script, its export and its playground toggle.
   preset; keyboard focus and operability; URL configuration round-trip; reduced motion; forced
   colors.
 - **Visual** (`tests/visual`): one identical HTML fixture captured across all sixteen themes in
-  faithful and contemporary configurations, plus Modern Tactile depth levels.
+  base (Default/Faithful), modernized and contemporary configurations, plus Modern Tactile
+  depth levels.
 
 ---
 
@@ -602,11 +607,12 @@ Implemented:
   Media Center Energy Blue), Mac OS 9 Platinum, Mac OS X Aqua, Leopard and Lion themes with
   independent component skins and design references.
 - Independent enhancement modules (`hover`, `focus`, `transitions`, `modern-spacing`,
-  `modern-colors`, `modern-geometry`, `modern-controls`) plus `faithful`, `modernized` and
-  `contemporary` presets.
-- Initial component family: inputs (text, search, password, email, number, date), textarea,
-  select, checkbox, radio, switch (extension), range, file, labels/help/error/field groups,
-  buttons, native modal dialogs and surface primitives.
+  `modern-colors`, `modern-geometry`, `modern-controls`) plus theme-specific presets (`default`
+  or `faithful`, `modernized` and `contemporary`).
+- Component family: inputs (text, search, password, email, number, date), textarea, select,
+  checkbox, radio, switch (extension), range, file, labels/help/error/field groups, buttons,
+  native modal dialogs, surface primitives, tabs/tab panels, progress bars, scrollbars,
+  separators, group boxes, lists, tables, menus/menu bars and window chrome.
 - Static playground with theme/preset/enhancement configuration, token tuning, state matrix,
   live token readout, markup examples, copy helpers and URL sharing.
 - Integration, accessibility and visual regression tests.
@@ -615,8 +621,7 @@ Implemented:
 Not yet done / deliberately deferred:
 
 - Additional themes (KDE 3 Plastik, further eras) — the theme architecture is ready.
-- Future components: tabs, menus, toolbars, window chrome, progress bars, scrollbars,
-  separators, group boxes, lists, tables.
+- Toolbars and further shell integrations beyond menus/menu bars and window chrome.
 - Custom accessible replacements for native `select`/date pickers (not justified yet; native
   limitations are documented instead).
 - Manual testing on real Firefox and WebKit builds and on physical iOS/Android devices in CI.

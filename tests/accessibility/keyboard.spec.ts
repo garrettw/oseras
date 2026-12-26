@@ -21,7 +21,8 @@ const THEMES = [
 
 test("every theme keeps a visible keyboard focus indicator on controls", async ({ page }) => {
   for (const theme of THEMES) {
-    await page.goto(`/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
+    const fidelity = theme === "modern-tactile" ? "" : "&fidelity=faithful";
+    await page.goto(`/?theme=${theme}${fidelity}`, { waitUntil: "networkidle" });
 
     const button = page.locator("#buttons .os-button--primary").first();
     await button.focus();
@@ -82,8 +83,15 @@ test("theme, fidelity and enhancement controls update the preview stage", async 
   const stage = page.locator("#pg-stage");
 
   await expect(stage).toHaveAttribute("data-os-theme", "modern-tactile");
+  await expect(stage).not.toHaveAttribute("data-os-fidelity", /.+/);
+  await expect(page.locator('[data-fidelity="default"]')).toBeVisible();
+  await expect(page.locator('[data-fidelity="default"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-fidelity="faithful"]')).toBeHidden();
   await page.locator('[data-theme-id="windows-95"]').click();
   await expect(stage).toHaveAttribute("data-os-theme", "windows-95");
+  await expect(stage).toHaveAttribute("data-os-fidelity", "faithful");
+  await expect(page.locator('[data-fidelity="faithful"]')).toBeVisible();
+  await expect(page.locator('[data-fidelity="default"]')).toBeHidden();
 
   await page.locator('[data-fidelity="modernized"]').click();
   await expect(stage).toHaveAttribute("data-os-fidelity", "modernized");
@@ -159,6 +167,113 @@ test("playground layout follows measured header height and container width", asy
   expect(overflow).toBe(false);
 });
 
+test("CSS-only tabs switch panels by pointer and native radio keyboard behavior", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const general = page.locator("#demo-tab-general");
+  const advanced = page.locator("#demo-tab-advanced");
+
+  await expect(general).toBeChecked();
+  await expect(page.locator('.os-tab-panel[aria-label="General settings"]')).toBeVisible();
+
+  await page.locator('label[for="demo-tab-advanced"]').click();
+  await expect(advanced).toBeChecked();
+  await expect(page.locator('.os-tab-panel[aria-label="Advanced settings"]')).toBeVisible();
+  await expect(page.locator('.os-tab-panel[aria-label="General settings"]')).toBeHidden();
+
+  await advanced.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(general).toBeChecked();
+  await expect(page.locator('.os-tab-panel[aria-label="General settings"]')).toBeVisible();
+});
+
+test("window controls follow platform order, optional visibility and rollup color", async ({
+  page,
+}) => {
+  const readControls = async () =>
+    page.locator("#fixture .os-window__control").evaluateAll((els) =>
+      els
+        .filter((el) => getComputedStyle(el).display !== "none")
+        .map((el) => ({
+          kind: [...el.classList].find((name) => name.startsWith("os-window__control--")),
+          x: Math.round(el.getBoundingClientRect().x),
+        }))
+        .sort((a, b) => a.x - b.x),
+    );
+
+  await page.goto("/fixture/?theme=windows-3.1&fidelity=faithful", {
+    waitUntil: "networkidle",
+  });
+  let controls = await readControls();
+  expect(controls.map((c) => c.kind)).toEqual([
+    "os-window__control--menu",
+    "os-window__control--min",
+    "os-window__control--max",
+  ]);
+  expect(controls[1].x).toBeLessThan(controls[2].x);
+
+  for (const theme of ["windows-95", "windows-98", "windows-2000", "windows-xp", "windows-7"]) {
+    await page.goto(`/fixture/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
+    controls = await readControls();
+    expect(
+      controls.map((c) => c.kind),
+      theme,
+    ).toEqual(["os-window__control--min", "os-window__control--max", "os-window__control--close"]);
+  }
+
+  await page.goto("/fixture/?theme=windows-7&fidelity=faithful", { waitUntil: "networkidle" });
+  await page
+    .locator("#fixture .os-window__control--min, #fixture .os-window__control--max")
+    .evaluateAll((els) => els.forEach((el) => el.remove()));
+  await expect(page.locator("#fixture .os-window__control--close")).toBeVisible();
+
+  for (const theme of ["macos-system-6", "macos-system-7", "macos-8", "macos-9"]) {
+    await page.goto(`/fixture/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
+    controls = await readControls();
+    expect(
+      controls.map((c) => c.kind),
+      theme,
+    ).toEqual(["os-window__control--close", "os-window__control--rollup"]);
+    const rollup = page.locator("#fixture .os-window__control--rollup");
+    await rollup.hover();
+    const rollupFilter = await rollup.evaluate((el) => getComputedStyle(el).filter);
+    if (theme === "macos-system-6" || theme === "macos-system-7") {
+      expect(rollupFilter).toBe("none");
+    } else {
+      expect(rollupFilter).toContain("brightness");
+    }
+  }
+
+  for (const theme of [
+    "macos-aqua",
+    "macos-leopard",
+    "macos-lion",
+    "macos-yosemite",
+    "macos-big-sur",
+  ]) {
+    await page.goto(`/fixture/?theme=${theme}&fidelity=faithful`, { waitUntil: "networkidle" });
+    controls = await readControls();
+    expect(
+      controls.map((c) => c.kind),
+      theme,
+    ).toEqual(["os-window__control--close", "os-window__control--min", "os-window__control--max"]);
+    const closeControl = page.locator("#fixture .os-window__control--close");
+    await closeControl.hover();
+    expect(await closeControl.evaluate((el) => getComputedStyle(el).filter), theme).toContain(
+      "brightness",
+    );
+  }
+
+  await page.goto("/fixture/?theme=macos-big-sur&fidelity=faithful", { waitUntil: "networkidle" });
+  const window = page.locator("#fixture .os-window");
+  const close = page.locator("#fixture .os-window__control--close");
+  await window.evaluate((el) => el.classList.add("os-window--inactive"));
+  expect(await close.evaluate((el) => getComputedStyle(el).backgroundImage)).toBe("none");
+  await page.locator("#fixture .os-window__controls").hover();
+  expect(await close.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain("gradient");
+});
+
 test("token tuning applies inline CSS custom properties and updates generated CSS", async ({
   page,
 }) => {
@@ -222,7 +337,7 @@ test("reduced-motion media preference collapses transitions", async ({ browser }
 test("forced-colors mode keeps controls bordered and uses system colors", async ({ browser }) => {
   const context = await browser.newContext({ forcedColors: "active" });
   const page = await context.newPage();
-  await page.goto("/?theme=modern-tactile&fidelity=faithful", { waitUntil: "networkidle" });
+  await page.goto("/?theme=modern-tactile", { waitUntil: "networkidle" });
   const result = await page
     .locator("#buttons .os-button--primary")
     .first()

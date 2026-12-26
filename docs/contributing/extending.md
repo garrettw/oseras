@@ -113,9 +113,10 @@ playground **Optional JavaScript** toggle if it affects the demo.
    `index.astro`, and in `ENHANCEMENT_IDS` / `THEME_PRESETS` / `PRESET_NOTES` in
    `playground.ts` if preset membership changes.
 3. Update README and `docs/architecture/enhancements.md`.
-4. Check every theme in faithful, modernized, contemporary and individual modes. Each module
+4. Check every theme in base (default/faithful), modernized, contemporary and individual modes. Each module
    should visibly change every applicable theme where possible; update snapshots for
-   `faithful`, `modernized` and `contemporary`.
+   base (`default` for Modern Tactile, `faithful` for historical themes), `modernized` and
+   `contemporary`.
 5. If the module only exposes token hooks, prefer using variables themes already define and
    supply fallbacks (`var(--os-…, fallback)`).
 

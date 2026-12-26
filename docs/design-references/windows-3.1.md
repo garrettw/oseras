@@ -198,3 +198,7 @@ Win3.1 identity:
   highlight bevels, 25px fields, white dialog client areas, centered dialog action buttons and
   caption/close-button geometry.
 - No Microsoft assets, fonts, icons or screenshots are bundled or redistributed.
+
+## Extended components
+
+Tabs use square black-outlined panes with a white active tab; progress bars are segmented navy blocks in a white sunken trough; scrollbars use 16px beveled arrow buttons; separators are two-pixel etched grooves; group boxes carry a 1px shadow/light border with a bold legend; lists and tables use the navy selection; menus and menu bars are white/face with a 1px black frame; window chrome uses a square two-pixel frame and navy title bar with the mandatory square **Control menu** box (centered dash) at top-left and optional top-right down-arrow (minimize) and/or up-arrow (maximize) beveled buttons; no close button sits at top-right. Cross-checked against [GUIdebook Windows 3.1 screenshots](https://guidebookgallery.org/screenshots/win31).

@@ -149,7 +149,7 @@ is never loaded by CSS. It has no dependencies and can be omitted entirely.
 | Attribute              | Values                                                                                                                                                            | Meaning                                                                                                        |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | `data-os-theme`        | `modern-tactile` (default when absent); `windows-3.1`/`95`/`98`/`2000`/`xp`/`7`; `macos-system-6`/`system-7`/`8`/`9`/`aqua`/`leopard`/`lion`/`yosemite`/`big-sur` | Visual identity                                                                                                |
-| `data-os-fidelity`     | `faithful` (default), `modernized`, `contemporary`                                                                                                                | Theme-specific enhancement preset (see `docs/architecture/enhancements.md`)                                    |
+| `data-os-fidelity`     | `default` (Modern Tactile base; omitted), `faithful` (historical base; omitted), `modernized`, `contemporary`                                                     | Theme-specific enhancement preset (see `docs/architecture/enhancements.md`)                                    |
 | `data-os-enhancements` | space-separated: `hover focus transitions modern-spacing modern-colors modern-geometry modern-controls` (or `none`)                                               | Individual enhancements; overrides preset behavior only when `data-os-fidelity` is absent                      |
 | `data-os-depth`        | `subtle`, `balanced` (default), `pronounced`                                                                                                                      | Modern Tactile intensity only                                                                                  |
 | `data-os-variant`      | `blue` (default), `silver`, `olive`, `media-center`                                                                                                               | Windows XP Luna color scheme; ignored by other themes. Put on the same element as `data-os-theme="windows-xp"` |
@@ -192,6 +192,51 @@ re-declaring shared `--os-*` tokens and these `--xp-*` private variables under
 `[data-os-theme="windows-xp"][data-os-variant="…"]` (and ancestor variant forms), so component
 rules stay variant-agnostic.
 A test ensures every `var(--os-*)` without a fallback is declared somewhere in `index.css`.
+
+## Extended component families
+
+The extended controls share the baseline semantics/focus scaffolding and each theme's own
+component skin:
+
+- **Tabs:** CSS-only radio-backed tabs (`.os-tabs` / `.os-tab-item` / `.os-tab__input` /
+  `.os-tab` / `.os-tab-panel`). Group wrappers use `display: contents` so native radio-group
+  keyboard behavior (arrows, Tab) controls panel visibility via `:checked + label + panel`.
+  No ARIA tab roles or JavaScript are required.
+- **Progress:** native `<progress class="os-progress">`; themes style WebKit/Mozilla bar/value
+  pseudo-elements without replacing the element.
+- **Scrollbars:** `.os-scroll` (plus `--horizontal`, `--vertical`, `--both`) styles native
+  scrollbars with `::-webkit-scrollbar-*` pseudo-elements and bevel/gradient art per theme.
+  Browsers that do not support the pseudo-elements keep native scrollbars.
+- **Separators:** `.os-separator` / `.os-separator--vertical` with `role="separator"` on
+  non-`<hr>` vertical elements; themes draw etched grooves.
+- **Group boxes:** `<fieldset class="os-groupbox">` with
+  `<legend class="os-groupbox__legend">`; period borders/etching are themed.
+- **Lists:** semantic `<ul class="os-list">`/`<li class="os-list__item">`, or button items for
+  interactive rows; `.os-is-selected` or `aria-selected` marks selection.
+- **Tables:** `.os-table-wrap` + `<table class="os-table">`, captions, numeric alignment
+  `.os-table__num`, and `.os-table__row--selected`.
+- **Menus:** `<nav class="os-menubar">` and `<ul class="os-menu">` with button
+  `.os-menu__item`, `.os-menu__shortcut`, `.os-menu__separator`; `.os-menu--floating` is
+  available for positioned menus.
+- **Window chrome:** `.os-window` with `.os-window__titlebar`, `.os-window__icon`,
+  `.os-window__title`, `.os-window__controls` and `.os-window__body`/`.os-window__statusbar`.
+  Controls are real buttons with accessible names:
+  - later Windows themes show top-right **minimize, maximize, close** (`--min`, `--max`,
+    `--close`), with close mandatory and min/max optional;
+  - Windows 3.1 shows the mandatory top-left **control-menu** button (`.os-window__control--menu`)
+    and optional top-right down-arrow `--min` / up-arrow `--max` buttons (no top-right close);
+  - classic Mac OS themes show a top-left square close box and an optional top-right gray
+    roll-up button (`--rollup`, always gray; `.os-window__control--wide` gives the elongated
+    variant on versions/windows that used it). Mac OS 8/9 window controls brighten on hover,
+    including the roll-up box staying gray; System 6/7 controls stay static with no hover;
+  - modern macOS themes show top-left round close, minimize and full-screen buttons in that
+    order; all brighten on hover (`.os-window--inactive` makes Big Sur-style traffic lights
+    start gray and colorize on hover/focus).
+    Markup may omit any optional button; theme CSS orders and hides controls by platform.
+
+Each historical theme implements all of these independently in its `components.css`; Modern
+Tactile rules remain on bare `.os-*` selectors and historical themes override them. The visual
+regression fixture and playground exercise every family, and axe scans cover both.
 
 ## Modal dialogs
 

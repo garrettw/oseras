@@ -3,7 +3,7 @@ import "@oseras/css";
 ---
 
 <!doctype html>
-<html lang="en" data-os-theme="modern-tactile" data-os-fidelity="faithful">
+<html lang="en" data-os-theme="modern-tactile">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -69,6 +69,35 @@ import "@oseras/css";
         text-transform: uppercase;
         color: var(--os-color-text-muted);
       }
+
+      #fixture .fx-components {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 18px;
+        align-items: start;
+      }
+
+      #fixture .fx-component {
+        min-width: 0;
+      }
+
+      #fixture .fx-component--wide {
+        grid-column: 1 / -1;
+      }
+
+      #fixture .fx-scroll {
+        max-height: 4.5rem;
+      }
+
+      #fixture .fx-tabs .os-tab-panel {
+        padding: 5px 7px;
+      }
+
+      #fixture .fx-menu-row {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
     </style>
     <script is:inline>
       // Theme is chosen by query string so one static fixture can be captured
@@ -78,8 +107,21 @@ import "@oseras/css";
         const html = document.documentElement;
         const theme = params.get("theme");
         if (theme) html.dataset.osTheme = theme;
+        const activeTheme = theme || "modern-tactile";
         const fidelity = params.get("fidelity");
-        if (fidelity) html.dataset.osFidelity = fidelity;
+        if (fidelity) {
+          const normalized =
+            activeTheme === "modern-tactile" && fidelity === "faithful"
+              ? "default"
+              : activeTheme !== "modern-tactile" && fidelity === "default"
+                ? "faithful"
+                : fidelity;
+          if (normalized === "default") {
+            delete html.dataset.osFidelity;
+          } else {
+            html.dataset.osFidelity = normalized;
+          }
+        }
         const enh = params.get("enh");
         if (enh) {
           delete html.dataset.osFidelity;
@@ -221,6 +263,116 @@ import "@oseras/css";
             <span class="os-recessed fx-surface">Recessed</span>
             <span class="os-well fx-surface">Well</span>
             <span class="os-elevated fx-surface">Elevated</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fx-group">
+        <p class="fx-caption">Tabs, progress &amp; separators</p>
+        <div class="fx-components">
+          <div class="fx-component fx-tabs">
+            <div class="os-tabs">
+              <div class="os-tab-item">
+                <input class="os-tab__input" type="radio" name="fx-tab" id="fx-tab-one" checked />
+                <label class="os-tab" for="fx-tab-one">General</label>
+                <section class="os-tab-panel" aria-label="General">General settings.</section>
+              </div>
+              <div class="os-tab-item">
+                <input class="os-tab__input" type="radio" name="fx-tab" id="fx-tab-two" />
+                <label class="os-tab" for="fx-tab-two">Advanced</label>
+                <section class="os-tab-panel" aria-label="Advanced">Advanced settings.</section>
+              </div>
+              <div class="os-tab-item">
+                <input class="os-tab__input" type="radio" name="fx-tab" id="fx-tab-three" />
+                <label class="os-tab" for="fx-tab-three">Profiles</label>
+                <section class="os-tab-panel" aria-label="Profiles">Profile settings.</section>
+              </div>
+            </div>
+          </div>
+          <div class="fx-component">
+            <progress class="os-progress" value="62" max="100" aria-label="Upload progress">62%</progress>
+            <hr class="os-separator" />
+            <div class="fx-row">
+              <span class="fx-surface">Left</span>
+              <div class="os-separator os-separator--vertical" role="separator" aria-orientation="vertical"></div>
+              <span class="fx-surface">Right</span>
+            </div>
+          </div>
+          <div class="fx-component">
+            <fieldset class="os-groupbox">
+              <legend class="os-groupbox__legend">Sync preferences</legend>
+              <span class="fx-surface">Keep projects in sync.</span>
+            </fieldset>
+          </div>
+          <div class="fx-component">
+            <ul class="os-list" aria-label="Project files">
+              <li class="os-list__item os-is-selected">Brief.md <span class="os-list__meta">now</span></li>
+              <li class="os-list__item">Budget.csv <span class="os-list__meta">2m</span></li>
+              <li class="os-list__item">Notes.txt <span class="os-list__meta">1h</span></li>
+            </ul>
+          </div>
+          <div class="fx-component">
+            <div class="os-scroll fx-scroll" tabindex="0" aria-label="Scrollable project list">
+              <ul class="os-list" aria-label="Scrollable files">
+                <li class="os-list__item os-is-selected">Alpha</li>
+                <li class="os-list__item">Bravo</li>
+                <li class="os-list__item">Charlie</li>
+                <li class="os-list__item">Delta</li>
+                <li class="os-list__item">Echo</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fx-component">
+            <div class="fx-menu-row">
+              <nav class="os-menubar" aria-label="Fixture menu">
+                <button class="os-menubar__item" type="button">File</button>
+                <button class="os-menubar__item" type="button" aria-current="true">Edit</button>
+                <button class="os-menubar__item" type="button">View</button>
+              </nav>
+              <ul class="os-menu" aria-label="Fixture actions">
+                <li><button class="os-menu__item" type="button">New <span class="os-menu__shortcut">Ctrl+N</span></button></li>
+                <li><button class="os-menu__item" type="button">Open</button></li>
+                <li class="os-menu__separator" aria-hidden="true"></li>
+                <li><button class="os-menu__item" type="button" disabled>Rename</button></li>
+              </ul>
+            </div>
+          </div>
+          <div class="fx-component fx-component--wide">
+            <div class="os-table-wrap">
+              <table class="os-table">
+                <caption class="os-table__caption">Team seats</caption>
+                <thead>
+                  <tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col" class="os-table__num">Seats</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="os-table__row--selected"><td>Ada Lovelace</td><td>Owner</td><td class="os-table__num">4</td></tr>
+                  <tr><td>Grace Hopper</td><td>Editor</td><td class="os-table__num">2</td></tr>
+                  <tr><td>Alan Turing</td><td>Viewer</td><td class="os-table__num">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="fx-component fx-component--wide">
+            <section class="os-window" aria-labelledby="fx-window-title">
+              <header class="os-window__titlebar">
+                <span class="os-window__icon" aria-hidden="true"></span>
+                <h2 class="os-window__title" id="fx-window-title">Project workspace</h2>
+                <div class="os-window__controls">
+                  <button class="os-window__control os-window__control--menu" type="button" aria-label="Control menu"><span class="os-window__glyph" aria-hidden="true">≡</span></button>
+                  <button class="os-window__control os-window__control--rollup" type="button" aria-label="Roll up window"><span class="os-window__glyph" aria-hidden="true">⌃</span></button>
+                  <button class="os-window__control os-window__control--min" type="button" aria-label="Minimize window"><span class="os-window__glyph" aria-hidden="true">−</span></button>
+                  <button class="os-window__control os-window__control--max" type="button" aria-label="Maximize or full screen window"><span class="os-window__glyph" aria-hidden="true">□</span></button>
+                  <button class="os-window__control os-window__control--close" type="button" aria-label="Close window"><span class="os-window__glyph" aria-hidden="true">×</span></button>
+                </div>
+              </header>
+              <div class="os-window__body">
+                <span class="fx-surface">Window client area.</span>
+              </div>
+              <footer class="os-window__statusbar">
+                <span>Ready</span>
+                <span>3 items</span>
+              </footer>
+            </section>
           </div>
         </div>
       </div>

@@ -255,3 +255,7 @@ and backdrop; Oseras styles `::backdrop` with a dark scrim rather than a period 
 - Oseras does not bundle fonts, icon sprites, or any third-party assets; all glows, faces,
   indicators and dialog chrome are rendered with CSS gradients, borders and inline SVG.
 - No Microsoft assets, fonts, icons or screenshots are bundled or redistributed.
+
+## Extended components
+
+Luna tabs use beige gradients with an orange accent line on the active tab; progress bars use glossy green segmented blocks in a sunken white/blue-bordered trough; scrollbars use beige gradient tracks with blue-tinted thumbs and blue arrow glyphs; group boxes are thin rounded beige-gray frames with blue bold legends; lists/tables use white fields, beige gradient headers and `#316ac5` selection; menus are white with a left gutter and blue selection; window chrome uses the Luna skin gradient frame, 28px title bar and top-right controls in **minimize, maximize, close** order: blue capsule min/max buttons and the mandatory red glass close button (optional min/max buttons may be omitted). Cross-checked against the GUIdebook Windows gallery (`https://guidebookgallery.org/screenshots`).

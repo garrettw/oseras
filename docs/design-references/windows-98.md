@@ -157,3 +157,7 @@ Optional enhancement behavior matches the shared modules:
 - Oseras keeps native inputs, bundled-free fonts, explicit focus rings and deliberate optional
   hover instead of hiding native controls or changing bevels based on pointer capability.
 - No Microsoft assets, fonts, icons or screenshots are bundled or redistributed.
+
+## Extended components
+
+Windows 98 keeps the classic segmented progress blocks, 16px beveled scrollbars and white/navy lists and tables, with black outer bevels (`#000`) and the period navy-to-blue title gradient for window chrome with top-right minimize, maximize and close caption buttons (close mandatory, other buttons optional). Menus use gray faces with navy selection; separators are etched grooves. Cross-checked against the GUIdebook Windows gallery (`https://guidebookgallery.org/screenshots`).
