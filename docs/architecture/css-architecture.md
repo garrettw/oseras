@@ -222,7 +222,9 @@ component skin:
   `.os-window__title`, `.os-window__controls` and `.os-window__body`/`.os-window__statusbar`.
   Controls are real buttons with accessible names:
   - later Windows themes show top-right **minimize, maximize, close** (`--min`, `--max`,
-    `--close`), with close mandatory and min/max optional;
+    `--close`), with close mandatory and min/max optional. Windows 7 uses the 46×20 dialog-style
+    close face on windows too; when min/max are present they attach edge-to-edge to its left as
+    one unit with outer bottom corners rounded (close is both-rounded when alone);
   - Windows 3.1 shows the mandatory top-left **control-menu** button (`.os-window__control--menu`)
     and optional top-right down-arrow `--min` / up-arrow `--max` buttons (no top-right close);
   - classic Mac OS themes show a top-left square close box and an optional top-right gray

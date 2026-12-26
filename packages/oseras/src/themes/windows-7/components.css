@@ -1173,7 +1173,7 @@
 /* Window chrome ----------------------------------------------------------- */
 
 [data-os-theme="windows-7"] .os-window {
-  padding: 1px 7px 7px;
+  padding: 0 7px 7px;
   color: #000;
   background: var(--win7-glass);
   border: 1px solid var(--win7-glass-border);
@@ -1260,4 +1260,111 @@
 
 [data-os-theme="windows-7"] .os-scroll::-webkit-scrollbar-track {
   border-radius: 0;
+}
+
+/* Window caption buttons: dialog-style close, attached min/max unit -------- */
+
+[data-os-theme="windows-7"] .os-window__titlebar {
+  align-items: flex-start;
+  padding: 0 0 4px 2px;
+}
+
+[data-os-theme="windows-7"] .os-window__title {
+  padding: 6px 4px 0;
+}
+
+[data-os-theme="windows-7"] .os-window__icon {
+  margin-top: 6px;
+}
+
+[data-os-theme="windows-7"] .os-window__controls {
+  gap: 0;
+  align-items: flex-start;
+}
+
+[data-os-theme="windows-7"] .os-window__control {
+  height: 20px;
+  border-top: 0;
+  border-radius: 0;
+}
+
+[data-os-theme="windows-7"] .os-window__control--min,
+[data-os-theme="windows-7"] .os-window__control--max {
+  width: 27px;
+}
+
+[data-os-theme="windows-7"] .os-window__control--close {
+  width: 46px;
+  height: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: var(--win7-close-face);
+  border: 1px solid var(--win7-close-border);
+  border-top: 0;
+  border-radius: 0 0 3px 3px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%),
+    inset 0 0 0 1px rgb(255 255 255 / 14%),
+    0 1px 1px rgb(0 0 0 / 18%);
+  text-shadow: 0 1px 1px rgb(80 10 5 / 60%);
+}
+
+[data-os-theme="windows-7"] .os-window__control--close:is(:hover, .os-is-hover) {
+  background: var(--win7-close-face-hover);
+}
+
+[data-os-theme="windows-7"] .os-window__control--close:active {
+  background: linear-gradient(180deg, #d9a691 0%, #b87864 25%, #8b160a 50%, #691006 100%);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 45%);
+  filter: none;
+}
+
+/* Attached buttons share edges as one unit; only the outer bottom corners round. */
+[data-os-theme="windows-7"] .os-window__control--min {
+  border-bottom-left-radius: 3px;
+}
+
+[data-os-theme="windows-7"]
+  .os-window__controls:not(:has(.os-window__control--min))
+  .os-window__control--max {
+  border-bottom-left-radius: 3px;
+}
+
+[data-os-theme="windows-7"]
+  .os-window__controls
+  :is(.os-window__control--min, .os-window__control--max)
+  ~ .os-window__control--close {
+  border-bottom-left-radius: 0;
+}
+
+[data-os-theme="windows-7"] .os-window__control--min + .os-window__control--max,
+[data-os-theme="windows-7"] .os-window__control--min + .os-window__control--close,
+[data-os-theme="windows-7"] .os-window__control--max + .os-window__control--close {
+  margin-left: -1px;
+}
+
+/* Native faithful min/max hover: raised glass with a blue glow -------------- */
+
+[data-os-theme="windows-7"] .os-window__control--min:not(:disabled):is(:hover, .os-is-hover),
+[data-os-theme="windows-7"] .os-window__control--max:not(:disabled):is(:hover, .os-is-hover) {
+  background: linear-gradient(180deg, #f4fbff 0%, #cdebfb 45%, #9ed8f7 50%, #b9e4fa 100%);
+  border-color: #4f93c4;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    inset 0 0 0 1px rgb(255 255 255 / 35%),
+    0 0 7px rgb(71 176 255 / 85%),
+    0 1px 2px rgb(0 0 0 / 25%);
+  text-shadow: 0 0 3px rgb(0 0 0 / 45%);
+}
+
+[data-os-theme="windows-7"] .os-window__control--min:not(:disabled):active,
+[data-os-theme="windows-7"] .os-window__control--max:not(:disabled):active {
+  background: linear-gradient(180deg, #9ed3f0 0%, #c2e4f7 45%, #d9f0fb 55%, #b4dcf2 100%);
+  border-color: #3b7eae;
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 32%),
+    0 0 4px rgb(71 176 255 / 55%);
+  filter: none;
 }

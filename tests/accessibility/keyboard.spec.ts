@@ -274,6 +274,82 @@ test("window controls follow platform order, optional visibility and rollup colo
   expect(await close.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain("gradient");
 });
 
+test("Windows 7 window close matches the dialog close and attaches min/max as one unit", async ({
+  page,
+}) => {
+  const styleOf = (locator: ReturnType<typeof page.locator>) =>
+    locator.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        width: style.width,
+        height: style.height,
+        fontSize: style.fontSize,
+        fontWeight: style.fontWeight,
+        color: style.color,
+        backgroundImage: style.backgroundImage,
+        borderTopWidth: style.borderTopWidth,
+        borderBottomLeftRadius: style.borderBottomLeftRadius,
+        borderBottomRightRadius: style.borderBottomRightRadius,
+        boxShadow: style.boxShadow,
+        textShadow: style.textShadow,
+      };
+    });
+
+  await page.goto("/?theme=windows-7&fidelity=faithful", { waitUntil: "networkidle" });
+  await page.locator('[data-os-dialog-open="demo-dialog"]').click();
+  const dialogCloseStyle = await styleOf(page.locator("#demo-dialog .os-dialog__close"));
+  await page.keyboard.press("Escape");
+
+  await page.goto("/fixture/?theme=windows-7&fidelity=faithful", { waitUntil: "networkidle" });
+  const close = page.locator("#fixture .os-window__control--close");
+  const min = page.locator("#fixture .os-window__control--min");
+  const max = page.locator("#fixture .os-window__control--max");
+  const windowCloseStyle = await styleOf(close);
+
+  expect(windowCloseStyle.width).toBe(dialogCloseStyle.width);
+  expect(windowCloseStyle.height).toBe(dialogCloseStyle.height);
+  expect(windowCloseStyle.fontSize).toBe(dialogCloseStyle.fontSize);
+  expect(windowCloseStyle.fontWeight).toBe(dialogCloseStyle.fontWeight);
+  expect(windowCloseStyle.backgroundImage).toBe(dialogCloseStyle.backgroundImage);
+  expect(windowCloseStyle.borderTopWidth).toBe("0px");
+  expect(windowCloseStyle.borderBottomRightRadius).toBe(dialogCloseStyle.borderBottomRightRadius);
+  expect(windowCloseStyle.boxShadow).toBe(dialogCloseStyle.boxShadow);
+  expect(windowCloseStyle.textShadow).toBe(dialogCloseStyle.textShadow);
+  expect(
+    await close.evaluate((el) => parseFloat(getComputedStyle(el).borderBottomLeftRadius)),
+  ).toBe(0);
+
+  const [minBox, maxBox, closeBox] = await Promise.all([
+    min.boundingBox(),
+    max.boundingBox(),
+    close.boundingBox(),
+  ]);
+  expect(minBox && maxBox && closeBox).toBeTruthy();
+  expect(Math.abs(maxBox!.x - (minBox!.x + minBox!.width))).toBeLessThanOrEqual(1.5);
+  expect(Math.abs(closeBox!.x - (maxBox!.x + maxBox!.width))).toBeLessThanOrEqual(1.5);
+  expect(
+    await page.locator("#fixture .os-window").evaluate((el) => getComputedStyle(el).paddingTop),
+  ).toBe("0px");
+
+  // Faithful min/max get a raised blue-glow hover state (not only brightening).
+  for (const control of [min, max]) {
+    const resting = await styleOf(control);
+    await control.hover();
+    const hovered = await styleOf(control);
+    expect(hovered.backgroundImage).not.toBe(resting.backgroundImage);
+    expect(hovered.boxShadow).not.toBe(resting.boxShadow);
+    expect(hovered.boxShadow).toContain("176");
+  }
+  await page.mouse.move(0, 0);
+
+  // A lone close button keeps both bottom corners rounded.
+  await page
+    .locator("#fixture .os-window__control--min, #fixture .os-window__control--max")
+    .evaluateAll((els) => els.forEach((el) => el.remove()));
+  const loneCloseStyle = await styleOf(close);
+  expect(loneCloseStyle.borderBottomLeftRadius).toBe(dialogCloseStyle.borderBottomLeftRadius);
+});
+
 test("token tuning applies inline CSS custom properties and updates generated CSS", async ({
   page,
 }) => {
